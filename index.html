@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hungry Roadster — Night Street Food Highway</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="asphalt-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col relative overflow-x-clip">
+
+    <!-- =========================================================
+         HERO SECTION (Full-Viewport Night Street-Food Header)
+         ========================================================= -->
+    <header id="top"
+      class="relative min-h-screen flex flex-col justify-between px-page-margin py-gutter-lg md:py-gutter-xl border-b border-outline-variant overflow-hidden">
+
+      <!-- Top Bar: Logo Mark & Operating Status -->
+      <nav aria-label="Primary" class="w-full max-w-6xl mx-auto flex items-center justify-between gap-gutter-md z-10">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm group">
+          <img src="assets/logo.jpg" alt="The Hungry Roadster official logo"
+            class="w-11 h-11 rounded-full object-contain bg-black p-0.5 border border-amber-led">
+          <span class="font-display text-title-lg text-ice-neon tracking-tight" data-design-text-token="title-lg">Hungry
+            Roadster</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-amber-led font-label text-label-sm text-amber-led whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">nights_stay</span>
+            <span data-design-text-token="label-sm"><span class="hidden sm:inline">Open Nightly • </span>6 PM – 10
+              PM</span>
+          </span>
+
+          <a href="contact.html"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm">Contact Us</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Hero Centerpiece: Neon Title + Stylized Top-Down/Angled Truck Illustration -->
+      <div
+        class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center my-auto py-gutter-xl z-10">
+
+        <!-- Left Column: Brand Copy & CTAs -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-sm">What You Eat • Street Food Truck</span>
+          </span>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display"
+              data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-ice-neon neon-ice-text text-balance">
+              Hungry Roadster
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty"
+              data-design-text-token="body-lg">
+              Follow the amber-lit highway through 7 late-night pit stops—ice-cold Frappuccinos, thick shakes, crispy
+              burgers, loaded garlic bread, and steaming Maggi.
+            </p>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#menu-highway" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg amber-led-soft transition-transform duration-state-change ease-state-change hover:scale-[1.03] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Hit the Road</span>
+              <span class="material-symbols-outlined" aria-hidden="true">south</span>
+            </a>
+          </div>
+
+          <!-- Service Mode Notice -->
+          <div
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-label-sm text-amber-led" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              Dine-In &amp; Takeaway Only <span class="text-amber-led">• No Home Delivery</span>
+            </span>
+          </div>
+
+          <!-- Quick Proof Strip: Real Cold Coffee & Night Truck Thumbnails -->
+          <div class="flex items-center gap-gutter-md pt-gutter-sm">
+            <div class="flex -space-x-2">
+              <img src="assets/truck-night-setup.jpg" alt="Hungry Roadster truck lit at night"
+                class="w-12 h-12 rounded-md object-cover border border-amber-led">
+              <img src="assets/signature-cold-coffee.jpg" alt="Hungry Roadster signature iced coffee cups"
+                class="w-12 h-12 rounded-md object-cover border border-amber-led">
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-amber-led" data-design-text-token="label-lg">7 Highway Stops •
+                ₹20 to ₹100</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Scroll to
+                drive the route &amp; unlock every menu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Stylized Angled/Top-Down Food Truck Illustration with Headlights & Warm Bulbs -->
+        <div class="lg:col-span-6 flex items-center justify-center">
+          <div id="hero-truck-card"
+            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-gutter-lg overflow-hidden transition-all duration-300">
+            <!-- Subtle Asphalt Bay Lines -->
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
+                Bay 01 • Live Kitchen</span>
+            </div>
+
+            <!-- Stylized Top-Down/Angled Hungry Roadster Truck SVG -->
+            <svg id="hero-truck-svg" viewBox="0 0 520 320" class="w-full h-auto" role="img"
+              aria-label="Stylized Hungry Roadster food truck with clickable headlights and warm interior Edison bulbs">
+              <defs>
+                <linearGradient id="heroHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"></stop>
+                  <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+                </linearGradient>
+                <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF8E1" stop-opacity="1"></stop>
+                  <stop offset="45%" stop-color="#FFC107" stop-opacity="0.7"></stop>
+                  <stop offset="100%" stop-color="#FF5722" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+
+              <!-- Asphalt Road Underlay -->
+              <rect x="10" y="250" width="500" height="4" rx="2" fill="#3D382E"></rect>
+              <line x1="20" y1="268" x2="500" y2="268" stroke="#FFC107" stroke-width="2" stroke-dasharray="14 14"
+                opacity="0.55"></line>
+
+              <!-- Headlight Beams & Clickable Headlight Lens -->
+              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                aria-label="Toggle truck headlights">
+                <polygon class="hero-headlight" points="418,168 518,118 518,224 418,194" fill="url(#heroHeadlight)">
+                </polygon>
+                <rect x="404" y="152" width="44" height="54" rx="8" fill="transparent"></rect>
+              </g>
+
+              <!-- Truck Rear & Kitchen Box (Graffiti Dark Wrap + Amber LED Frame) -->
+              <rect x="64" y="64" width="246" height="176" rx="14" fill="#1A1A20" stroke="#FFC107" stroke-width="3">
+              </rect>
+              <!-- Graffiti Accent Stripes -->
+              <path d="M72 204 Q130 170 190 212 T302 192 L302 232 L72 232 Z" fill="#FF5722" opacity="0.28"></path>
+              <path d="M72 218 Q150 196 225 224 T302 210 L302 232 L72 232 Z" fill="#B4F0FF" opacity="0.16"></path>
+
+              <!-- Open Serving Window with Warm Edison Bulbs (clickable to toggle lights) -->
+              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                aria-label="Toggle truck interior Edison lights">
+                <rect id="hero-serving-window" x="96" y="88" width="182" height="84" rx="8" fill="#2C2210"
+                  stroke="#FFC107" stroke-width="2"></rect>
+                <!-- Warm Interior Bulbs -->
+                <circle class="edison-bulb" cx="124" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                <circle class="hero-bulb-core" cx="124" cy="106" r="4" fill="#FFF8E1"></circle>
+                <circle class="edison-bulb edison-bulb-delay" cx="164" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                <circle class="hero-bulb-core" cx="164" cy="106" r="4" fill="#FFF8E1"></circle>
+                <circle class="edison-bulb" cx="204" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                <circle class="hero-bulb-core" cx="204" cy="106" r="4" fill="#FFF8E1"></circle>
+                <circle class="edison-bulb edison-bulb-delay" cx="244" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                <circle class="hero-bulb-core" cx="244" cy="106" r="4" fill="#FFF8E1"></circle>
+              </g>
+
+              <!-- Serving Counter Shelf -->
+              <rect x="88" y="168" width="198" height="10" rx="4" fill="#FFC107"></rect>
+
+              <!-- Roof Neon Sign "hungry roadster" -->
+              <rect x="106" y="34" width="162" height="26" rx="8" fill="#0E0E10" stroke="#B4F0FF" stroke-width="2">
+              </rect>
+              <text x="187" y="52" text-anchor="middle" fill="#E0F7FA" font-family="Red Hat Display, sans-serif"
+                font-weight="800" font-size="13">HUNGRY ROADSTER</text>
+
+              <!-- Cab Section -->
+              <path d="M310 100 L382 100 C402 100 416 116 420 142 L426 196 C428 220 416 240 392 240 L310 240 Z"
+                fill="#141418" stroke="#FFC107" stroke-width="3"></path>
+              <!-- Windshield -->
+              <path d="M326 114 L378 114 C390 114 398 124 402 148 L326 148 Z" fill="#00363F" stroke="#B4F0FF"
+                stroke-width="1.5"></path>
+              <!-- Headlight Lens (clickable) -->
+              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                aria-label="Toggle truck headlights">
+                <rect class="hero-headlight-lens" x="414" y="166" width="10" height="26" rx="4" fill="#FFF8E1"></rect>
+                <rect x="404" y="156" width="34" height="46" rx="6" fill="transparent"></rect>
+              </g>
+
+              <!-- Wheels -->
+              <circle cx="136" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
+              <circle cx="136" cy="242" r="9" fill="#FFC107"></circle>
+              <circle cx="366" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
+              <circle cx="366" cy="242" r="9" fill="#FFC107"></circle>
+
+              <!-- Brand Badge on Door -->
+              <text x="187" y="210" text-anchor="middle" fill="#FFC107" font-family="Red Hat Display, sans-serif"
+                font-weight="900" font-size="16">WHAT YOU EAT</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Prompt -->
+      <div class="w-full max-w-6xl mx-auto flex items-center justify-between text-on-surface-variant z-10">
+        <span class="font-label text-label-sm uppercase text-amber-led" data-design-text-token="label-sm">Scroll to
+          Drive the Menu</span>
+        <span class="material-symbols-outlined text-amber-led animate-bounce"
+          aria-hidden="true">keyboard_double_arrow_down</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         STICKY "JUMP TO STOP" PILL BAR
+         ========================================================= -->
+    <nav aria-label="Jump to Menu Stop"
+      class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant py-gutter-sm px-page-margin">
+      <div class="max-w-6xl mx-auto flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+        <span class="font-label text-label-sm text-amber-led uppercase whitespace-nowrap pr-gutter-xs"
+          data-design-text-token="label-sm">Jump to Stop:</span>
+        <a href="#stop-1" data-jump-stop="1"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">1.
+          Frappuccino</a>
+        <a href="#stop-2" data-jump-stop="2"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">2.
+          Cold Bev</a>
+        <a href="#stop-3" data-jump-stop="3"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">3.
+          Hot Bev</a>
+        <a href="#stop-4" data-jump-stop="4"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">4.
+          Burger &amp; Fries</a>
+        <a href="#stop-5" data-jump-stop="5"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">5.
+          Sides</a>
+        <a href="#stop-6" data-jump-stop="6"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">6.
+          Garlic Bread</a>
+        <a href="#stop-7" data-jump-stop="7"
+          class="jump-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:border-amber-led whitespace-nowrap transition-colors duration-state-change">7.
+          Maggi</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         CORE MECHANIC: ZIGZAG HIGHWAY + 7 MENU STOPS
+         ========================================================= -->
+    <main id="menu-highway" class="relative w-full max-w-6xl mx-auto px-page-margin py-section">
+
+      <!-- Section Intro -->
+      <div class="text-center max-w-2xl mx-auto mb-gutter-xl flex flex-col items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">7 Roadside
+          Checkpoints</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ice-neon"
+          data-design-text-token="headline-lg">
+          The Midnight Menu Highway
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Keep scrolling to steer the Hungry Roadster truck through every bend and illuminate each stop.
+        </p>
+      </div>
+
+      <!-- Highway Canvas Container (holds dynamic SVG S-curve + moving Truck + 7 Stop Rows) -->
+      <div id="highway-canvas" class="relative flex flex-col gap-16 md:gap-24 py-gutter-xl">
+
+        <!-- Dynamic SVG Asphalt Road Overlay (Sized & Drawn to Match Checkpoints) -->
+        <svg id="highway-svg" class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible"
+          aria-hidden="true">
+          <defs>
+            <linearGradient id="truckHeadlightCone" x1="0" y1="0.5" x2="1" y2="0.5">
+              <stop offset="0%" stop-color="#FFE082" stop-opacity="0.78"></stop>
+              <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+            </linearGradient>
+            <filter id="amberGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer Amber LED Shoulder -->
+          <path id="road-shoulder" fill="none" stroke="#FFC107" stroke-width="58" stroke-linecap="round"
+            stroke-linejoin="round" opacity="0.16"></path>
+          <!-- Asphalt Roadbed -->
+          <path id="road-asphalt" fill="none" stroke="#18181D" stroke-width="50" stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <!-- Dashed Amber Center Line -->
+          <path id="road-centerline" fill="none" stroke="#FFC107" stroke-width="3" stroke-dasharray="16 16"
+            stroke-linecap="round" filter="url(#amberGlow)"></path>
+        </svg>
+
+        <!-- Dedicated z-20 Truck Layer so the Food Van drives above road & pylons -->
+        <svg id="truck-overlay-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
+          aria-hidden="true">
+          <!-- Scroll-Linked Moving Hungry Roadster Truck (top-down) -->
+          <g id="road-truck">
+            <!-- Headlight Beams ahead (+X direction before rotation) -->
+            <polygon points="24,-11 92,-30 92,30 24,11" fill="url(#truckHeadlightCone)"></polygon>
+            <!-- Truck Shadow -->
+            <rect x="-27" y="-16" width="54" height="32" rx="7" fill="#000000" opacity="0.55"></rect>
+            <!-- Truck Body -->
+            <rect x="-24" y="-13" width="35" height="26" rx="4" fill="#1A1A20" stroke="#FFC107" stroke-width="2.2">
+            </rect>
+            <!-- Warm Interior Glow Stripe -->
+            <rect x="-20" y="-9" width="24" height="18" rx="2" fill="#FF5722" opacity="0.45"></rect>
+            <!-- Roof Ice-Blue Neon Accent -->
+            <rect x="-14" y="-5" width="14" height="10" rx="2" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1.5">
+            </rect>
+            <!-- Taillights -->
+            <circle cx="-24" cy="-8" r="2" fill="#FF5722"></circle>
+            <circle cx="-24" cy="8" r="2" fill="#FF5722"></circle>
+            <!-- Cab -->
+            <path d="M11 -12 L22 -10 C25 -9 26 -5 26 0 C26 5 25 9 22 10 L11 12 Z" fill="#141418" stroke="#FFC107"
+              stroke-width="2.2"></path>
+            <!-- Windshield -->
+            <rect x="14" y="-7.5" width="5.5" height="15" rx="1.5" fill="#B4F0FF" opacity="0.88"></rect>
+            <!-- Headlights -->
+            <circle cx="25" cy="-6.5" r="2.2" fill="#FFF8E1"></circle>
+            <circle cx="25" cy="6.5" r="2.2" fill="#FFF8E1"></circle>
+          </g>
+        </svg>
+
+        <!-- =====================================================
+             STOP 1 — Premium Section (Frappuccino - 500 ml) [LEFT]
+             ===================================================== -->
+        <section id="stop-1" data-stop="1"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="1" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    1 • 500 ml</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Premium
+                    Section — Frappuccino</h3>
+                </div>
+                <span class="material-symbols-outlined text-amber-led" aria-hidden="true">local_cafe</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mocha Java Chip
+                    Frappuccino</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹90</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Caramel Java
+                    Chip Frappuccino</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹90</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hazelnut Java
+                    Chip Frappuccino</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹90</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Double Choco
+                    Chip Frappuccino</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹90</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Roadside Checkpoint Pylon -->
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="1" data-side="left"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              01
+            </div>
+          </div>
+          <div class="hidden md:block md:col-span-5"></div>
+        </section>
+
+        <!-- =====================================================
+             STOP 2 — Cold Beverage (M | L | XL | XXL) [RIGHT]
+             ===================================================== -->
+        <section id="stop-2" data-stop="2"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="hidden md:block md:col-span-5"></div>
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="2" data-side="right"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              02
+            </div>
+          </div>
+
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="2" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    2 • M | L | XL | XXL</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Cold
+                    Beverage</h3>
+                </div>
+                <span class="material-symbols-outlined text-tertiary" aria-hidden="true">ac_unit</span>
+              </header>
+
+              <!-- Size Header Row -->
+              <div
+                class="grid grid-cols-12 gap-gutter-xs items-center text-on-surface-variant border-b border-outline-variant pb-gutter-xs">
+                <span class="col-span-6 font-label text-label-sm uppercase"
+                  data-design-text-token="label-sm">Item</span>
+                <span class="col-span-6 font-price text-price-sm text-right tabular-nums"
+                  data-design-text-token="price-sm">M | L | XL | XXL</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold
+                    Coffee</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹40 | ₹50 | ₹60 | ₹70</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Hazelnut Cold Coffee</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Caramel Cold Coffee</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Strawberry Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Butterscotch Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Vanilla Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Blackcurrant Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Chocolate Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface" data-design-text-token="body-md">Oreo
+                    Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">KitKat Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Hazelnut Chocolate Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
+                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Hazelnut KitKat Shake</span>
+                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                    data-design-text-token="price-sm">₹70 | ₹80 | ₹90 | ₹100</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STOP 3 — Hot Beverage [LEFT]
+             ===================================================== -->
+        <section id="stop-3" data-stop="3"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="3" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    3 • Steaming Hot</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Hot Beverage
+                  </h3>
+                </div>
+                <span class="material-symbols-outlined text-graffiti-orange" aria-hidden="true">coffee</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Classic Hot
+                    Coffee</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹20 / ₹30 / ₹50</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Latte</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹50</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface"
+                    data-design-text-token="body-md">Cappuccino</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹50</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hot
+                    Chocolate</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹69</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="3" data-side="left"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              03
+            </div>
+          </div>
+          <div class="hidden md:block md:col-span-5"></div>
+        </section>
+
+        <!-- =====================================================
+             STOP 4 — Burger & Fries [RIGHT]
+             ===================================================== -->
+        <section id="stop-4" data-stop="4"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="hidden md:block md:col-span-5"></div>
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="4" data-side="right"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              04
+            </div>
+          </div>
+
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="4" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    4 • Hot Off the Grill</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Burger &amp;
+                    Fries</h3>
+                </div>
+                <span class="material-symbols-outlined text-amber-led" aria-hidden="true">lunch_dining</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">French
+                    Fries</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹49</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Peri Peri French
+                    Fries</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Crispy Veg
+                    Burger</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Crispy Veg
+                    Double Patty Burger</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹89</span>
+                </div>
+              </div>
+
+              <footer
+                class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-amber-led uppercase"
+                  data-design-text-token="label-sm">Add-on: Single Cheese Slice</span>
+                <span class="font-price text-price-sm text-amber-led tabular-nums"
+                  data-design-text-token="price-sm">₹20</span>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STOP 5 — Sides [LEFT]
+             ===================================================== -->
+        <section id="stop-5" data-stop="5"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="5" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    5 • Crispy Bites</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sides</h3>
+                </div>
+                <span class="material-symbols-outlined text-graffiti-orange" aria-hidden="true">fastfood</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheese
+                    Balls</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹49</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Spring
+                    Rolls</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Paneer
+                    Stick</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheesey Corn
+                    Nuggets</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Chilli Garlic
+                    Patato Shorts</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Onion
+                    Rings</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Veggie
+                    Fingers</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="5" data-side="left"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              05
+            </div>
+          </div>
+          <div class="hidden md:block md:col-span-5"></div>
+        </section>
+
+        <!-- =====================================================
+             STOP 6 — Garlic Bread [RIGHT]
+             ===================================================== -->
+        <section id="stop-6" data-stop="6"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="hidden md:block md:col-span-5"></div>
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="6" data-side="right"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              06
+            </div>
+          </div>
+
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="6" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    6 • Oven Toasted</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Garlic Bread
+                  </h3>
+                </div>
+                <span class="material-symbols-outlined text-amber-led" aria-hidden="true">bakery_dining</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheese Garlic
+                    Bread</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹59</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Veg Loaded
+                    Garlic Bread</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹69</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheese Burst
+                    Garlic Bread</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹79</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STOP 7 — Maggi [LEFT]
+             ===================================================== -->
+        <section id="stop-7" data-stop="7"
+          class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
+          <div class="md:col-span-5 pl-12 md:pl-0">
+            <article data-stop-card="7" data-component-id="card-elevated" data-component-type="card"
+              data-component-variant="elevated"
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <header
+                class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Stop
+                    7 • Midnight Classic</span>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Maggi</h3>
+                </div>
+                <span class="material-symbols-outlined text-graffiti-orange" aria-hidden="true">ramen_dining</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Plain
+                    Maggi</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹50</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Masala
+                    Maggi</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹60</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cheese Makhni
+                    Maggi</span>
+                  <span class="font-price text-price-md text-amber-led tabular-nums"
+                    data-design-text-token="price-md">₹79</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+            <div data-checkpoint="7" data-side="left"
+              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              07
+            </div>
+          </div>
+          <div class="hidden md:block md:col-span-5"></div>
+        </section>
+
+        <!-- Destination Pit-Stop Marker at Bottom of Road -->
+        <div class="relative z-10 flex flex-col items-center justify-center pt-gutter-lg">
+          <div id="pit-stop-marker"
+            class="w-14 h-14 rounded-full bg-primary text-on-primary border-4 border-surface flex items-center justify-center amber-led-soft">
+            <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+          </div>
+          <span class="font-label text-label-sm text-amber-led uppercase mt-gutter-xs"
+            data-design-text-token="label-sm">Hungry Roadster</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- =========================================================
+         CUSTOMER REVIEWS & NIGHT VIBE PHOTO GALLERY
+         ========================================================= -->
+    <section id="night-vibe" class="border-t border-outline-variant bg-surface-container-low py-section px-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Street
+              Cred &amp; Real Shots</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ice-neon neon-ice-text"
+              data-design-text-token="headline-lg">
+              Customer Reviews &amp; Night Vibe
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Late-night regulars, real truck snapshots under the amber LEDs, and crowd-favorite orders.
+            </p>
+          </div>
+          <div
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-amber-led self-start md:self-auto">
+            <span class="material-symbols-outlined text-amber-led text-title-md"
+              style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-price text-price-md text-amber-led tabular-nums"
+              data-design-text-token="price-md">4.9</span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">• 320+ Night
+              Orders</span>
+          </div>
+        </div>
+
+        <!-- Customer Reviews Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article
+            class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-0.5 text-amber-led" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 1 &amp;
+                  7</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;The Hazelnut Java Chip Frappuccino at 11 PM hits different. Paired it with Cheese Makhni Maggi
+                right under the warm bulbs—best midnight hangout.&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Rohan
+                Mehta</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Night
+                Regular</span>
+            </footer>
+          </article>
+
+          <article
+            class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-0.5 text-amber-led" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 4 &amp;
+                  6</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;Crispy Veg Double Patty Burger with extra cheese slice and Cheese Burst Garlic Bread came out
+                piping hot in five minutes. Super pocket-friendly too.&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Ananya
+                Verma</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Weekend
+                Crew</span>
+            </footer>
+          </article>
+
+          <article
+            class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-0.5 text-amber-led" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 2 &amp;
+                  5</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                &#34;Love the graffiti wrap and LED vibe! Hazelnut KitKat Shake XXL plus Peri Peri Fries and Cheese
+                Balls is our go-to post-work order.&#34;
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Kabir
+                Malhotra</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tech Park
+                Mile</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Customer Video Reviews -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-amber-led">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Video Reviews
+              </h3>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tap play •
+              Double-click video for full frame</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Video Review 1 -->
+            <article
+              class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <div class="video-card-stage relative h-52 bg-asphalt overflow-hidden group cursor-pointer"
+                title="Double-click for full-frame road view">
+                <video class="video-reel-media w-full h-full object-cover object-[center_25%]"
+                  poster="assets/ads-video-poster.jpg" preload="metadata" playsinline>
+                  <source src="assets/Ads%20video.mp4" type="video/mp4">
+                </video>
+                <div
+                  class="video-overlay absolute inset-0 bg-scrim/35 flex items-center justify-center transition-opacity duration-200">
+                  <button type="button" data-video-play="0" aria-label="Play video review by Priya Sharma"
+                    class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center amber-led-soft transition-transform duration-state-change hover:scale-105 active:scale-95">
+                    <span class="material-symbols-outlined video-play-icon" aria-hidden="true">play_arrow</span>
+                  </button>
+                </div>
+                <button type="button" data-video-mute="0" aria-label="Mute or unmute video"
+                  class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                </button>
+                <button type="button" data-video-expand="0" aria-label="Open full-frame video with border road"
+                  class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+                </button>
+                <span
+                  class="video-duration-pill absolute top-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-amber-led font-price text-price-sm text-amber-led tabular-nums"
+                  data-design-text-token="price-sm">--:--</span>
+                <span
+                  class="video-status-pill absolute bottom-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-outline-variant font-label text-label-sm text-on-surface"
+                  data-design-text-token="label-sm">Double-click Full</span>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-surface-container-highest">
+                  <div class="video-progress-fill h-full w-0 bg-primary transition-all duration-100"></div>
+                </div>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">&#34;Thickest Mocha
+                  Java Chip Frappuccino in town—500 ml for ₹90 is unbeatable.&#34;</p>
+                <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Priya
+                    Sharma</span>
+                  <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 1</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Video Review 2 -->
+            <article
+              class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <div class="video-card-stage relative h-52 bg-asphalt overflow-hidden group cursor-pointer"
+                title="Double-click for full-frame road view">
+                <video class="video-reel-media w-full h-full object-cover object-[center_25%]"
+                  poster="assets/doremon-poster.jpg" preload="metadata" playsinline>
+                  <source src="assets/Doremon.mp4" type="video/mp4">
+                </video>
+                <div
+                  class="video-overlay absolute inset-0 bg-scrim/35 flex items-center justify-center transition-opacity duration-200">
+                  <button type="button" data-video-play="1" aria-label="Play video review by Arjun Kapoor"
+                    class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center amber-led-soft transition-transform duration-state-change hover:scale-105 active:scale-95">
+                    <span class="material-symbols-outlined video-play-icon" aria-hidden="true">play_arrow</span>
+                  </button>
+                </div>
+                <button type="button" data-video-mute="1" aria-label="Mute or unmute video"
+                  class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                </button>
+                <button type="button" data-video-expand="1" aria-label="Open full-frame video with border road"
+                  class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+                </button>
+                <span
+                  class="video-duration-pill absolute top-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-amber-led font-price text-price-sm text-amber-led tabular-nums"
+                  data-design-text-token="price-sm">--:--</span>
+                <span
+                  class="video-status-pill absolute bottom-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-outline-variant font-label text-label-sm text-on-surface"
+                  data-design-text-token="label-sm">Double-click Full</span>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-surface-container-highest">
+                  <div class="video-progress-fill h-full w-0 bg-primary transition-all duration-100"></div>
+                </div>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">&#34;Watching them
+                  grill Crispy Veg Double Patty Burgers under the Edison bulbs is pure late-night therapy.&#34;</p>
+                <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Arjun
+                    Kapoor</span>
+                  <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 4</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Video Review 3 -->
+            <article
+              class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+              <div class="video-card-stage relative h-52 bg-asphalt overflow-hidden group cursor-pointer"
+                title="Double-click for full-frame road view">
+                <video class="video-reel-media w-full h-full object-cover object-[center_25%]"
+                  poster="assets/zombie-poster.jpg" preload="metadata" playsinline>
+                  <source src="assets/Zombie.mp4" type="video/mp4">
+                </video>
+                <div
+                  class="video-overlay absolute inset-0 bg-scrim/35 flex items-center justify-center transition-opacity duration-200">
+                  <button type="button" data-video-play="2" aria-label="Play video review by Sneha Joshi"
+                    class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center amber-led-soft transition-transform duration-state-change hover:scale-105 active:scale-95">
+                    <span class="material-symbols-outlined video-play-icon" aria-hidden="true">play_arrow</span>
+                  </button>
+                </div>
+                <button type="button" data-video-mute="2" aria-label="Mute or unmute video"
+                  class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                </button>
+                <button type="button" data-video-expand="2" aria-label="Open full-frame video with border road"
+                  class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+                </button>
+                <span
+                  class="video-duration-pill absolute top-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-amber-led font-price text-price-sm text-amber-led tabular-nums"
+                  data-design-text-token="price-sm">--:--</span>
+                <span
+                  class="video-status-pill absolute bottom-3 left-3 px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/95 border border-outline-variant font-label text-label-sm text-on-surface"
+                  data-design-text-token="label-sm">Double-click Full</span>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-surface-container-highest">
+                  <div class="video-progress-fill h-full w-0 bg-primary transition-all duration-100"></div>
+                </div>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">&#34;Cheese Burst
+                  Garlic Bread + Masala Maggi with friends after 10 PM—10/10 vibe.&#34;</p>
+                <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sneha
+                    Joshi</span>
+                  <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">Stop 6 &amp;
+                    7</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Interactive Night Vibe Photo Gallery -->
+        <div class="bg-surface-container border border-amber-led rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-amber-led">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Night Vibe
+                Photo Gallery</span>
+            </div>
+            <span id="gallery-caption" class="font-body text-body-md text-on-surface-variant"
+              data-design-text-token="body-md">Ice-blue neon roof sign &amp; warm Edison serving hatch</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <!-- Featured Active Photo -->
+            <div
+              class="lg:col-span-8 relative h-64 sm:h-80 rounded-lg overflow-hidden border border-outline-variant bg-asphalt">
+              <img id="gallery-main-img" src="assets/truck-night-setup.jpg"
+                alt="Hungry Roadster truck lit up at night with ice-blue neon roof sign"
+                class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-md flex items-center justify-between">
+                <span id="gallery-badge"
+                  class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest/95 border border-amber-led font-label text-label-sm text-amber-led uppercase"
+                  data-design-text-token="label-sm">Shot 01 / 05 • Night Setup</span>
+              </div>
+            </div>
+
+            <!-- Clickable Thumbnail Strip -->
+            <div class="lg:col-span-4 grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-2 gap-gutter-sm">
+              <button type="button" data-gallery-idx="0"
+                class="gallery-thumb relative h-24 lg:h-auto rounded-md overflow-hidden border-2 border-amber-led focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-label="View night setup photo">
+                <img src="assets/truck-night-setup.jpg" alt="Night setup with neon sign"
+                  class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-gallery-idx="1"
+                class="gallery-thumb relative h-24 lg:h-auto rounded-md overflow-hidden border border-outline-variant hover:border-amber-led focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-label="View LED serving window photo">
+                <img src="assets/led-serving-window.jpg" alt="LED serving window and digital menus"
+                  class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-gallery-idx="2"
+                class="gallery-thumb relative h-24 lg:h-auto rounded-md overflow-hidden border border-outline-variant hover:border-amber-led focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-label="View signature cold coffee photo">
+                <img src="assets/signature-cold-coffee.jpg" alt="Signature Hungry Roadster iced coffee cups"
+                  class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-gallery-idx="3"
+                class="gallery-thumb relative h-24 lg:h-auto rounded-md overflow-hidden border border-outline-variant hover:border-amber-led focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-label="View graffiti side wrap photo">
+                <img src="assets/graffiti-wrap.jpg" alt="Full graffiti wrap on Hungry Roadster truck"
+                  class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-gallery-idx="4"
+                class="gallery-thumb relative h-24 lg:h-auto col-span-2 sm:col-span-1 lg:col-span-2 rounded-md overflow-hidden border border-outline-variant hover:border-amber-led focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                aria-label="View open kitchen hatch photo">
+                <img src="assets/open-kitchen-hatch.jpg" alt="Open serving hatch and warm interior bulbs"
+                  class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER SECTION ("Final Pit Stop")
+         ========================================================= -->
+    <footer id="final-pit-stop"
+      class="border-t border-amber-led bg-surface-container-lowest pt-section pb-24 px-page-margin">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left: Brand, Live Operating Hours & High-Contrast WhatsApp CTA -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Parked
+                &amp; Serving Hot</span>
+              <span id="live-kitchen-badge"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">sensors</span>
+                <span id="live-kitchen-text" data-design-text-token="label-sm">Open Now • Till 10:00 PM</span>
+              </span>
+            </div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ice-neon neon-ice-text"
+              data-design-text-token="headline-lg">
+              Hungry Roadster
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              Check tonight&#39;s serving hours, navigate straight to the truck, or drop us a quick rating on Google.
+            </p>
+          </div>
+
+          <!-- Interactive Operating Hours Card -->
+          <div
+            class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-amber-led">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Operating
+                  Hours</span>
+              </div>
+              <span id="hours-countdown" class="font-price text-price-sm text-tertiary tabular-nums"
+                data-design-text-token="price-sm">Night Shift</span>
+            </div>
+
+            <!-- Day Selector Pills -->
+            <div class="grid grid-cols-7 gap-gutter-xs" role="tablist" aria-label="Select day for operating hours">
+              <button type="button" data-day="1"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">M</button>
+              <button type="button" data-day="2"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">T</button>
+              <button type="button" data-day="3"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">W</button>
+              <button type="button" data-day="4"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">T</button>
+              <button type="button" data-day="5"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">F</button>
+              <button type="button" data-day="6"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">S</button>
+              <button type="button" data-day="0"
+                class="day-pill py-1.5 rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface hover:border-amber-led">S</button>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <span id="selected-day-label" class="font-body text-body-md text-on-surface-variant"
+                data-design-text-token="body-md">Wednesday Hours</span>
+              <span id="selected-day-hours" class="font-price text-price-md text-amber-led tabular-nums"
+                data-design-text-token="price-md">6:00 PM – 10:00 PM</span>
+            </div>
+
+            <div
+              class="border-t border-outline-variant pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant"
+                data-design-text-token="label-sm">Service</span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                Dine-In &amp; Takeaway Only <span class="text-amber-led">• No Home Delivery</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Contact
+              Us</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="https://wa.me/7827595326?text=Hi%20Hungry%20Roadster!" target="_blank" rel="noopener noreferrer"
+                data-component-id="button-primary" data-component-type="button" data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03] active:scale-[0.98]">
+                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">WhatsApp</span>
+              </a>
+
+              <a href="https://www.instagram.com/hungryroadster/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.03] active:scale-[0.98]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span data-design-text-token="label-lg">Instagram</span>
+              </a>
+
+              <a href="https://maps.app.goo.gl/kW2pQ5UekvCqiW6u6" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg amber-led-soft transition-transform duration-state-change ease-state-change hover:scale-[1.03] active:scale-[0.98]">
+                <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-lg">Navigate to Location</span>
+              </a>
+
+              <a href="#top"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-amber-led transition-colors duration-state-change">
+                <span class="material-symbols-outlined" aria-hidden="true">north</span>
+                <span data-design-text-token="label-lg">Back to Start</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Google Reviews & Quick Rating Card -->
+        <div
+          class="lg:col-span-7 bg-surface-container border border-amber-led rounded-lg overflow-hidden flex flex-col justify-between">
+          <!-- Google Review Header Bar -->
+          <div
+            class="px-gutter-lg py-gutter-md bg-surface-container-high border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-amber-led" aria-hidden="true">reviews</span>
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Google
+                Reviews</span>
+            </div>
+            <span class="font-price text-price-sm text-amber-led tabular-nums" data-design-text-token="price-sm">4.9 ★ •
+              320+ Reviews</span>
+          </div>
+
+          <!-- Rating Hero & Interactive Star Selector -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+            <div
+              class="bg-surface-dim border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div
+                  class="w-14 h-14 rounded-lg bg-surface-container-high border border-amber-led flex items-center justify-center">
+                  <span class="font-display text-headline-md text-amber-led tabular-nums"
+                    data-design-text-token="headline-md">4.9</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-0.5 text-amber-led" aria-label="4.9 out of 5 stars on Google">
+                    <span class="material-symbols-outlined text-title-md"
+                      style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md"
+                      style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md"
+                      style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md"
+                      style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md"
+                      style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  </div>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Loved
+                    our late-night shakes, burgers or Maggi?</span>
+                </div>
+              </div>
+
+              <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg amber-led-soft transition-transform duration-state-change hover:scale-[1.03] active:scale-[0.98] whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rate_review</span>
+                <span data-design-text-token="label-lg">Write a Google Review</span>
+              </a>
+            </div>
+
+            <!-- Interactive Tap-to-Rate Stars -->
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+              <span id="google-rate-prompt" class="font-label text-label-sm text-on-surface-variant"
+                data-design-text-token="label-sm">Tap a star to rate your Hungry Roadster stop:</span>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Rate Hungry Roadster on Google">
+                <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                  data-star="1" aria-label="Rate 1 star on Google"
+                  class="google-star-btn text-outline hover:text-amber-led transition-colors"><span
+                    class="material-symbols-outlined text-headline-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></a>
+                <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                  data-star="2" aria-label="Rate 2 stars on Google"
+                  class="google-star-btn text-outline hover:text-amber-led transition-colors"><span
+                    class="material-symbols-outlined text-headline-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></a>
+                <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                  data-star="3" aria-label="Rate 3 stars on Google"
+                  class="google-star-btn text-outline hover:text-amber-led transition-colors"><span
+                    class="material-symbols-outlined text-headline-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></a>
+                <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                  data-star="4" aria-label="Rate 4 stars on Google"
+                  class="google-star-btn text-outline hover:text-amber-led transition-colors"><span
+                    class="material-symbols-outlined text-headline-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></a>
+                <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+                  data-star="5" aria-label="Rate 5 stars on Google"
+                  class="google-star-btn text-amber-led hover:text-amber-led transition-colors"><span
+                    class="material-symbols-outlined text-headline-md"
+                    style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></a>
+              </div>
+            </div>
+
+            <!-- Featured Google Review Snippets -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div
+                class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Siddharth
+                    R.</span>
+                  <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">5.0 ★
+                    Google</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">&#34;Best
+                  midnight cold coffee &amp; Cheese Burst Garlic Bread spot—super quick service.&#34;</p>
+              </div>
+              <div
+                class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Meera
+                    K.</span>
+                  <span class="font-label text-label-sm text-amber-led" data-design-text-token="label-sm">5.0 ★
+                    Google</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">&#34;Hazelnut
+                  Java Chip Frappuccino + Masala Maggi is our fixed late-night ritual.&#34;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Bar with Direct Google Review Link -->
+          <div
+            class="px-gutter-lg py-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verified
+              Hungry Roadster Google Profile</span>
+            <a href="https://g.page/r/CSkh_dWb7NjRECE/review" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-label-sm hover:bg-surface-bright whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-sm">Open Google Review</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Contact Button -->
+    <a href="https://wa.me/7827595326?text=Hi%20Hungry%20Roadster!" target="_blank" rel="noopener noreferrer"
+      aria-label="Contact us on WhatsApp" data-component-id="button-icon" data-component-type="button"
+      data-component-variant="icon"
+      class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-gutter-xs px-gutter-md h-12 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg shadow-lg transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp">
+      <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+      <span class="hidden sm:inline" data-design-text-token="label-lg">WhatsApp</span>
+    </a>
+
+  </div>
+
+  <!-- =========================================================
+       FULL-FRAME VIDEO MODAL WITH PERIMETER ROAD & FOOD VAN
+       ========================================================= -->
+  <div id="video-cinema-modal" role="dialog" aria-modal="true" aria-labelledby="cinema-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-asphalt/95 backdrop-blur-md p-3 sm:p-6">
+    <div id="video-cinema-frame"
+      class="relative w-full max-w-5xl rounded-[28px] bg-surface-container-lowest/95 p-7 sm:p-10 flex flex-col gap-3 shadow-2xl">
+
+      <!-- Perimeter Asphalt Road + Food Van Driving Around Video Duration -->
+      <svg id="cinema-road-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="cinemaHeadlightCone" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#FFE082" stop-opacity="0.85"></stop>
+            <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+          </linearGradient>
+          <filter id="cinemaAmberGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+            <feMerge>
+              <feMergeNode in="blur"></feMergeNode>
+              <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Outer Amber LED Shoulder -->
+        <path id="cinema-road-shoulder" fill="none" stroke="#FFC107" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round" opacity="0.16"></path>
+        <!-- Asphalt Road Track -->
+        <path id="cinema-road-asphalt" fill="none" stroke="#18181D" stroke-width="26" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <!-- Dashed Centerline -->
+        <path id="cinema-road-centerline" fill="none" stroke="#FFC107" stroke-width="2" stroke-dasharray="12 12"
+          stroke-linecap="round" opacity="0.55"></path>
+        <!-- Video Progress Lit Trail -->
+        <path id="cinema-road-progress" fill="none" stroke="#FFC107" stroke-width="3.2" stroke-linecap="round"
+          filter="url(#cinemaAmberGlow)"></path>
+
+        <!-- Top-Down Hungry Roadster Food Van -->
+        <g id="cinema-road-truck">
+          <polygon points="18,-8 72,-22 72,22 18,8" fill="url(#cinemaHeadlightCone)"></polygon>
+          <rect x="-20" y="-12" width="40" height="24" rx="5" fill="#000000" opacity="0.6"></rect>
+          <rect x="-18" y="-10" width="26" height="20" rx="3" fill="#1A1A20" stroke="#FFC107" stroke-width="1.8"></rect>
+          <rect x="-15" y="-7" width="18" height="14" rx="2" fill="#FF5722" opacity="0.5"></rect>
+          <rect x="-10" y="-4" width="10" height="8" rx="1.5" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1.2"></rect>
+          <circle cx="-18" cy="-6" r="1.6" fill="#FF5722"></circle>
+          <circle cx="-18" cy="6" r="1.6" fill="#FF5722"></circle>
+          <path d="M8 -9 L17 -7.5 C19.5 -6.8 20 -4 20 0 C20 4 19.5 6.8 17 7.5 L8 9 Z" fill="#141418"
+            stroke="#FFC107" stroke-width="1.8"></path>
+          <rect x="11" y="-5.5" width="4.2" height="11" rx="1" fill="#B4F0FF" opacity="0.9"></rect>
+          <circle cx="19" cy="-5" r="1.8" fill="#FFF8E1"></circle>
+          <circle cx="19" cy="5" r="1.8" fill="#FFF8E1"></circle>
+        </g>
+      </svg>
+
+      <!-- Full-Frame Video Viewport -->
+      <div class="relative z-10 w-full rounded-xl overflow-hidden border border-outline-variant bg-black">
+        <video id="cinema-video" class="w-full max-h-[68vh] object-contain bg-black cursor-pointer"
+          playsinline></video>
+        <img id="cinema-image"
+          class="hidden w-full h-[56vh] sm:h-[65vh] object-cover bg-black cursor-pointer video-reel-img" alt="">
+      </div>
+
+      <!-- Bottom HUD Controls -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm px-1">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" id="cinema-play-btn" aria-label="Play or pause video"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm amber-led-soft hover:scale-[1.03] transition-transform">
+            <span class="material-symbols-outlined text-title-md" id="cinema-play-icon" aria-hidden="true">pause</span>
+            <span id="cinema-play-label">Pause</span>
+          </button>
+
+          <button type="button" id="cinema-mute-btn" aria-label="Mute or unmute video"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="cinema-mute-icon"
+              aria-hidden="true">volume_up</span>
+            <span id="cinema-mute-label">Sound On</span>
+          </button>
+
+          <span id="cinema-time-label"
+            class="font-price text-price-sm text-amber-led tabular-nums px-gutter-sm py-1 rounded-full bg-surface-container border border-outline-variant">
+            0:00 / 0:00 • 0% Lap
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="cinema-title" class="font-label text-label-sm text-on-surface-variant hidden sm:inline">Hungry
+            Roadster</span>
+          <button type="button" id="cinema-close-btn" aria-label="Close full-frame video"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-label-sm hover:bg-surface-bright transition-colors">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+
+
+
+</body>
+
+</html>
