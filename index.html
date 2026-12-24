@@ -27,28 +27,29 @@
          HERO SECTION (Full-Viewport Night Street-Food Header)
          ========================================================= -->
     <header id="top"
-      class="relative min-h-screen flex flex-col justify-between px-page-margin py-gutter-lg md:py-gutter-xl border-b border-outline-variant overflow-hidden">
+      class="relative min-h-[100dvh] flex flex-col justify-between px-4 sm:px-page-margin py-gutter-md sm:py-gutter-lg md:py-gutter-xl border-b border-outline-variant overflow-hidden">
 
       <!-- Top Bar: Logo Mark & Operating Status -->
-      <nav aria-label="Primary" class="w-full max-w-6xl mx-auto flex items-center justify-between gap-gutter-md z-10">
-        <a href="#top" class="inline-flex items-center gap-gutter-sm group">
+      <nav aria-label="Primary"
+        class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-md z-10">
+        <a href="#top" class="inline-flex items-center gap-2 sm:gap-gutter-sm group min-w-0">
           <img src="assets/logo.jpg" alt="The Hungry Roadster official logo"
-            class="w-11 h-11 rounded-full object-contain bg-black p-0.5 border border-amber-led">
-          <span class="font-display text-title-lg text-ice-neon tracking-tight" data-design-text-token="title-lg">Hungry
-            Roadster</span>
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-contain bg-black p-0.5 border border-amber-led shrink-0">
+          <span class="font-display text-base sm:text-title-lg text-ice-neon tracking-tight truncate"
+            data-design-text-token="title-lg">Hungry Roadster</span>
         </a>
 
-        <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-gutter-sm">
           <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-amber-led font-label text-label-sm text-amber-led whitespace-nowrap">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">nights_stay</span>
+            class="inline-flex items-center gap-1 sm:gap-gutter-xs px-2.5 sm:px-gutter-md py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led font-label text-[11px] sm:text-label-sm text-amber-led whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">nights_stay</span>
             <span data-design-text-token="label-sm"><span class="hidden sm:inline">Open Nightly • </span>6 PM – 10
               PM</span>
           </span>
 
           <a href="contact.html"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors whitespace-nowrap">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">forum</span>
+            class="inline-flex items-center gap-1 sm:gap-gutter-xs px-2.5 sm:px-gutter-md py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-[11px] sm:text-label-sm hover:border-amber-led transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">forum</span>
             <span data-design-text-token="label-sm">Contact Us</span>
           </a>
         </div>
@@ -56,7 +57,7 @@
 
       <!-- Hero Centerpiece: Neon Title + Stylized Top-Down/Angled Truck Illustration -->
       <div
-        class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center my-auto py-gutter-xl z-10">
+        class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center my-auto py-gutter-lg sm:py-gutter-xl z-10">
 
         <!-- Left Column: Brand Copy & CTAs -->
         <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
@@ -91,22 +92,22 @@
 
           <!-- Service Mode Notice -->
           <div
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
-            <span class="material-symbols-outlined text-label-sm text-amber-led" aria-hidden="true">storefront</span>
+            class="inline-flex flex-wrap items-center gap-gutter-xs px-3 sm:px-gutter-md py-1.5 sm:py-gutter-xs rounded-full bg-surface-container border border-outline-variant max-w-full">
+            <span class="material-symbols-outlined text-label-sm text-amber-led shrink-0" aria-hidden="true">storefront</span>
             <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
               Dine-In &amp; Takeaway Only <span class="text-amber-led">• No Home Delivery</span>
             </span>
           </div>
 
           <!-- Quick Proof Strip: Real Cold Coffee & Night Truck Thumbnails -->
-          <div class="flex items-center gap-gutter-md pt-gutter-sm">
-            <div class="flex -space-x-2">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-gutter-md pt-gutter-sm">
+            <div class="flex -space-x-2 shrink-0">
               <img src="assets/truck-night-setup.jpg" alt="Hungry Roadster truck lit at night"
-                class="w-12 h-12 rounded-md object-cover border border-amber-led">
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-md object-cover border border-amber-led">
               <img src="assets/signature-cold-coffee.jpg" alt="Hungry Roadster signature iced coffee cups"
-                class="w-12 h-12 rounded-md object-cover border border-amber-led">
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-md object-cover border border-amber-led">
             </div>
-            <div class="flex flex-col">
+            <div class="flex flex-col min-w-0">
               <span class="font-label text-label-lg text-amber-led" data-design-text-token="label-lg">7 Highway Stops •
                 ₹20 to ₹100</span>
               <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Scroll to
@@ -118,7 +119,7 @@
         <!-- Right Column: Stylized Angled/Top-Down Food Truck Illustration with Headlights & Warm Bulbs -->
         <div class="lg:col-span-6 flex items-center justify-center">
           <div id="hero-truck-card"
-            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-gutter-lg overflow-hidden transition-all duration-300">
+            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300">
             <!-- Subtle Asphalt Bay Lines -->
             <div class="flex items-center justify-between mb-gutter-sm">
               <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
@@ -225,8 +226,8 @@
          STICKY "JUMP TO STOP" PILL BAR
          ========================================================= -->
     <nav aria-label="Jump to Menu Stop"
-      class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant py-gutter-sm px-page-margin">
-      <div class="max-w-6xl mx-auto flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+      class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant py-2 sm:py-gutter-sm px-4 sm:px-page-margin">
+      <div id="jump-bar-scroll" class="max-w-6xl mx-auto flex items-center gap-1.5 sm:gap-gutter-sm overflow-x-auto no-scrollbar">
         <span class="font-label text-label-sm text-amber-led uppercase whitespace-nowrap pr-gutter-xs"
           data-design-text-token="label-sm">Jump to Stop:</span>
         <a href="#stop-1" data-jump-stop="1"
@@ -256,10 +257,10 @@
     <!-- =========================================================
          CORE MECHANIC: ZIGZAG HIGHWAY + 7 MENU STOPS
          ========================================================= -->
-    <main id="menu-highway" class="relative w-full max-w-6xl mx-auto px-page-margin py-section">
+    <main id="menu-highway" class="relative w-full max-w-6xl mx-auto px-4 sm:px-page-margin py-10 sm:py-section">
 
       <!-- Section Intro -->
-      <div class="text-center max-w-2xl mx-auto mb-gutter-xl flex flex-col items-center gap-gutter-sm">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-gutter-xl flex flex-col items-center gap-gutter-sm">
         <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">7 Roadside
           Checkpoints</span>
         <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-ice-neon"
@@ -272,7 +273,7 @@
       </div>
 
       <!-- Highway Canvas Container (holds dynamic SVG S-curve + moving Truck + 7 Stop Rows) -->
-      <div id="highway-canvas" class="relative flex flex-col gap-16 md:gap-24 py-gutter-xl">
+      <div id="highway-canvas" class="relative flex flex-col gap-10 sm:gap-16 md:gap-24 py-gutter-md sm:py-gutter-xl">
 
         <!-- Dynamic SVG Asphalt Road Overlay (Sized & Drawn to Match Checkpoints) -->
         <svg id="highway-svg" class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible"
@@ -338,10 +339,10 @@
              ===================================================== -->
         <section id="stop-1" data-stop="1"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="1" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -383,9 +384,9 @@
           </div>
 
           <!-- Roadside Checkpoint Pylon -->
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="1" data-side="left"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               01
             </div>
           </div>
@@ -398,17 +399,17 @@
         <section id="stop-2" data-stop="2"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
           <div class="hidden md:block md:col-span-5"></div>
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="2" data-side="right"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               02
             </div>
           </div>
 
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="2" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -422,84 +423,83 @@
 
               <!-- Size Header Row -->
               <div
-                class="grid grid-cols-12 gap-gutter-xs items-center text-on-surface-variant border-b border-outline-variant pb-gutter-xs">
-                <span class="col-span-6 font-label text-label-sm uppercase"
-                  data-design-text-token="label-sm">Item</span>
-                <span class="col-span-6 font-price text-price-sm text-right tabular-nums"
+                class="flex items-center justify-between gap-2 text-on-surface-variant border-b border-outline-variant pb-gutter-xs">
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Item</span>
+                <span class="font-price text-[11px] sm:text-price-sm text-right tabular-nums whitespace-nowrap"
                   data-design-text-token="price-sm">M | L | XL | XXL</span>
               </div>
 
-              <div class="flex flex-col gap-gutter-xs">
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold
+              <div class="flex flex-col gap-2 sm:gap-gutter-xs">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold
                     Coffee</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹40 | ₹50 | ₹60 | ₹70</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Hazelnut Cold Coffee</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Caramel Cold Coffee</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Strawberry Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Butterscotch Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Vanilla Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Blackcurrant Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Chocolate Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface" data-design-text-token="body-md">Oreo
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Oreo
                     Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">KitKat Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Hazelnut Chocolate Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
                 </div>
-                <div class="grid grid-cols-12 gap-gutter-xs items-baseline">
-                  <span class="col-span-6 font-body text-body-md text-on-surface"
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
+                  <span class="font-body text-body-md text-on-surface"
                     data-design-text-token="body-md">Hazelnut KitKat Shake</span>
-                  <span class="col-span-6 font-price text-price-sm text-amber-led text-right tabular-nums"
+                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹70 | ₹80 | ₹90 | ₹100</span>
                 </div>
               </div>
@@ -512,10 +512,10 @@
              ===================================================== -->
         <section id="stop-3" data-stop="3"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="3" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -555,9 +555,9 @@
             </article>
           </div>
 
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="3" data-side="left"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               03
             </div>
           </div>
@@ -570,17 +570,17 @@
         <section id="stop-4" data-stop="4"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
           <div class="hidden md:block md:col-span-5"></div>
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="4" data-side="right"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               04
             </div>
           </div>
 
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="4" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -635,10 +635,10 @@
              ===================================================== -->
         <section id="stop-5" data-stop="5"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="5" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -696,9 +696,9 @@
             </article>
           </div>
 
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="5" data-side="left"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               05
             </div>
           </div>
@@ -711,17 +711,17 @@
         <section id="stop-6" data-stop="6"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
           <div class="hidden md:block md:col-span-5"></div>
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="6" data-side="right"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               06
             </div>
           </div>
 
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="6" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -762,10 +762,10 @@
              ===================================================== -->
         <section id="stop-7" data-stop="7"
           class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-md">
-          <div class="md:col-span-5 pl-12 md:pl-0">
+          <div class="md:col-span-5 pl-14 sm:pl-16 md:pl-0">
             <article data-stop-card="7" data-component-id="card-elevated" data-component-type="card"
               data-component-variant="elevated"
-              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              class="stop-card bg-surface-container border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
               <header
                 class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
                 <div>
@@ -799,9 +799,9 @@
             </article>
           </div>
 
-          <div class="absolute left-3 md:static md:col-span-2 flex items-center justify-center">
+          <div class="absolute left-1.5 sm:left-2 md:static md:col-span-2 flex items-center justify-center">
             <div data-checkpoint="7" data-side="left"
-              class="pylon-node w-10 h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-price-sm tabular-nums">
+              class="pylon-node w-9 h-9 md:w-10 md:h-10 rounded-full bg-surface-container-highest border-2 border-amber-led flex items-center justify-center text-on-surface font-price text-xs md:text-price-sm tabular-nums">
               07
             </div>
           </div>
@@ -824,8 +824,8 @@
     <!-- =========================================================
          CUSTOMER REVIEWS & NIGHT VIBE PHOTO GALLERY
          ========================================================= -->
-    <section id="night-vibe" class="border-t border-outline-variant bg-surface-container-low py-section px-page-margin">
-      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+    <section id="night-vibe" class="border-t border-outline-variant bg-surface-container-low py-12 sm:py-section px-4 sm:px-page-margin">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg sm:gap-gutter-xl">
 
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
@@ -852,7 +852,7 @@
         </div>
 
         <!-- Customer Reviews Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg items-stretch">
           <article
             class="h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-sm">
@@ -952,7 +952,7 @@
 
         <!-- Customer Video Reviews -->
         <div class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-xs text-amber-led">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
               <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Video Reviews
@@ -962,7 +962,7 @@
               Double-click video for full frame</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg items-stretch">
             <!-- Video Review 1 -->
             <article
               class="h-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
@@ -1102,7 +1102,7 @@
         </div>
 
         <!-- Interactive Night Vibe Photo Gallery -->
-        <div class="bg-surface-container border border-amber-led rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bg-surface-container border border-amber-led rounded-xl p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-xs text-amber-led">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
@@ -1116,7 +1116,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
             <!-- Featured Active Photo -->
             <div
-              class="lg:col-span-8 relative h-64 sm:h-80 rounded-lg overflow-hidden border border-outline-variant bg-asphalt">
+              class="lg:col-span-8 relative h-56 sm:h-72 md:h-80 rounded-lg overflow-hidden border border-outline-variant bg-asphalt">
               <img id="gallery-main-img" src="assets/truck-night-setup.jpg"
                 alt="Hungry Roadster truck lit up at night with ice-blue neon roof sign"
                 class="w-full h-full object-cover">
@@ -1170,7 +1170,7 @@
          FOOTER SECTION ("Final Pit Stop")
          ========================================================= -->
     <footer id="final-pit-stop"
-      class="border-t border-amber-led bg-surface-container-lowest pt-section pb-24 px-page-margin">
+      class="border-t border-amber-led bg-surface-container-lowest pt-12 sm:pt-section pb-24 px-4 sm:px-page-margin">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
 
         <!-- Left: Brand, Live Operating Hours & High-Contrast WhatsApp CTA -->
@@ -1421,9 +1421,9 @@
        FULL-FRAME VIDEO MODAL WITH PERIMETER ROAD & FOOD VAN
        ========================================================= -->
   <div id="video-cinema-modal" role="dialog" aria-modal="true" aria-labelledby="cinema-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-asphalt/95 backdrop-blur-md p-3 sm:p-6">
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-asphalt/95 backdrop-blur-md p-2 sm:p-6">
     <div id="video-cinema-frame"
-      class="relative w-full max-w-5xl rounded-[28px] bg-surface-container-lowest/95 p-7 sm:p-10 flex flex-col gap-3 shadow-2xl">
+      class="relative w-full max-w-5xl max-h-[96dvh] rounded-[20px] sm:rounded-[28px] bg-surface-container-lowest/95 p-5 sm:p-10 flex flex-col gap-2.5 sm:gap-3 shadow-2xl">
 
       <!-- Perimeter Asphalt Road + Food Van Driving Around Video Duration -->
       <svg id="cinema-road-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20 overflow-visible"
@@ -1474,10 +1474,10 @@
 
       <!-- Full-Frame Video Viewport -->
       <div class="relative z-10 w-full rounded-xl overflow-hidden border border-outline-variant bg-black">
-        <video id="cinema-video" class="w-full max-h-[68vh] object-contain bg-black cursor-pointer"
+        <video id="cinema-video" class="w-full max-h-[58dvh] sm:max-h-[68vh] object-contain bg-black cursor-pointer"
           playsinline></video>
         <img id="cinema-image"
-          class="hidden w-full h-[56vh] sm:h-[65vh] object-cover bg-black cursor-pointer video-reel-img" alt="">
+          class="hidden w-full h-[52dvh] sm:h-[65vh] object-cover bg-black cursor-pointer video-reel-img" alt="">
       </div>
 
       <!-- Bottom HUD Controls -->
