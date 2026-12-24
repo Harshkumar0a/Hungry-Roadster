@@ -5,12 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hungry Roadster — Contact Us via WhatsApp &amp; Instagram</title>
+  <script src="js/theme.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=JetBrains+Mono:wght@600;700&amp;family=Orbitron:wght@700;900&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Quicksand:wght@500;600;700&amp;family=Share+Tech+Mono&amp;family=Shrikhand&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@700&amp;family=Syne:wght@700;800&amp;family=Courier+Prime:wght@700&amp;display=swap"
+    rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
@@ -63,7 +67,7 @@
 
     <!-- Top Navigation Bar -->
     <header
-      class="border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur px-4 sm:px-page-margin py-3 sm:py-gutter-md sticky top-0 z-30">
+      class="border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur px-4 sm:px-page-margin py-3 sm:py-gutter-md sticky top-0 z-50">
       <nav aria-label="Primary"
         class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-sm">
         <a href="index.html" class="inline-flex items-center gap-2 sm:gap-gutter-sm group min-w-0">
@@ -86,6 +90,99 @@
             <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-sm">Menu Highway</span>
           </a>
+
+          <div id="site-aesthetic-wrap" class="relative">
+            <button type="button" id="site-aesthetic-toggle" aria-expanded="false" aria-haspopup="menu"
+              aria-label="Aesthetic Mode: Night Asphalt. Click to switch."
+              class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-on-surface font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
+              <span id="site-aesthetic-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm text-amber-led" aria-hidden="true">nights_stay</span>
+              <span class="hidden md:inline text-on-surface-variant">Vibe:</span>
+              <span id="site-aesthetic-label" class="text-amber-led font-semibold">Night</span>
+              <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="site-aesthetic-menu" role="menu" aria-label="Choose Aesthetic Mode"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-surface-container border border-amber-led amber-led-glow p-1.5 shadow-2xl z-50 flex flex-col gap-1">
+              <div class="px-2.5 py-1 border-b border-outline-variant">
+                <span class="font-label text-[10px] uppercase tracking-wider text-amber-led">Gen Z Aesthetic Mode</span>
+              </div>
+
+              <button type="button" role="menuitemradio" aria-checked="true" data-aesthetic-option="night"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-amber-led bg-surface-container-high hover:bg-surface-bright text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#0B0B0D"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FFC107"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Night Asphalt</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Default • Red Hat</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="cyberpunk"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#00F0FF"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FF2A85"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Cyberpunk 2099</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Neon Synth • Orbitron</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="retro"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#FBF3E4"></span>
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#CC2936"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Retro Diner 70s</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Vintage • Shrikhand</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="pastel"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#F472B6"></span>
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#8B5CF6"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Pastel Matcha</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Soft Vibe • Fraunces</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="y2k"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#C8FF00"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FF4FD8"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Y2K Chrome</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">2000s Acid • Syne</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
 
           <button type="button" id="site-sfx-toggle" aria-pressed="true" aria-label="Toggle site sound effects"
             class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">

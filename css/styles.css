@@ -1,3 +1,208 @@
+:root,
+html[data-aesthetic="night"] {
+  --hr-font-display: "Red Hat Display";
+  --hr-font-body: "Commissioner";
+  --hr-font-price: "Source Code Pro";
+
+  --hr-asphalt: 11 11 13;
+  --hr-amber-led: 255 193 7;
+  --hr-graffiti-orange: 255 87 34;
+  --hr-ice-neon: 224 247 250;
+  --hr-primary: 255 193 7;
+  --hr-on-primary: 26 20 0;
+  --hr-primary-container: 63 46 0;
+  --hr-on-primary-container: 255 223 158;
+  --hr-secondary: 255 87 34;
+  --hr-on-secondary: 20 4 0;
+  --hr-secondary-container: 95 21 0;
+  --hr-on-secondary-container: 255 219 209;
+  --hr-tertiary: 180 240 255;
+  --hr-on-tertiary: 0 54 63;
+  --hr-tertiary-container: 0 54 63;
+  --hr-on-tertiary-container: 213 246 255;
+  --hr-background: 11 11 13;
+  --hr-on-background: 245 245 247;
+  --hr-surface: 11 11 13;
+  --hr-surface-dim: 8 8 10;
+  --hr-surface-bright: 46 46 56;
+  --hr-surface-container-lowest: 8 8 10;
+  --hr-surface-container-low: 20 20 24;
+  --hr-surface-container: 26 26 32;
+  --hr-surface-container-high: 36 36 44;
+  --hr-surface-container-highest: 46 46 56;
+  --hr-on-surface: 245 245 247;
+  --hr-surface-variant: 44 40 32;
+  --hr-on-surface-variant: 212 197 171;
+  --hr-outline: 156 143 120;
+  --hr-outline-variant: 61 56 46;
+  --hr-inverse-surface: 245 245 247;
+  --hr-inverse-on-surface: 20 20 24;
+}
+
+/* 2. CYBERPUNK AESTHETIC (Neon Cyan + Magenta + Synth Grid) */
+html[data-aesthetic="cyberpunk"] {
+  --hr-font-display: "Orbitron";
+  --hr-font-body: "Space Grotesk";
+  --hr-font-price: "Share Tech Mono";
+
+  --hr-asphalt: 7 4 18;
+  --hr-amber-led: 0 240 255;
+  --hr-graffiti-orange: 255 42 133;
+  --hr-ice-neon: 255 64 160;
+  --hr-primary: 0 240 255;
+  --hr-on-primary: 4 16 24;
+  --hr-primary-container: 0 58 72;
+  --hr-on-primary-container: 192 252 255;
+  --hr-secondary: 255 42 133;
+  --hr-on-secondary: 25 0 14;
+  --hr-secondary-container: 88 10 46;
+  --hr-on-secondary-container: 255 204 226;
+  --hr-tertiary: 192 132 252;
+  --hr-on-tertiary: 28 8 48;
+  --hr-tertiary-container: 54 20 88;
+  --hr-on-tertiary-container: 240 220 255;
+  --hr-background: 7 4 18;
+  --hr-on-background: 242 246 255;
+  --hr-surface: 7 4 18;
+  --hr-surface-dim: 4 2 12;
+  --hr-surface-bright: 40 28 72;
+  --hr-surface-container-lowest: 5 3 14;
+  --hr-surface-container-low: 14 10 30;
+  --hr-surface-container: 20 14 42;
+  --hr-surface-container-high: 29 21 58;
+  --hr-surface-container-highest: 42 30 78;
+  --hr-on-surface: 242 246 255;
+  --hr-surface-variant: 46 24 68;
+  --hr-on-surface-variant: 196 188 228;
+  --hr-outline: 130 112 184;
+  --hr-outline-variant: 58 40 102;
+  --hr-inverse-surface: 242 246 255;
+  --hr-inverse-on-surface: 10 6 24;
+}
+
+/* 3. RETRO DINER AESTHETIC (70s Warm Cream + Cherry Red + Mustard) */
+html[data-aesthetic="retro"] {
+  --hr-font-display: "Shrikhand";
+  --hr-font-body: "DM Sans";
+  --hr-font-price: "Courier Prime";
+
+  --hr-asphalt: 251 243 228;
+  --hr-amber-led: 196 58 26;
+  --hr-graffiti-orange: 217 119 6;
+  --hr-ice-neon: 158 34 34;
+  --hr-primary: 229 148 0;
+  --hr-on-primary: 34 18 0;
+  --hr-primary-container: 255 234 184;
+  --hr-on-primary-container: 84 48 0;
+  --hr-secondary: 204 41 54;
+  --hr-on-secondary: 255 255 255;
+  --hr-secondary-container: 255 222 224;
+  --hr-on-secondary-container: 120 16 24;
+  --hr-tertiary: 15 118 110;
+  --hr-on-tertiary: 255 255 255;
+  --hr-tertiary-container: 204 242 238;
+  --hr-on-tertiary-container: 10 72 68;
+  --hr-background: 251 243 228;
+  --hr-on-background: 43 29 20;
+  --hr-surface: 251 243 228;
+  --hr-surface-dim: 255 251 244;
+  --hr-surface-bright: 230 214 190;
+  --hr-surface-container-lowest: 255 251 244;
+  --hr-surface-container-low: 244 232 212;
+  --hr-surface-container: 255 249 238;
+  --hr-surface-container-high: 238 223 198;
+  --hr-surface-container-highest: 226 208 180;
+  --hr-on-surface: 43 29 20;
+  --hr-surface-variant: 236 220 194;
+  --hr-on-surface-variant: 102 76 58;
+  --hr-outline: 140 108 82;
+  --hr-outline-variant: 214 192 162;
+  --hr-inverse-surface: 43 29 20;
+  --hr-inverse-on-surface: 251 243 228;
+}
+
+/* 4. PASTEL DREAM AESTHETIC (Soft Strawberry Milk + Lavender + Matcha) */
+html[data-aesthetic="pastel"] {
+  --hr-font-display: "Fraunces";
+  --hr-font-body: "Quicksand";
+  --hr-font-price: "Space Mono";
+
+  --hr-asphalt: 253 245 249;
+  --hr-amber-led: 124 58 237;
+  --hr-graffiti-orange: 219 39 119;
+  --hr-ice-neon: 13 148 136;
+  --hr-primary: 244 114 182;
+  --hr-on-primary: 48 6 28;
+  --hr-primary-container: 252 224 238;
+  --hr-on-primary-container: 112 20 68;
+  --hr-secondary: 139 92 246;
+  --hr-on-secondary: 255 255 255;
+  --hr-secondary-container: 237 233 254;
+  --hr-on-secondary-container: 76 29 149;
+  --hr-tertiary: 15 118 110;
+  --hr-on-tertiary: 255 255 255;
+  --hr-tertiary-container: 204 251 241;
+  --hr-on-tertiary-container: 17 94 89;
+  --hr-background: 253 245 249;
+  --hr-on-background: 45 34 58;
+  --hr-surface: 253 245 249;
+  --hr-surface-dim: 255 255 255;
+  --hr-surface-bright: 234 222 240;
+  --hr-surface-container-lowest: 255 255 255;
+  --hr-surface-container-low: 248 238 246;
+  --hr-surface-container: 255 252 254;
+  --hr-surface-container-high: 242 230 245;
+  --hr-surface-container-highest: 230 216 238;
+  --hr-on-surface: 45 34 58;
+  --hr-surface-variant: 238 228 244;
+  --hr-on-surface-variant: 102 88 122;
+  --hr-outline: 148 132 172;
+  --hr-outline-variant: 224 210 236;
+  --hr-inverse-surface: 45 34 58;
+  --hr-inverse-on-surface: 253 245 249;
+}
+
+/* 5. Y2K CHROME AESTHETIC (2000s Hyper Blue + Acid Lime + Hot Pink) */
+html[data-aesthetic="y2k"] {
+  --hr-font-display: "Syne";
+  --hr-font-body: "Plus Jakarta Sans";
+  --hr-font-price: "JetBrains Mono";
+
+  --hr-asphalt: 9 13 38;
+  --hr-amber-led: 200 255 0;
+  --hr-graffiti-orange: 255 79 216;
+  --hr-ice-neon: 125 249 255;
+  --hr-primary: 200 255 0;
+  --hr-on-primary: 14 22 0;
+  --hr-primary-container: 52 72 0;
+  --hr-on-primary-container: 232 255 154;
+  --hr-secondary: 255 79 216;
+  --hr-on-secondary: 38 0 28;
+  --hr-secondary-container: 88 12 72;
+  --hr-on-secondary-container: 255 212 246;
+  --hr-tertiary: 125 249 255;
+  --hr-on-tertiary: 0 36 44;
+  --hr-tertiary-container: 0 56 76;
+  --hr-on-tertiary-container: 210 252 255;
+  --hr-background: 9 13 38;
+  --hr-on-background: 242 246 255;
+  --hr-surface: 9 13 38;
+  --hr-surface-dim: 6 9 28;
+  --hr-surface-bright: 36 46 96;
+  --hr-surface-container-lowest: 6 9 28;
+  --hr-surface-container-low: 15 21 56;
+  --hr-surface-container: 21 28 72;
+  --hr-surface-container-high: 30 39 94;
+  --hr-surface-container-highest: 42 54 118;
+  --hr-on-surface: 242 246 255;
+  --hr-surface-variant: 30 38 86;
+  --hr-on-surface-variant: 188 202 244;
+  --hr-outline: 122 142 212;
+  --hr-outline-variant: 48 62 128;
+  --hr-inverse-surface: 242 246 255;
+  --hr-inverse-on-surface: 9 13 38;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -19,12 +224,43 @@
 
 /* Asphalt road-grain texture using pure CSS gradients */
 .asphalt-bg {
-  background-color: #0B0B0D;
+  background-color: rgb(var(--hr-asphalt));
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
     radial-gradient(rgba(255, 193, 7, 0.02) 1px, transparent 0);
   background-size: 24px 24px, 37px 37px;
   background-position: 0 0, 12px 12px;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+html[data-aesthetic="cyberpunk"] .asphalt-bg {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 133, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html[data-aesthetic="retro"] .asphalt-bg {
+  background-image:
+    radial-gradient(rgba(196, 58, 26, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(229, 148, 0, 0.07) 1px, transparent 0);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 11px;
+}
+
+html[data-aesthetic="pastel"] .asphalt-bg {
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(244, 114, 182, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 75%, rgba(139, 92, 246, 0.12), transparent 40%),
+    radial-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+html[data-aesthetic="y2k"] .asphalt-bg {
+  background-image:
+    radial-gradient(rgba(200, 255, 0, 0.06) 1.2px, transparent 0),
+    linear-gradient(135deg, rgba(255, 79, 216, 0.05) 0%, rgba(125, 249, 255, 0.04) 100%);
+  background-size: 24px 24px, 100% 100%;
 }
 
 /* Ice-blue neon text glow for Hungry Roadster */
@@ -35,16 +271,43 @@
     0 0 48px rgba(0, 188, 214, 0.25);
 }
 
+html[data-aesthetic="cyberpunk"] .neon-ice-text {
+  text-shadow:
+    0 0 10px rgba(255, 42, 133, 0.72),
+    0 0 26px rgba(0, 240, 255, 0.45);
+}
+
+html[data-aesthetic="retro"] .neon-ice-text {
+  text-shadow: 2px 2px 0 rgba(229, 148, 0, 0.35);
+}
+
+html[data-aesthetic="pastel"] .neon-ice-text {
+  text-shadow: 0 3px 14px rgba(139, 92, 246, 0.16);
+}
+
+html[data-aesthetic="y2k"] .neon-ice-text {
+  text-shadow:
+    0 0 12px rgba(125, 249, 255, 0.75),
+    0 0 28px rgba(255, 79, 216, 0.45);
+}
+
 /* Warm amber LED glow for active cards and borders */
 .amber-led-glow {
   box-shadow:
-    0 0 0 1px rgba(255, 193, 7, 0.85),
-    0 0 22px rgba(255, 193, 7, 0.22),
-    inset 0 0 18px rgba(255, 193, 7, 0.06);
+    0 0 0 1px rgb(var(--hr-amber-led) / 0.85),
+    0 0 22px rgb(var(--hr-amber-led) / 0.22),
+    inset 0 0 18px rgb(var(--hr-amber-led) / 0.06);
+}
+
+html[data-aesthetic="retro"] .amber-led-glow,
+html[data-aesthetic="pastel"] .amber-led-glow {
+  box-shadow:
+    0 0 0 1px rgb(var(--hr-amber-led) / 0.42),
+    0 12px 28px rgba(20, 20, 24, 0.08);
 }
 
 .amber-led-soft {
-  box-shadow: 0 0 14px rgba(255, 193, 7, 0.35);
+  box-shadow: 0 0 14px rgb(var(--hr-primary) / 0.38);
 }
 
 /* Active roadside checkpoint pylon pulse */
@@ -54,9 +317,9 @@
 
 .pylon-node.is-active {
   transform: scale(1.22);
-  background-color: #FFC107;
-  color: #1A1400;
-  box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.22), 0 0 24px rgba(255, 193, 7, 0.75);
+  background-color: rgb(var(--hr-primary));
+  color: rgb(var(--hr-on-primary));
+  box-shadow: 0 0 0 6px rgb(var(--hr-primary) / 0.22), 0 0 24px rgb(var(--hr-primary) / 0.75);
 }
 
 section[data-stop] {
@@ -74,11 +337,18 @@ section[data-stop] {
 }
 
 .stop-card.is-active {
-  border-color: #FFC107;
+  border-color: rgb(var(--hr-amber-led));
   transform: translateY(0) scale(1.005);
   box-shadow:
-    0 0 0 1px rgba(255, 193, 7, 0.9),
-    0 0 32px rgba(255, 193, 7, 0.28);
+    0 0 0 1px rgb(var(--hr-amber-led) / 0.9),
+    0 0 32px rgb(var(--hr-amber-led) / 0.28);
+}
+
+html[data-aesthetic="retro"] .stop-card.is-active,
+html[data-aesthetic="pastel"] .stop-card.is-active {
+  box-shadow:
+    0 0 0 1px rgb(var(--hr-amber-led) / 0.8),
+    0 14px 30px rgba(20, 20, 24, 0.12);
 }
 
 @media (min-width: 768px) {

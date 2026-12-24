@@ -5,12 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hungry Roadster — Night Street Food Highway</title>
+  <script src="js/theme.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;display=swap"
     rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=JetBrains+Mono:wght@600;700&amp;family=Orbitron:wght@700;900&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Quicksand:wght@500;600;700&amp;family=Share+Tech+Mono&amp;family=Shrikhand&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Space+Mono:wght@700&amp;family=Syne:wght@700;800&amp;family=Courier+Prime:wght@700&amp;display=swap"
+    rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
@@ -46,11 +50,12 @@
           <g transform="translate(110, 22)">
             <polygon points="14,-6 48,-16 48,16 14,6" fill="url(#loaderHeadlight)"></polygon>
             <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#000000" opacity="0.55"></rect>
-            <rect x="-13" y="-7.5" width="18" height="15" rx="3" fill="#1A1A20" stroke="#FFC107" stroke-width="1.5"></rect>
+            <rect x="-13" y="-7.5" width="18" height="15" rx="3" fill="#1A1A20" stroke="#FFC107" stroke-width="1.5">
+            </rect>
             <rect x="-10" y="-4.5" width="12" height="9" rx="1.5" fill="#FF5722" opacity="0.55"></rect>
             <rect x="-7" y="-2.5" width="7" height="5" rx="1" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1"></rect>
-            <path d="M5 -7 L12 -5.5 C14 -5 14.5 -3 14.5 0 C14.5 3 14 5 12 5.5 L5 7 Z" fill="#141418"
-              stroke="#FFC107" stroke-width="1.5"></path>
+            <path d="M5 -7 L12 -5.5 C14 -5 14.5 -3 14.5 0 C14.5 3 14 5 12 5.5 L5 7 Z" fill="#141418" stroke="#FFC107"
+              stroke-width="1.5"></path>
             <rect x="7" y="-4" width="3.5" height="8" rx="1" fill="#B4F0FF" opacity="0.9"></rect>
             <circle cx="14" cy="-3.5" r="1.4" fill="#FFF8E1"></circle>
             <circle cx="14" cy="3.5" r="1.4" fill="#FFF8E1"></circle>
@@ -59,7 +64,8 @@
       </svg>
 
       <!-- Official Circular Logo in Center -->
-      <div class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-black border-2 border-amber-led amber-led-glow p-1.5 flex items-center justify-center shadow-2xl">
+      <div
+        class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-black border-2 border-amber-led amber-led-glow p-1.5 flex items-center justify-center shadow-2xl">
         <img src="assets/logo.jpg" alt="Hungry Roadster logo" class="w-full h-full rounded-full object-contain">
       </div>
     </div>
@@ -76,11 +82,11 @@
          HERO SECTION (Full-Viewport Night Street-Food Header)
          ========================================================= -->
     <header id="top"
-      class="relative min-h-[100dvh] flex flex-col justify-between px-4 sm:px-page-margin py-gutter-md sm:py-gutter-lg md:py-gutter-xl border-b border-outline-variant overflow-hidden">
+      class="relative min-h-[100dvh] flex flex-col justify-between px-4 sm:px-page-margin py-gutter-md sm:py-gutter-lg md:py-gutter-xl border-b border-outline-variant overflow-x-clip">
 
       <!-- Top Bar: Logo Mark & Operating Status -->
       <nav aria-label="Primary"
-        class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-md z-10">
+        class="relative w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-md z-50">
         <a href="#top" class="inline-flex items-center gap-2 sm:gap-gutter-sm group min-w-0">
           <img src="assets/logo.jpg" alt="The Hungry Roadster official logo"
             class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-contain bg-black p-0.5 border border-amber-led shrink-0">
@@ -102,9 +108,104 @@
             <span data-design-text-token="label-sm">Contact Us</span>
           </a>
 
+          <div id="site-aesthetic-wrap" class="relative">
+            <button type="button" id="site-aesthetic-toggle" aria-expanded="false" aria-haspopup="menu"
+              aria-label="Aesthetic Mode: Night Asphalt. Click to switch."
+              class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-on-surface font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
+              <span id="site-aesthetic-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm text-amber-led"
+                aria-hidden="true">nights_stay</span>
+              <span class="hidden md:inline text-on-surface-variant">Vibe:</span>
+              <span id="site-aesthetic-label" class="text-amber-led font-semibold">Night</span>
+              <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="site-aesthetic-menu" role="menu" aria-label="Choose Aesthetic Mode"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-surface-container border border-amber-led amber-led-glow p-1.5 shadow-2xl z-50 flex flex-col gap-1">
+              <div class="px-2.5 py-1 border-b border-outline-variant">
+                <span class="font-label text-[10px] uppercase tracking-wider text-amber-led">Gen Z Aesthetic Mode</span>
+              </div>
+
+              <button type="button" role="menuitemradio" aria-checked="true" data-aesthetic-option="night"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-amber-led bg-surface-container-high hover:bg-surface-bright text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#0B0B0D"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FFC107"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Night Asphalt</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Default • Red Hat</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="cyberpunk"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#00F0FF"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FF2A85"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Cyberpunk 2099</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Neon Synth • Orbitron</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="retro"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#FBF3E4"></span>
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#CC2936"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Retro Diner 70s</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Vintage • Shrikhand</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="pastel"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#F472B6"></span>
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background:#8B5CF6"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Pastel Matcha</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">Soft Vibe • Fraunces</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+
+              <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="y2k"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-transparent hover:bg-surface-container-high text-left transition-colors">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="flex -space-x-1 shrink-0">
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#C8FF00"></span>
+                    <span class="w-3 h-3 rounded-full border border-white/20" style="background:#FF4FD8"></span>
+                  </span>
+                  <span class="flex flex-col leading-tight min-w-0">
+                    <span class="font-label text-xs text-on-surface font-semibold truncate">Y2K Chrome</span>
+                    <span class="font-label text-[10px] text-on-surface-variant">2000s Acid • Syne</span>
+                  </span>
+                </span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
           <button type="button" id="site-sfx-toggle" aria-pressed="true" aria-label="Toggle site sound effects"
             class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
-            <span id="site-sfx-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">volume_up</span>
+            <span id="site-sfx-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm"
+              aria-hidden="true">volume_up</span>
             <span id="site-sfx-label" class="hidden sm:inline">SFX On</span>
           </button>
         </div>
@@ -148,7 +249,8 @@
           <!-- Service Mode Notice -->
           <div
             class="inline-flex flex-wrap items-center gap-gutter-xs px-3 sm:px-gutter-md py-1.5 sm:py-gutter-xs rounded-full bg-surface-container border border-outline-variant max-w-full">
-            <span class="material-symbols-outlined text-label-sm text-amber-led shrink-0" aria-hidden="true">storefront</span>
+            <span class="material-symbols-outlined text-label-sm text-amber-led shrink-0"
+              aria-hidden="true">storefront</span>
             <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
               Dine-In &amp; Takeaway Only <span class="text-amber-led">• No Home Delivery</span>
             </span>
@@ -173,119 +275,120 @@
 
         <!-- Right Column: Stylized Angled/Top-Down Food Truck Illustration with Headlights & Warm Bulbs -->
         <div class="lg:col-span-6 flex items-center justify-center">
-<<<<<<< HEAD
+          <!-- <<<<<<< HEAD -->
           <div id="hero-truck-card"
             class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300">
-=======
-          <div id="hero-truck-card" title="Double-click truck to play 3-Lane Highway Racer"
-            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300 cursor-pointer select-none">
->>>>>>> 6b3b827 (v2: updated project files)
-            <!-- Subtle Asphalt Bay Lines -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
-              <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
-                Bay 01 • Live Kitchen</span>
-              <button type="button" id="hero-game-launch-btn"
-                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led font-label text-[11px] text-tertiary transition-colors"
-                aria-label="Double-click truck or tap to play Hungry Roadster 3-lane racing game">
-                <span class="material-symbols-outlined text-[14px] text-amber-led" aria-hidden="true">sports_esports</span>
-                <span>2x Click to Race</span>
-              </button>
+            <!-- ======= -->
+            <div id="hero-truck-card" title="Double-click truck to play 3-Lane Highway Racer"
+              class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300 cursor-pointer select-none">
+              <!-- >>>>>>> 6b3b827 (v2: updated project files) -->
+              <!-- Subtle Asphalt Bay Lines -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
+                <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
+                  Bay 01 • Live Kitchen</span>
+                <button type="button" id="hero-game-launch-btn"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led font-label text-[11px] text-tertiary transition-colors"
+                  aria-label="Double-click truck or tap to play Hungry Roadster 3-lane racing game">
+                  <span class="material-symbols-outlined text-[14px] text-amber-led"
+                    aria-hidden="true">sports_esports</span>
+                  <span>2x Click to Race</span>
+                </button>
+              </div>
+
+              <!-- Stylized Top-Down/Angled Hungry Roadster Truck SVG -->
+              <svg id="hero-truck-svg" viewBox="0 0 520 320" class="w-full h-auto" role="img"
+                aria-label="Stylized Hungry Roadster food truck with clickable headlights and warm interior Edison bulbs">
+                <defs>
+                  <linearGradient id="heroHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+                    <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"></stop>
+                    <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+                  </linearGradient>
+                  <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF8E1" stop-opacity="1"></stop>
+                    <stop offset="45%" stop-color="#FFC107" stop-opacity="0.7"></stop>
+                    <stop offset="100%" stop-color="#FF5722" stop-opacity="0"></stop>
+                  </radialGradient>
+                </defs>
+
+                <!-- Asphalt Road Underlay -->
+                <rect x="10" y="250" width="500" height="4" rx="2" fill="#3D382E"></rect>
+                <line x1="20" y1="268" x2="500" y2="268" stroke="#FFC107" stroke-width="2" stroke-dasharray="14 14"
+                  opacity="0.55"></line>
+
+                <!-- Headlight Beams & Clickable Headlight Lens -->
+                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                  aria-label="Toggle truck headlights">
+                  <polygon class="hero-headlight" points="418,168 518,118 518,224 418,194" fill="url(#heroHeadlight)">
+                  </polygon>
+                  <rect x="404" y="152" width="44" height="54" rx="8" fill="transparent"></rect>
+                </g>
+
+                <!-- Truck Rear & Kitchen Box (Graffiti Dark Wrap + Amber LED Frame) -->
+                <rect x="64" y="64" width="246" height="176" rx="14" fill="#1A1A20" stroke="#FFC107" stroke-width="3">
+                </rect>
+                <!-- Graffiti Accent Stripes -->
+                <path d="M72 204 Q130 170 190 212 T302 192 L302 232 L72 232 Z" fill="#FF5722" opacity="0.28"></path>
+                <path d="M72 218 Q150 196 225 224 T302 210 L302 232 L72 232 Z" fill="#B4F0FF" opacity="0.16"></path>
+
+                <!-- Open Serving Window with Warm Edison Bulbs (clickable to toggle lights) -->
+                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                  aria-label="Toggle truck interior Edison lights">
+                  <rect id="hero-serving-window" x="96" y="88" width="182" height="84" rx="8" fill="#2C2210"
+                    stroke="#FFC107" stroke-width="2"></rect>
+                  <!-- Warm Interior Bulbs -->
+                  <circle class="edison-bulb" cx="124" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                  <circle class="hero-bulb-core" cx="124" cy="106" r="4" fill="#FFF8E1"></circle>
+                  <circle class="edison-bulb edison-bulb-delay" cx="164" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                  <circle class="hero-bulb-core" cx="164" cy="106" r="4" fill="#FFF8E1"></circle>
+                  <circle class="edison-bulb" cx="204" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                  <circle class="hero-bulb-core" cx="204" cy="106" r="4" fill="#FFF8E1"></circle>
+                  <circle class="edison-bulb edison-bulb-delay" cx="244" cy="106" r="14" fill="url(#bulbGlow)"></circle>
+                  <circle class="hero-bulb-core" cx="244" cy="106" r="4" fill="#FFF8E1"></circle>
+                </g>
+
+                <!-- Serving Counter Shelf -->
+                <rect x="88" y="168" width="198" height="10" rx="4" fill="#FFC107"></rect>
+
+                <!-- Roof Neon Sign "hungry roadster" -->
+                <rect x="106" y="34" width="162" height="26" rx="8" fill="#0E0E10" stroke="#B4F0FF" stroke-width="2">
+                </rect>
+                <text x="187" y="52" text-anchor="middle" fill="#E0F7FA" font-family="Red Hat Display, sans-serif"
+                  font-weight="800" font-size="13">HUNGRY ROADSTER</text>
+
+                <!-- Cab Section -->
+                <path d="M310 100 L382 100 C402 100 416 116 420 142 L426 196 C428 220 416 240 392 240 L310 240 Z"
+                  fill="#141418" stroke="#FFC107" stroke-width="3"></path>
+                <!-- Windshield -->
+                <path d="M326 114 L378 114 C390 114 398 124 402 148 L326 148 Z" fill="#00363F" stroke="#B4F0FF"
+                  stroke-width="1.5"></path>
+                <!-- Headlight Lens (clickable) -->
+                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
+                  aria-label="Toggle truck headlights">
+                  <rect class="hero-headlight-lens" x="414" y="166" width="10" height="26" rx="4" fill="#FFF8E1"></rect>
+                  <rect x="404" y="156" width="34" height="46" rx="6" fill="transparent"></rect>
+                </g>
+
+                <!-- Wheels -->
+                <circle cx="136" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
+                <circle cx="136" cy="242" r="9" fill="#FFC107"></circle>
+                <circle cx="366" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
+                <circle cx="366" cy="242" r="9" fill="#FFC107"></circle>
+
+                <!-- Brand Badge on Door -->
+                <text x="187" y="210" text-anchor="middle" fill="#FFC107" font-family="Red Hat Display, sans-serif"
+                  font-weight="900" font-size="16">WHAT YOU EAT</text>
+              </svg>
             </div>
-
-            <!-- Stylized Top-Down/Angled Hungry Roadster Truck SVG -->
-            <svg id="hero-truck-svg" viewBox="0 0 520 320" class="w-full h-auto" role="img"
-              aria-label="Stylized Hungry Roadster food truck with clickable headlights and warm interior Edison bulbs">
-              <defs>
-                <linearGradient id="heroHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
-                  <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"></stop>
-                  <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
-                </linearGradient>
-                <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#FFF8E1" stop-opacity="1"></stop>
-                  <stop offset="45%" stop-color="#FFC107" stop-opacity="0.7"></stop>
-                  <stop offset="100%" stop-color="#FF5722" stop-opacity="0"></stop>
-                </radialGradient>
-              </defs>
-
-              <!-- Asphalt Road Underlay -->
-              <rect x="10" y="250" width="500" height="4" rx="2" fill="#3D382E"></rect>
-              <line x1="20" y1="268" x2="500" y2="268" stroke="#FFC107" stroke-width="2" stroke-dasharray="14 14"
-                opacity="0.55"></line>
-
-              <!-- Headlight Beams & Clickable Headlight Lens -->
-              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                aria-label="Toggle truck headlights">
-                <polygon class="hero-headlight" points="418,168 518,118 518,224 418,194" fill="url(#heroHeadlight)">
-                </polygon>
-                <rect x="404" y="152" width="44" height="54" rx="8" fill="transparent"></rect>
-              </g>
-
-              <!-- Truck Rear & Kitchen Box (Graffiti Dark Wrap + Amber LED Frame) -->
-              <rect x="64" y="64" width="246" height="176" rx="14" fill="#1A1A20" stroke="#FFC107" stroke-width="3">
-              </rect>
-              <!-- Graffiti Accent Stripes -->
-              <path d="M72 204 Q130 170 190 212 T302 192 L302 232 L72 232 Z" fill="#FF5722" opacity="0.28"></path>
-              <path d="M72 218 Q150 196 225 224 T302 210 L302 232 L72 232 Z" fill="#B4F0FF" opacity="0.16"></path>
-
-              <!-- Open Serving Window with Warm Edison Bulbs (clickable to toggle lights) -->
-              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                aria-label="Toggle truck interior Edison lights">
-                <rect id="hero-serving-window" x="96" y="88" width="182" height="84" rx="8" fill="#2C2210"
-                  stroke="#FFC107" stroke-width="2"></rect>
-                <!-- Warm Interior Bulbs -->
-                <circle class="edison-bulb" cx="124" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                <circle class="hero-bulb-core" cx="124" cy="106" r="4" fill="#FFF8E1"></circle>
-                <circle class="edison-bulb edison-bulb-delay" cx="164" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                <circle class="hero-bulb-core" cx="164" cy="106" r="4" fill="#FFF8E1"></circle>
-                <circle class="edison-bulb" cx="204" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                <circle class="hero-bulb-core" cx="204" cy="106" r="4" fill="#FFF8E1"></circle>
-                <circle class="edison-bulb edison-bulb-delay" cx="244" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                <circle class="hero-bulb-core" cx="244" cy="106" r="4" fill="#FFF8E1"></circle>
-              </g>
-
-              <!-- Serving Counter Shelf -->
-              <rect x="88" y="168" width="198" height="10" rx="4" fill="#FFC107"></rect>
-
-              <!-- Roof Neon Sign "hungry roadster" -->
-              <rect x="106" y="34" width="162" height="26" rx="8" fill="#0E0E10" stroke="#B4F0FF" stroke-width="2">
-              </rect>
-              <text x="187" y="52" text-anchor="middle" fill="#E0F7FA" font-family="Red Hat Display, sans-serif"
-                font-weight="800" font-size="13">HUNGRY ROADSTER</text>
-
-              <!-- Cab Section -->
-              <path d="M310 100 L382 100 C402 100 416 116 420 142 L426 196 C428 220 416 240 392 240 L310 240 Z"
-                fill="#141418" stroke="#FFC107" stroke-width="3"></path>
-              <!-- Windshield -->
-              <path d="M326 114 L378 114 C390 114 398 124 402 148 L326 148 Z" fill="#00363F" stroke="#B4F0FF"
-                stroke-width="1.5"></path>
-              <!-- Headlight Lens (clickable) -->
-              <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                aria-label="Toggle truck headlights">
-                <rect class="hero-headlight-lens" x="414" y="166" width="10" height="26" rx="4" fill="#FFF8E1"></rect>
-                <rect x="404" y="156" width="34" height="46" rx="6" fill="transparent"></rect>
-              </g>
-
-              <!-- Wheels -->
-              <circle cx="136" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
-              <circle cx="136" cy="242" r="9" fill="#FFC107"></circle>
-              <circle cx="366" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
-              <circle cx="366" cy="242" r="9" fill="#FFC107"></circle>
-
-              <!-- Brand Badge on Door -->
-              <text x="187" y="210" text-anchor="middle" fill="#FFC107" font-family="Red Hat Display, sans-serif"
-                font-weight="900" font-size="16">WHAT YOU EAT</text>
-            </svg>
           </div>
         </div>
-      </div>
 
-      <!-- Scroll Prompt -->
-      <div class="w-full max-w-6xl mx-auto flex items-center justify-between text-on-surface-variant z-10">
-        <span class="font-label text-label-sm uppercase text-amber-led" data-design-text-token="label-sm">Scroll to
-          Drive the Menu</span>
-        <span class="material-symbols-outlined text-amber-led animate-bounce"
-          aria-hidden="true">keyboard_double_arrow_down</span>
-      </div>
+        <!-- Scroll Prompt -->
+        <div class="w-full max-w-6xl mx-auto flex items-center justify-between text-on-surface-variant z-10">
+          <span class="font-label text-label-sm uppercase text-amber-led" data-design-text-token="label-sm">Scroll to
+            Drive the Menu</span>
+          <span class="material-symbols-outlined text-amber-led animate-bounce"
+            aria-hidden="true">keyboard_double_arrow_down</span>
+        </div>
     </header>
 
     <!-- =========================================================
@@ -293,7 +396,8 @@
          ========================================================= -->
     <nav aria-label="Jump to Menu Stop"
       class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant py-2 sm:py-gutter-sm px-4 sm:px-page-margin">
-      <div id="jump-bar-scroll" class="max-w-6xl mx-auto flex items-center gap-1.5 sm:gap-gutter-sm overflow-x-auto no-scrollbar">
+      <div id="jump-bar-scroll"
+        class="max-w-6xl mx-auto flex items-center gap-1.5 sm:gap-gutter-sm overflow-x-auto no-scrollbar">
         <span class="font-label text-label-sm text-amber-led uppercase whitespace-nowrap pr-gutter-xs"
           data-design-text-token="label-sm">Jump to Stop:</span>
         <a href="#stop-1" data-jump-stop="1"
@@ -499,73 +603,85 @@
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
                   <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold
                     Coffee</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹40 | ₹50 | ₹60 | ₹70</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Hazelnut Cold Coffee</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hazelnut Cold
+                    Coffee</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Caramel Cold Coffee</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Caramel Cold
+                    Coffee</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Strawberry Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Strawberry
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Butterscotch Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Butterscotch
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Vanilla Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Vanilla
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Blackcurrant Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Blackcurrant
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Chocolate Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Chocolate
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
                   <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Oreo
                     Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹50 | ₹60 | ₹70 | ₹80</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">KitKat Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">KitKat
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Hazelnut Chocolate Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hazelnut
+                    Chocolate Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹60 | ₹70 | ₹80 | ₹90</span>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
-                  <span class="font-body text-body-md text-on-surface"
-                    data-design-text-token="body-md">Hazelnut KitKat Shake</span>
-                  <span class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Hazelnut KitKat
+                    Shake</span>
+                  <span
+                    class="font-price text-xs sm:text-price-sm text-amber-led sm:text-right tabular-nums whitespace-nowrap"
                     data-design-text-token="price-sm">₹70 | ₹80 | ₹90 | ₹100</span>
                 </div>
               </div>
@@ -890,7 +1006,8 @@
     <!-- =========================================================
          CUSTOMER REVIEWS & NIGHT VIBE PHOTO GALLERY
          ========================================================= -->
-    <section id="night-vibe" class="border-t border-outline-variant bg-surface-container-low py-12 sm:py-section px-4 sm:px-page-margin">
+    <section id="night-vibe"
+      class="border-t border-outline-variant bg-surface-container-low py-12 sm:py-section px-4 sm:px-page-margin">
       <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg sm:gap-gutter-xl">
 
         <!-- Section Header -->
@@ -1047,7 +1164,8 @@
                 </div>
                 <button type="button" data-video-mute="0" aria-label="Mute or unmute video"
                   class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
-                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                  <span class="material-symbols-outlined text-title-md video-mute-icon"
+                    aria-hidden="true">volume_up</span>
                 </button>
                 <button type="button" data-video-expand="0" aria-label="Open full-frame video with border road"
                   class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
@@ -1092,7 +1210,8 @@
                 </div>
                 <button type="button" data-video-mute="1" aria-label="Mute or unmute video"
                   class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
-                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                  <span class="material-symbols-outlined text-title-md video-mute-icon"
+                    aria-hidden="true">volume_up</span>
                 </button>
                 <button type="button" data-video-expand="1" aria-label="Open full-frame video with border road"
                   class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
@@ -1137,7 +1256,8 @@
                 </div>
                 <button type="button" data-video-mute="2" aria-label="Mute or unmute video"
                   class="hidden absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
-                  <span class="material-symbols-outlined text-title-md video-mute-icon" aria-hidden="true">volume_up</span>
+                  <span class="material-symbols-outlined text-title-md video-mute-icon"
+                    aria-hidden="true">volume_up</span>
                 </button>
                 <button type="button" data-video-expand="2" aria-label="Open full-frame video with border road"
                   class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
@@ -1168,7 +1288,8 @@
         </div>
 
         <!-- Interactive Night Vibe Photo Gallery -->
-        <div class="bg-surface-container border border-amber-led rounded-xl p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
+        <div
+          class="bg-surface-container border border-amber-led rounded-xl p-4 sm:p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div class="flex items-center gap-gutter-xs text-amber-led">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
@@ -1530,8 +1651,8 @@
           <rect x="-10" y="-4" width="10" height="8" rx="1.5" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1.2"></rect>
           <circle cx="-18" cy="-6" r="1.6" fill="#FF5722"></circle>
           <circle cx="-18" cy="6" r="1.6" fill="#FF5722"></circle>
-          <path d="M8 -9 L17 -7.5 C19.5 -6.8 20 -4 20 0 C20 4 19.5 6.8 17 7.5 L8 9 Z" fill="#141418"
-            stroke="#FFC107" stroke-width="1.8"></path>
+          <path d="M8 -9 L17 -7.5 C19.5 -6.8 20 -4 20 0 C20 4 19.5 6.8 17 7.5 L8 9 Z" fill="#141418" stroke="#FFC107"
+            stroke-width="1.8"></path>
           <rect x="11" y="-5.5" width="4.2" height="11" rx="1" fill="#B4F0FF" opacity="0.9"></rect>
           <circle cx="19" cy="-5" r="1.8" fill="#FFF8E1"></circle>
           <circle cx="19" cy="5" r="1.8" fill="#FFF8E1"></circle>
@@ -1597,7 +1718,8 @@
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
           </div>
           <div class="flex flex-col min-w-0">
-            <h2 id="game-modal-title" class="font-display text-sm sm:text-title-lg text-ice-neon neon-ice-text truncate">
+            <h2 id="game-modal-title"
+              class="font-display text-sm sm:text-title-lg text-ice-neon neon-ice-text truncate">
               Hungry Roadster Highway Run
             </h2>
             <span class="font-label text-[11px] text-on-surface-variant hidden sm:inline">
@@ -1612,19 +1734,29 @@
             <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Score</span>
             <span id="game-score" class="font-price text-sm sm:text-price-md text-amber-led tabular-nums">0</span>
           </div>
-          <div class="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-1.5">
+          <div
+            class="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-1.5">
             <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Best</span>
             <span id="game-best" class="font-price text-sm sm:text-price-md text-tertiary tabular-nums">0</span>
           </div>
-          <div class="hidden sm:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1.5">
+          <div
+            class="hidden sm:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1.5">
             <span class="font-label text-label-sm text-on-surface-variant uppercase">Speed</span>
             <span id="game-speed" class="font-price text-price-sm text-on-surface tabular-nums">65 km/h</span>
           </div>
+          <div
+            class="hidden md:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1">
+            <span id="game-time-icon" class="material-symbols-outlined text-[15px] text-amber-led" aria-hidden="true">wb_sunny</span>
+            <span id="game-time-badge" class="font-label text-label-sm text-on-surface">Daylight</span>
+          </div>
           <div id="game-lives" aria-label="Lives remaining"
             class="px-2 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-0.5 text-secondary">
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
+              aria-hidden="true">favorite</span>
           </div>
         </div>
 
@@ -1647,7 +1779,8 @@
       </div>
 
       <!-- 3-Lane Highway Canvas Stage -->
-      <div class="relative w-full h-[54dvh] sm:h-[62vh] min-h-[300px] max-h-[560px] rounded-xl overflow-hidden border border-outline-variant bg-asphalt">
+      <div
+        class="relative w-full h-[54dvh] sm:h-[62vh] min-h-[300px] max-h-[560px] rounded-xl overflow-hidden border border-outline-variant bg-asphalt">
         <canvas id="roadster-game-canvas" class="w-full h-full block touch-none"></canvas>
 
         <!-- Start / Pause / Game Over Overlay -->
@@ -1661,13 +1794,17 @@
             Ready to Hit the Road?
           </h3>
           <p id="game-overlay-subtitle" class="font-body text-body-md text-on-surface-variant max-w-md">
-            Switch between the 3 lanes with <span class="text-amber-led font-semibold">← / →</span> (or <span class="text-amber-led font-semibold">A / D</span> / tap), dodge night traffic, and collect Frappuccinos &amp; Burgers for bonus points!
+            Switch between the 3 lanes with <span class="text-amber-led font-semibold">← / →</span> (or <span
+              class="text-amber-led font-semibold">A / D</span> / tap), dodge night traffic, and collect Frappuccinos
+            &amp; Burgers for bonus points!
           </p>
           <div id="game-final-stats" class="hidden flex-wrap items-center justify-center gap-3 py-1">
-            <span class="px-3 py-1 rounded-full bg-surface-container border border-amber-led font-price text-price-sm text-amber-led">
+            <span
+              class="px-3 py-1 rounded-full bg-surface-container border border-amber-led font-price text-price-sm text-amber-led">
               Score: <strong id="game-final-score">0</strong>
             </span>
-            <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-price text-price-sm text-tertiary">
+            <span
+              class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-price text-price-sm text-tertiary">
               Snacks: <strong id="game-final-snacks">0</strong>
             </span>
           </div>
