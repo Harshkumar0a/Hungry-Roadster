@@ -75,10 +75,16 @@ section[data-stop] {
 
 .stop-card.is-active {
   border-color: #FFC107;
-  transform: translateY(0) scale(1.015);
+  transform: translateY(0) scale(1.005);
   box-shadow:
     0 0 0 1px rgba(255, 193, 7, 0.9),
     0 0 32px rgba(255, 193, 7, 0.28);
+}
+
+@media (min-width: 768px) {
+  .stop-card.is-active {
+    transform: translateY(0) scale(1.015);
+  }
 }
 
 /* Continuous street-night animations */
@@ -222,6 +228,12 @@ section[data-stop] {
 
 #video-cinema-modal.is-open {
   display: flex;
+}
+
+@media (max-width: 639px) {
+  #cinema-road-truck {
+    transform-box: fill-box;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
