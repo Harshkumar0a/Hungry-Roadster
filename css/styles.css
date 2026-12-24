@@ -226,10 +226,49 @@ section[data-stop] {
   scrollbar-width: none;
 }
 
-#video-cinema-modal.is-open {
+#video-cinema-modal.is-open,
+#truck-game-modal.is-open {
   display: flex;
 }
 
+<<<<<<< HEAD
+=======
+#hero-truck-card {
+  touch-action: manipulation;
+}
+
+/* Page Preloader with Circular Orbiting Food Truck around Logo */
+#page-loader {
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes loaderOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-orbit-ring {
+  transform-origin: 110px 110px;
+  animation: loaderOrbitSpin 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-orbit-ring {
+    animation: none !important;
+  }
+}
+
+>>>>>>> 6b3b827 (v2: updated project files)
 @media (max-width: 639px) {
   #cinema-road-truck {
     transform-box: fill-box;

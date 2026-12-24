@@ -157,15 +157,36 @@
     });
   }
 
+  const highwaySection = document.getElementById('menu-highway');
+
+  function isWithinMenuHighway() {
+    if (!highwaySection) return false;
+    if (document.body.classList.contains('overflow-hidden')) return false;
+    const r = highwaySection.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    return r.top < vh * 0.85 && r.bottom > vh * 0.15;
+  }
+
   function tickTruck() {
     const diff = targetProgress - currentProgress;
     if (Math.abs(diff) > 0.0005) {
       currentProgress += diff * 0.22;
       positionTruckAt(currentProgress);
+      if (window.HungryRoadsterAudio) {
+        if (isWithinMenuHighway() && typeof window.HungryRoadsterAudio.updateTruckDrive === 'function') {
+          const speedNorm = Math.min(1, Math.abs(diff) * 35);
+          window.HungryRoadsterAudio.updateTruckDrive(diff, speedNorm);
+        } else if (typeof window.HungryRoadsterAudio.stopTruckDrive === 'function') {
+          window.HungryRoadsterAudio.stopTruckDrive();
+        }
+      }
       rafId = requestAnimationFrame(tickTruck);
     } else {
       currentProgress = targetProgress;
       positionTruckAt(currentProgress);
+      if (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.stopTruckDrive === 'function') {
+        window.HungryRoadsterAudio.stopTruckDrive();
+      }
       rafId = null;
     }
   }

@@ -19,6 +19,46 @@
 
 <body class="asphalt-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
+  <!-- Page Preloader: Logo with Food Truck Orbiting in a Circle -->
+  <div id="page-loader" role="status" aria-label="Loading Hungry Roadster"
+    class="fixed inset-0 z-[100] bg-asphalt flex flex-col items-center justify-center gap-4 px-4">
+    <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+      <svg viewBox="0 0 220 220" class="w-full h-full overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="loaderHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#FFE082" stop-opacity="0.85"></stop>
+            <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFC107" stroke-width="26" opacity="0.16"></circle>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#18181D" stroke-width="20"></circle>
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFC107" stroke-width="2" stroke-dasharray="10 10"
+          opacity="0.7"></circle>
+        <g class="loader-orbit-ring">
+          <g transform="translate(110, 22)">
+            <polygon points="14,-6 48,-16 48,16 14,6" fill="url(#loaderHeadlight)"></polygon>
+            <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#000000" opacity="0.55"></rect>
+            <rect x="-13" y="-7.5" width="18" height="15" rx="3" fill="#1A1A20" stroke="#FFC107" stroke-width="1.5"></rect>
+            <rect x="-10" y="-4.5" width="12" height="9" rx="1.5" fill="#FF5722" opacity="0.55"></rect>
+            <rect x="-7" y="-2.5" width="7" height="5" rx="1" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1"></rect>
+            <path d="M5 -7 L12 -5.5 C14 -5 14.5 -3 14.5 0 C14.5 3 14 5 12 5.5 L5 7 Z" fill="#141418"
+              stroke="#FFC107" stroke-width="1.5"></path>
+            <rect x="7" y="-4" width="3.5" height="8" rx="1" fill="#B4F0FF" opacity="0.9"></rect>
+            <circle cx="14" cy="-3.5" r="1.4" fill="#FFF8E1"></circle>
+            <circle cx="14" cy="3.5" r="1.4" fill="#FFF8E1"></circle>
+          </g>
+        </g>
+      </svg>
+      <div class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-black border-2 border-amber-led amber-led-glow p-1.5 flex items-center justify-center shadow-2xl">
+        <img src="assets/logo.jpg" alt="Hungry Roadster logo" class="w-full h-full rounded-full object-contain">
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-center">
+      <span class="font-display text-lg sm:text-xl text-ice-neon neon-ice-text">Hungry Roadster</span>
+      <span class="font-label text-label-sm text-amber-led uppercase tracking-wider">Starting the Truck...</span>
+    </div>
+  </div>
+
   <div class="min-h-screen flex flex-col relative overflow-x-clip">
 
     <!-- Top Navigation Bar -->
@@ -46,6 +86,12 @@
             <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-sm">Menu Highway</span>
           </a>
+
+          <button type="button" id="site-sfx-toggle" aria-pressed="true" aria-label="Toggle site sound effects"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
+            <span id="site-sfx-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">volume_up</span>
+            <span id="site-sfx-label" class="hidden sm:inline">SFX On</span>
+          </button>
         </div>
       </nav>
     </header>
@@ -307,6 +353,7 @@
 
   </div>
 
+  <script src="js/sfx.js"></script>
   <script src="js/contact.js"></script>
 
 

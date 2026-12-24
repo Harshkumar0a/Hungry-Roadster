@@ -21,6 +21,55 @@
 
 <body class="asphalt-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
+  <!-- Page Preloader: Logo with Food Truck Orbiting in a Circle -->
+  <div id="page-loader" role="status" aria-label="Loading Hungry Roadster"
+    class="fixed inset-0 z-[100] bg-asphalt flex flex-col items-center justify-center gap-4 px-4">
+    <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+      <!-- Circular Asphalt Road & Orbiting Food Truck -->
+      <svg viewBox="0 0 220 220" class="w-full h-full overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="loaderHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#FFE082" stop-opacity="0.85"></stop>
+            <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <!-- Outer Amber LED Glow Track -->
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFC107" stroke-width="26" opacity="0.16"></circle>
+        <!-- Asphalt Road Ring -->
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#18181D" stroke-width="20"></circle>
+        <!-- Dashed Amber Centerline -->
+        <circle cx="110" cy="110" r="88" fill="none" stroke="#FFC107" stroke-width="2" stroke-dasharray="10 10"
+          opacity="0.7"></circle>
+
+        <!-- Orbiting Mini Food Truck at top (110, 22) driving clockwise -->
+        <g class="loader-orbit-ring">
+          <g transform="translate(110, 22)">
+            <polygon points="14,-6 48,-16 48,16 14,6" fill="url(#loaderHeadlight)"></polygon>
+            <rect x="-15" y="-9" width="30" height="18" rx="4" fill="#000000" opacity="0.55"></rect>
+            <rect x="-13" y="-7.5" width="18" height="15" rx="3" fill="#1A1A20" stroke="#FFC107" stroke-width="1.5"></rect>
+            <rect x="-10" y="-4.5" width="12" height="9" rx="1.5" fill="#FF5722" opacity="0.55"></rect>
+            <rect x="-7" y="-2.5" width="7" height="5" rx="1" fill="#0E0E10" stroke="#B4F0FF" stroke-width="1"></rect>
+            <path d="M5 -7 L12 -5.5 C14 -5 14.5 -3 14.5 0 C14.5 3 14 5 12 5.5 L5 7 Z" fill="#141418"
+              stroke="#FFC107" stroke-width="1.5"></path>
+            <rect x="7" y="-4" width="3.5" height="8" rx="1" fill="#B4F0FF" opacity="0.9"></rect>
+            <circle cx="14" cy="-3.5" r="1.4" fill="#FFF8E1"></circle>
+            <circle cx="14" cy="3.5" r="1.4" fill="#FFF8E1"></circle>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Official Circular Logo in Center -->
+      <div class="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-black border-2 border-amber-led amber-led-glow p-1.5 flex items-center justify-center shadow-2xl">
+        <img src="assets/logo.jpg" alt="Hungry Roadster logo" class="w-full h-full rounded-full object-contain">
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-1 text-center">
+      <span class="font-display text-lg sm:text-xl text-ice-neon neon-ice-text">Hungry Roadster</span>
+      <span class="font-label text-label-sm text-amber-led uppercase tracking-wider">Starting the Truck...</span>
+    </div>
+  </div>
+
   <div class="min-h-screen flex flex-col relative overflow-x-clip">
 
     <!-- =========================================================
@@ -52,6 +101,12 @@
             <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">forum</span>
             <span data-design-text-token="label-sm">Contact Us</span>
           </a>
+
+          <button type="button" id="site-sfx-toggle" aria-pressed="true" aria-label="Toggle site sound effects"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
+            <span id="site-sfx-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">volume_up</span>
+            <span id="site-sfx-label" class="hidden sm:inline">SFX On</span>
+          </button>
         </div>
       </nav>
 
@@ -118,12 +173,23 @@
 
         <!-- Right Column: Stylized Angled/Top-Down Food Truck Illustration with Headlights & Warm Bulbs -->
         <div class="lg:col-span-6 flex items-center justify-center">
+<<<<<<< HEAD
           <div id="hero-truck-card"
             class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300">
+=======
+          <div id="hero-truck-card" title="Double-click truck to play 3-Lane Highway Racer"
+            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300 cursor-pointer select-none">
+>>>>>>> 6b3b827 (v2: updated project files)
             <!-- Subtle Asphalt Bay Lines -->
-            <div class="flex items-center justify-between mb-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
               <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
                 Bay 01 • Live Kitchen</span>
+              <button type="button" id="hero-game-launch-btn"
+                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led font-label text-[11px] text-tertiary transition-colors"
+                aria-label="Double-click truck or tap to play Hungry Roadster 3-lane racing game">
+                <span class="material-symbols-outlined text-[14px] text-amber-led" aria-hidden="true">sports_esports</span>
+                <span>2x Click to Race</span>
+              </button>
             </div>
 
             <!-- Stylized Top-Down/Angled Hungry Roadster Truck SVG -->
@@ -1516,7 +1582,134 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       HERO TRUCK 3-LANE HIGHWAY RACING GAME MODAL
+       ========================================================= -->
+  <div id="truck-game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-asphalt/95 backdrop-blur-md p-2 sm:p-6">
+    <div
+      class="relative w-full max-w-4xl max-h-[96dvh] rounded-2xl bg-surface-container-lowest border-2 border-amber-led amber-led-glow p-3 sm:p-5 flex flex-col gap-3 shadow-2xl overflow-hidden">
+
+      <!-- Top Racing HUD -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h2 id="game-modal-title" class="font-display text-sm sm:text-title-lg text-ice-neon neon-ice-text truncate">
+              Hungry Roadster Highway Run
+            </h2>
+            <span class="font-label text-[11px] text-on-surface-variant hidden sm:inline">
+              3-Lane Night Dash • Dodge traffic &amp; grab snacks!
+            </span>
+          </div>
+        </div>
+
+        <!-- Score, Best, Speed, Lives -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="px-2.5 py-1 rounded-lg bg-surface-container border border-amber-led flex items-center gap-1.5">
+            <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Score</span>
+            <span id="game-score" class="font-price text-sm sm:text-price-md text-amber-led tabular-nums">0</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-1.5">
+            <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Best</span>
+            <span id="game-best" class="font-price text-sm sm:text-price-md text-tertiary tabular-nums">0</span>
+          </div>
+          <div class="hidden sm:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Speed</span>
+            <span id="game-speed" class="font-price text-price-sm text-on-surface tabular-nums">65 km/h</span>
+          </div>
+          <div id="game-lives" aria-label="Lives remaining"
+            class="px-2 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-0.5 text-secondary">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="game-sound-btn" aria-label="Toggle game sound"
+            class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
+            <span id="game-sound-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          </button>
+          <button type="button" id="game-pause-btn" aria-label="Pause or resume game"
+            class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
+            <span id="game-pause-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+          </button>
+          <button type="button" id="game-close-btn" aria-label="Close racing game"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-xs hover:bg-surface-bright transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            <span class="hidden sm:inline">Close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Lane Highway Canvas Stage -->
+      <div class="relative w-full h-[54dvh] sm:h-[62vh] min-h-[300px] max-h-[560px] rounded-xl overflow-hidden border border-outline-variant bg-asphalt">
+        <canvas id="roadster-game-canvas" class="w-full h-full block touch-none"></canvas>
+
+        <!-- Start / Pause / Game Over Overlay -->
+        <div id="game-overlay"
+          class="absolute inset-0 bg-asphalt/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center gap-3 z-10">
+          <span id="game-overlay-badge"
+            class="px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm uppercase">
+            3-Lane Night Highway
+          </span>
+          <h3 id="game-overlay-title" class="font-display text-2xl sm:text-headline-lg text-ice-neon neon-ice-text">
+            Ready to Hit the Road?
+          </h3>
+          <p id="game-overlay-subtitle" class="font-body text-body-md text-on-surface-variant max-w-md">
+            Switch between the 3 lanes with <span class="text-amber-led font-semibold">← / →</span> (or <span class="text-amber-led font-semibold">A / D</span> / tap), dodge night traffic, and collect Frappuccinos &amp; Burgers for bonus points!
+          </p>
+          <div id="game-final-stats" class="hidden flex-wrap items-center justify-center gap-3 py-1">
+            <span class="px-3 py-1 rounded-full bg-surface-container border border-amber-led font-price text-price-sm text-amber-led">
+              Score: <strong id="game-final-score">0</strong>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-price text-price-sm text-tertiary">
+              Snacks: <strong id="game-final-snacks">0</strong>
+            </span>
+          </div>
+          <button type="button" id="game-start-btn"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg amber-led-soft hover:scale-[1.03] active:scale-[0.98] transition-transform">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+            <span id="game-start-label">Start Race</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Arcade Touch & Keyboard Controls Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <button type="button" id="game-left-btn" aria-label="Steer left lane"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-surface-container-high border border-outline-variant active:border-amber-led active:bg-primary active:text-on-primary text-on-surface font-label text-label-sm select-none">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Left</span>
+          </button>
+          <button type="button" id="game-boost-btn" aria-label="Hold for nitro boost"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-secondary-container border border-secondary active:bg-secondary active:text-on-secondary text-on-secondary-container font-label text-label-sm select-none">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span>Nitro</span>
+          </button>
+          <button type="button" id="game-right-btn" aria-label="Steer right lane"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-surface-container-high border border-outline-variant active:border-amber-led active:bg-primary active:text-on-primary text-on-surface font-label text-label-sm select-none">
+            <span>Right</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <span class="hidden md:inline font-label text-label-sm text-on-surface-variant">
+          Controls: ← → / A D to Steer • ↑ / W for Nitro • Space to Pause
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/sfx.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/game.js"></script>
 
 
 
