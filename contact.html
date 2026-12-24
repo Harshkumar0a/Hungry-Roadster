@@ -23,27 +23,27 @@
 
     <!-- Top Navigation Bar -->
     <header
-      class="border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur px-page-margin py-gutter-md sticky top-0 z-30">
+      class="border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur px-4 sm:px-page-margin py-3 sm:py-gutter-md sticky top-0 z-30">
       <nav aria-label="Primary"
-        class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
-        <a href="index.html" class="inline-flex items-center gap-gutter-sm group">
+        class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center gap-2 sm:gap-gutter-sm group min-w-0">
           <img src="assets/logo.jpg" alt="The Hungry Roadster official logo"
-            class="w-10 h-10 rounded-full object-contain bg-black p-0.5 border border-amber-led">
-          <span class="font-display text-title-lg text-ice-neon tracking-tight" data-design-text-token="title-lg">Hungry
-            Roadster</span>
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain bg-black p-0.5 border border-amber-led shrink-0">
+          <span class="font-display text-base sm:text-title-lg text-ice-neon tracking-tight truncate"
+            data-design-text-token="title-lg">Hungry Roadster</span>
         </a>
 
-        <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-gutter-sm">
           <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-amber-led font-label text-label-sm text-amber-led whitespace-nowrap">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">nights_stay</span>
+            class="inline-flex items-center gap-1 sm:gap-gutter-xs px-2.5 sm:px-gutter-md py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led font-label text-[11px] sm:text-label-sm text-amber-led whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">nights_stay</span>
             <span data-design-text-token="label-sm"><span class="hidden sm:inline">Open Nightly • </span>6 PM – 10
               PM</span>
           </span>
 
           <a href="index.html"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors whitespace-nowrap">
-            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_back</span>
+            class="inline-flex items-center gap-1 sm:gap-gutter-xs px-2.5 sm:px-gutter-md py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-[11px] sm:text-label-sm hover:border-amber-led transition-colors whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px] sm:text-label-sm" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-sm">Menu Highway</span>
           </a>
         </div>
@@ -51,8 +51,8 @@
     </header>
 
     <!-- Main Contact Content -->
-    <main class="flex-1 px-page-margin py-section">
-      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+    <main class="flex-1 px-4 sm:px-page-margin py-8 sm:py-section">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg sm:gap-gutter-xl">
 
         <!-- Hero Header -->
         <section class="flex flex-col items-start gap-gutter-md">
@@ -91,9 +91,9 @@
           <article
             class="bg-surface-container border border-amber-led amber-led-glow rounded-xl overflow-hidden flex flex-col justify-between">
             <div
-              class="px-gutter-lg py-gutter-md bg-surface-container-high border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              class="px-4 sm:px-gutter-lg py-gutter-md bg-surface-container-high border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
-                <div class="w-10 h-10 rounded-full bg-whatsapp text-on-whatsapp flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-whatsapp text-on-whatsapp flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined" aria-hidden="true">chat</span>
                 </div>
                 <div class="flex flex-col">
@@ -106,7 +106,7 @@
 
             </div>
 
-            <div class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+            <div class="p-4 sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg flex-1">
               <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
                 Tap a quick topic below to pre-fill your WhatsApp message, or start a blank chat with our night crew.
               </p>
@@ -148,18 +148,18 @@
             </div>
 
             <div
-              class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+              class="px-4 sm:px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
               <a id="wa-cta-link"
                 href="https://wa.me/7827595326?text=Hi%20Hungry%20Roadster!%20Where%20is%20the%20truck%20parked%20tonight%3F"
                 target="_blank" rel="noopener noreferrer" data-component-id="button-primary"
                 data-component-type="button" data-component-variant="primary"
-                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg transition-transform duration-state-change hover:scale-[1.03] active:scale-[0.98]">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-whatsapp text-on-whatsapp font-label text-label-lg transition-transform duration-state-change hover:scale-[1.03] active:scale-[0.98]">
                 <span class="material-symbols-outlined" aria-hidden="true">chat</span>
                 <span data-design-text-token="label-lg">Message on WhatsApp</span>
               </a>
 
               <button type="button" id="copy-phone-btn"
-                class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors">
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">content_copy</span>
                 <span id="copy-phone-label" data-design-text-token="label-sm">Copy Number</span>
               </button>
@@ -170,10 +170,10 @@
           <article
             class="bg-surface-container border border-secondary rounded-xl overflow-hidden flex flex-col justify-between">
             <div
-              class="px-gutter-lg py-gutter-md bg-surface-container-high border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              class="px-4 sm:px-gutter-lg py-gutter-md bg-surface-container-high border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm min-w-0">
                 <div
-                  class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container border border-secondary flex items-center justify-center">
+                  class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container border border-secondary flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -195,7 +195,7 @@
               </span>
             </div>
 
-            <div class="p-gutter-lg flex flex-col gap-gutter-lg flex-1">
+            <div class="p-4 sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg flex-1">
               <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
                 Follow our nightly stories for fresh Frappuccino pours, hot grill drops, and tag us in your late-night
                 food truck shots.
@@ -230,9 +230,9 @@
             </div>
 
             <div
-              class="px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+              class="px-4 sm:px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
               <a href="https://www.instagram.com/hungryroadster/" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.03] active:scale-[0.98]">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.03] active:scale-[0.98]">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -243,7 +243,7 @@
               </a>
 
               <button type="button" id="copy-ig-btn"
-                class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-amber-led transition-colors">
                 <span class="material-symbols-outlined text-label-sm" aria-hidden="true">content_copy</span>
                 <span id="copy-ig-label" data-design-text-token="label-sm">Copy Handle</span>
               </button>
@@ -254,7 +254,7 @@
 
         <!-- Truck Hours, Location & Google Review Bar -->
         <section aria-label="Truck Hours and Location"
-          class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          class="bg-surface-container border border-outline-variant rounded-xl p-4 sm:p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Nightly
@@ -292,7 +292,7 @@
     </main>
 
     <!-- Compact Footer -->
-    <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg pb-24 px-page-margin">
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg pb-12 sm:pb-16 px-4 sm:px-page-margin">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
         <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
           Hungry Roadster • Open Nightly 6:00 PM – 10:00 PM • Dine-In &amp; Takeaway Only
