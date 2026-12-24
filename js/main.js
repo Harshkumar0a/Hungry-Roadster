@@ -22,9 +22,19 @@
     if (cRect.height < 50 || cRect.width < 50) return;
     const isDesktop = window.innerWidth >= 768;
 
+    // Responsive road widths so mobile cards have clear breathing room
+    roadShoulder.setAttribute('stroke-width', isDesktop ? '58' : '38');
+    roadAsphalt.setAttribute('stroke-width', isDesktop ? '50' : '32');
+    roadCenter.setAttribute('stroke-width', isDesktop ? '3' : '2.2');
+    if (truck) {
+      truck.dataset.scale = isDesktop ? '1' : '0.78';
+    }
+
     // Gather exact center points of each checkpoint relative to #highway-canvas
     const pts = [];
-    const firstCenterX = isDesktop ? cRect.width * 0.5 : 32;
+    const firstRect = checkpoints[0].getBoundingClientRect();
+    const firstMobileX = firstRect.left - cRect.left + firstRect.width / 2;
+    const firstCenterX = isDesktop ? cRect.width * 0.5 : firstMobileX;
     pts.push({ x: firstCenterX, y: 0 });
 
     checkpoints.forEach((el, idx) => {
@@ -68,9 +78,12 @@
     const ahead = roadCenter.getPointAtLength(Math.min(totalLength, dist + 6));
     const behind = roadCenter.getPointAtLength(Math.max(0, dist - 6));
     const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * (180 / Math.PI);
+    const scale = truck.dataset.scale || '1';
 
-    truck.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+    truck.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale})`);
   }
+
+  const jumpBarScroll = document.getElementById('jump-bar-scroll');
 
   function setActiveStop(stopNum) {
     checkpoints.forEach((el) => {
@@ -86,6 +99,10 @@
       el.classList.toggle('border-primary', active);
       el.classList.toggle('bg-surface-container-high', !active);
       el.classList.toggle('text-on-surface', !active);
+      if (active && jumpBarScroll) {
+        const targetLeft = el.offsetLeft - (jumpBarScroll.clientWidth - el.offsetWidth) / 2;
+        jumpBarScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
     });
   }
 
@@ -405,12 +422,21 @@
       const h = cinemaFrame.clientHeight;
       if (w < 80 || h < 80) return;
 
-      const pad = window.innerWidth >= 640 ? 20 : 14;
-      const r = 24;
+      const isSmUp = window.innerWidth >= 640;
+      const pad = isSmUp ? 20 : 10;
+      const r = isSmUp ? 24 : 16;
       const x1 = pad;
       const y1 = pad;
       const x2 = w - pad;
       const y2 = h - pad;
+
+      cinemaShoulder.setAttribute('stroke-width', isSmUp ? '34' : '22');
+      cinemaAsphalt.setAttribute('stroke-width', isSmUp ? '26' : '16');
+      cinemaCenter.setAttribute('stroke-width', isSmUp ? '2' : '1.5');
+      cinemaProgress.setAttribute('stroke-width', isSmUp ? '3.2' : '2.4');
+      if (cinemaTruck) {
+        cinemaTruck.dataset.scale = isSmUp ? '1' : '0.72';
+      }
 
       // Closed clockwise rounded-rectangle circuit around the video frame
       const d = [
@@ -447,8 +473,9 @@
       const ahead = cinemaCenter.getPointAtLength(dist + 4 <= cinemaRoadLength ? dist + 4 : dist + 4 - cinemaRoadLength);
       const behind = cinemaCenter.getPointAtLength(dist - 4 >= 0 ? dist - 4 : cinemaRoadLength + (dist - 4));
       const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * (180 / Math.PI);
+      const scale = cinemaTruck.dataset.scale || '1';
 
-      cinemaTruck.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+      cinemaTruck.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)}) scale(${scale})`);
       if (cinemaProgress) {
         cinemaProgress.style.strokeDashoffset = `${(cinemaRoadLength * (1 - progress)).toFixed(1)}`;
       }
