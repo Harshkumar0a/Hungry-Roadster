@@ -880,8 +880,9 @@
     const lightsText = document.getElementById('hero-lights-text');
     const lightsIcon = document.getElementById('hero-lights-icon');
     const lightsBtn = document.getElementById('hero-lights-toggle-btn');
-    const triggers = Array.from(document.querySelectorAll('[data-truck-light-toggle]'));
-    if (!truckStage || triggers.length === 0) return;
+    const arcadeLinks = Array.from(document.querySelectorAll('[data-arcade-link]'));
+    const hotspotTriggers = Array.from(document.querySelectorAll('.hero-light-trigger[data-truck-light-toggle]'));
+    if (!truckStage) return;
 
     const LIGHTS_KEY = 'hungryRoadsterLights';
     let lightsOn = true;
@@ -898,6 +899,14 @@
       }
     });
 
+    function buildHubQuery() {
+      const sfxState = (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.isEnabled === 'function')
+        ? (window.HungryRoadsterAudio.isEnabled() ? 'on' : 'off')
+        : 'on';
+      const lightState = lightsOn ? 'on' : 'off';
+      return `lights=${lightState}&sfx=${sfxState}`;
+    }
+
     function syncLightsUI() {
       truckStage.classList.toggle('is-lights-off', !lightsOn);
       if (truckCard) truckCard.classList.toggle('is-lights-off', !lightsOn);
@@ -909,7 +918,7 @@
         lightsBtn.classList.toggle('text-on-surface-variant', !lightsOn);
         lightsBtn.classList.toggle('border-outline-variant', !lightsOn);
       }
-      triggers.forEach((el) => {
+      hotspotTriggers.forEach((el) => {
         el.setAttribute('aria-pressed', String(lightsOn));
       });
       try {
@@ -917,64 +926,132 @@
       } catch (e) { }
     }
 
-    let lastLightToggleAt = 0;
-
-    function toggleLights(e) {
-      if (e) {
-        e.stopPropagation();
-      }
-      const now = performance.now();
-      if (now - lastLightToggleAt < 90) return;
-      lastLightToggleAt = now;
+    function toggleLights() {
       lightsOn = !lightsOn;
       syncLightsUI();
     }
 
-    function navigateToGamesHub() {
-      const sfxState = (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.isEnabled === 'function')
-        ? (window.HungryRoadsterAudio.isEnabled() ? 'on' : 'off')
-        : 'on';
-      const lightState = lightsOn ? 'on' : 'off';
+    let navInFlight = false;
+    function navigateToGamesHub(targetPage) {
+      if (navInFlight) return;
+      navInFlight = true;
+      const q = buildHubQuery();
       try {
-        localStorage.setItem(LIGHTS_KEY, lightState);
+        localStorage.setItem(LIGHTS_KEY, lightsOn ? 'on' : 'off');
       } catch (e) { }
-      window.location.href = `games.html?lights=${lightState}&sfx=${sfxState}`;
+      const base = targetPage || 'games.html';
+      const joiner = base.indexOf('?') === -1 ? '?' : '&';
+      window.location.href = base + joiner + q;
     }
 
     syncLightsUI();
 
-    triggers.forEach((el) => {
-      el.addEventListener('click', toggleLights);
-      el.addEventListener('dblclick', (e) => {
-        // Isolate double-click on light controls from triggering arcade hub navigation
+    // Dedicated Lights ON/OFF button works instantaneously on single click/tap
+    if (lightsBtn) {
+      lightsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleLights();
+      });
+      lightsBtn.addEventListener('dblclick', (e) => {
         e.preventDefault();
         e.stopPropagation();
       });
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleLights(e);
-        }
-      });
-    });
+    }
 
+    // 2x Click to Race button opens games.html immediately on single tap/click
     if (launchBtn) {
       launchBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        navigateToGamesHub();
+        navigateToGamesHub('games.html');
       });
     }
 
+    // Propagate current light + SFX state on Wait-Time Arcade links
+    arcadeLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateToGamesHub(link.getAttribute('href') || 'games.html');
+      });
+    });
+
+    // Unified Mobile + Desktop Double-Tap / Click handler on the truck photo stage:
+    // - 2 taps within 340ms anywhere on the truck (even on a light hotspot!) opens games.html
+    // - 1 single tap on a light hotspot toggles the truck lights after waiting the double-tap window
+    let lastTapAt = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+    let singleTapTimer = null;
+
+    function handleStagePointerDown(e) {
+      if (e.target && e.target.closest && (e.target.closest('#hero-lights-toggle-btn') || e.target.closest('#hero-game-launch-btn'))) {
+        return;
+      }
+      // Record touch/mouse coordinates for double-tap detection
+      if (e.type === 'dblclick') {
+        clearTimeout(singleTapTimer);
+        e.preventDefault();
+        navigateToGamesHub('games.html');
+        return;
+      }
+
+      const now = performance.now();
+      const x = e.clientX || 0;
+      const y = e.clientY || 0;
+      const isSecondTap = (now - lastTapAt) <= 360 && Math.hypot(x - lastTapX, y - lastTapY) < 48;
+
+      if (isSecondTap) {
+        clearTimeout(singleTapTimer);
+        lastTapAt = 0;
+        e.preventDefault();
+        navigateToGamesHub('games.html');
+        return;
+      }
+
+      lastTapAt = now;
+      lastTapX = x;
+      lastTapY = y;
+
+      const hitHotspot = e.target && e.target.closest && e.target.closest('[data-truck-light-toggle]');
+      if (hitHotspot && e.target !== lightsBtn) {
+        clearTimeout(singleTapTimer);
+        singleTapTimer = setTimeout(() => {
+          toggleLights();
+        }, 260);
+      }
+    }
+
     if (truckCard) {
+      // Use pointerup for instant mobile touch reliability + dblclick for desktop mouse
+      truckCard.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+          handleStagePointerDown(e);
+        }
+      });
+      truckCard.addEventListener('click', (e) => {
+        // Mouse clicks also support single-tap light toggle on hotspots
+        if (e.detail === 1 && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) {
+          handleStagePointerDown(e);
+        }
+      });
       truckCard.addEventListener('dblclick', (e) => {
-        if (e.target && e.target.closest && (e.target.closest('.hero-light-trigger') || e.target.closest('#hero-game-launch-btn'))) {
+        if (e.target && e.target.closest && (e.target.closest('#hero-lights-toggle-btn') || e.target.closest('#hero-game-launch-btn'))) {
           return;
         }
-        if (performance.now() - lastLightToggleAt < 450) return;
+        clearTimeout(singleTapTimer);
         e.preventDefault();
-        navigateToGamesHub();
+        navigateToGamesHub('games.html');
       });
     }
+
+    hotspotTriggers.forEach((el) => {
+      if (el === lightsBtn) return;
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleLights();
+        }
+      });
+    });
   }
 
   let booted = false;

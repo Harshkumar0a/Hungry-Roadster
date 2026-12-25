@@ -2021,6 +2021,8 @@
 
   function openModal() {
     if (modal.classList.contains('is-open')) return;
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     resizeCanvas();
@@ -2041,6 +2043,8 @@
     activePointers.clear();
     keys.left = keys.right = keys.boost = keys.brake = false;
     modal.classList.remove('is-open');
+    modal.classList.add('hidden');
+    modal.style.display = '';
     document.body.style.overflow = '';
     if (rafId) {
       cancelAnimationFrame(rafId);

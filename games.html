@@ -135,34 +135,31 @@
           </div>
         </article>
 
-        <!-- CARD 2: MIDNIGHT KITCHEN ORDER BLITZ -->
-        <article id="card-kitchen-blitz"
+        <!-- CARD 2: RESTAURANT TYCOON (ISOLATED SLOT 2 GAME) -->
+        <article id="card-restaurant-tycoon"
           class="arcade-game-card rounded-2xl bg-surface-container-low border border-outline-variant hover:border-amber-led overflow-hidden flex flex-col">
-          <div class="relative aspect-[16/9] bg-gradient-to-br from-[#1f120b] via-[#171923] to-[#2c1608] flex items-center justify-center p-4 overflow-hidden">
-            <div class="grid grid-cols-2 gap-2.5 text-center">
-              <div class="px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-xs font-label text-amber-200">🍜 Masala Maggi</div>
-              <div class="px-3 py-2 rounded-xl bg-black/50 border border-orange-400/40 text-xs font-label text-orange-200">🥖 Garlic Bread</div>
-              <div class="px-3 py-2 rounded-xl bg-black/50 border border-cyan-400/40 text-xs font-label text-cyan-200">🥤 Cold Coffee</div>
-              <div class="px-3 py-2 rounded-xl bg-black/50 border border-fuchsia-400/40 text-xs font-label text-fuchsia-200">🍔 Crispy Burger</div>
-            </div>
+          <div class="relative aspect-[16/9] bg-[#1a1412] overflow-hidden">
+            <img src="assets/restaurant-tycoon-cover.jpg"
+              alt="THE HUNGRY ROADSTER Restaurant Tycoon cover art"
+              class="w-full h-full object-cover object-center" />
             <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-[10px] font-bold uppercase">
-              Reflex • Tap
+              Tycoon • 30 Levels
             </span>
           </div>
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="flex flex-col gap-1.5">
-              <h3 class="font-display text-lg text-ice-neon">Midnight Kitchen Blitz</h3>
+              <h3 class="font-display text-lg text-ice-neon">Restaurant Tycoon</h3>
               <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                Evening orders are stacking up fast! Match the active window ticket (Maggi, Garlic Bread, Cold Coffee, or Shake) before the rush timer hits zero.
+                Grow from a 2-table Roadside Stall into a Flagship Restaurant! Manage patience bars, unlock Auto-Waiters, serve VIP guests, upgrade kitchen speed, and collect tips.
               </p>
             </div>
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
-              <span class="font-price text-xs text-tertiary">Best: <strong id="hub-blitz-best">0</strong></span>
-              <button type="button" id="launch-kitchen-blitz-btn"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-xs font-bold hover:bg-primary hover:text-on-primary transition-colors">
+              <span class="font-price text-xs text-tertiary">Progress: <strong id="hub-tycoon-best">Lv 1 • ₹0</strong></span>
+              <a href="restaurant-tycoon.html" id="launch-restaurant-tycoon-btn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-xs font-bold hover:bg-primary hover:text-on-primary transition-colors min-h-[40px]">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
-                <span>Serve Rush</span>
-              </button>
+                <span>Play Tycoon</span>
+              </a>
             </div>
           </div>
         </article>
@@ -416,43 +413,6 @@
   </div>
 
   <!-- =========================================================
-       GAME 2 MODAL: MIDNIGHT KITCHEN ORDER BLITZ
-       ========================================================= -->
-  <div id="blitz-modal" role="dialog" aria-modal="true" aria-labelledby="blitz-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl bg-surface-container-low border-2 border-amber-led amber-led-glow p-5 flex flex-col gap-4">
-      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
-        <div>
-          <h2 id="blitz-title" class="font-display text-lg text-ice-neon">Midnight Kitchen Blitz</h2>
-          <p class="font-label text-xs text-on-surface-variant">Tap the item requested on the ticket!</p>
-        </div>
-        <button type="button" id="blitz-close-btn" aria-label="Close Kitchen Blitz"
-          class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led flex items-center justify-center text-on-surface">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between font-price text-sm">
-        <span class="text-amber-led">Score: <strong id="blitz-score">0</strong></span>
-        <span class="text-cyan-300">Time: <strong id="blitz-time">30.0s</strong></span>
-      </div>
-
-      <div class="rounded-xl bg-surface-container border border-amber-led/50 p-4 text-center flex flex-col items-center gap-2">
-        <span class="font-label text-[10px] uppercase tracking-widest text-amber-300">Current Window Ticket</span>
-        <div id="blitz-target-emoji" class="text-4xl">🍜</div>
-        <div id="blitz-target-label" class="font-display text-base text-white">Masala Maggi</div>
-      </div>
-
-      <div id="blitz-grid" class="grid grid-cols-2 gap-2.5"></div>
-
-      <button type="button" id="blitz-start-btn"
-        class="w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-bold amber-led-soft">
-        Start Rush Shift
-      </button>
-    </div>
-  </div>
-
-  <!-- =========================================================
        GAME 3 MODAL: FRAPPUCCINO SHAKER DROP (RAF + CLAMPED DT)
        ========================================================= -->
   <div id="catch-modal" role="dialog" aria-modal="true" aria-labelledby="catch-title"
@@ -535,6 +495,10 @@
         if (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.setEnabled === 'function') {
           window.HungryRoadsterAudio.setEnabled(sfxOn);
         }
+        var tycoonLink = document.getElementById('launch-restaurant-tycoon-btn');
+        if (tycoonLink) {
+          tycoonLink.setAttribute('href', 'restaurant-tycoon.html?lights=' + (lightsOn ? 'on' : 'off') + '&sfx=' + (sfxOn ? 'on' : 'off'));
+        }
       }
 
       if (lightsBtn) {
@@ -553,14 +517,22 @@
       // Refresh career scores inside Hub cards
       function syncHubScores() {
         var raceEl = document.getElementById('hub-race-best');
-        var blitzEl = document.getElementById('hub-blitz-best');
+        var tycoonEl = document.getElementById('hub-tycoon-best');
         var catchEl = document.getElementById('hub-catch-best');
         try {
           var dashRaw = localStorage.getItem('hungryRoadsterInterstellarDash_v1');
           if (dashRaw && raceEl) {
             raceEl.textContent = String(JSON.parse(dashRaw).bestScore || 0);
           }
-          if (blitzEl) blitzEl.textContent = String(localStorage.getItem('hungryRoadsterBlitzBest') || 0);
+          var tycoonRaw = localStorage.getItem('restaurant-tycoon-save-v1');
+          if (tycoonEl) {
+            if (tycoonRaw) {
+              var parsed = JSON.parse(tycoonRaw);
+              tycoonEl.textContent = 'Lv ' + (parsed.level || 1) + ' • ₹' + Math.round(parsed.totalEarned || 0).toLocaleString('en-IN');
+            } else {
+              tycoonEl.textContent = 'Lv 1 • ₹0';
+            }
+          }
           if (catchEl) catchEl.textContent = String(localStorage.getItem('hungryRoadsterCatchBest') || 0);
         } catch (e) { }
       }
@@ -568,110 +540,25 @@
       applyCarriedState();
       syncHubScores();
 
-      // CARD 1: Launch Flagship Highway Truck Race
+      // CARD 1: Launch Flagship Highway Truck Race (mobile touchend + click resilient)
       var launchRaceBtn = document.getElementById('launch-highway-race-btn');
-      if (launchRaceBtn && window.HungryRoadsterDash) {
-        launchRaceBtn.addEventListener('click', function () {
+      if (launchRaceBtn) {
+        var launchRaceGuard = 0;
+        function openHighwayRaceModal(e) {
+          if (e) e.preventDefault();
+          var now = Date.now();
+          if (now - launchRaceGuard < 350) return;
+          launchRaceGuard = now;
           applyCarriedState();
-          window.HungryRoadsterDash.open();
-        });
+          if (window.HungryRoadsterDash) {
+            window.HungryRoadsterDash.open();
+          }
+        }
+        launchRaceBtn.addEventListener('click', openHighwayRaceModal);
+        launchRaceBtn.addEventListener('touchend', openHighwayRaceModal, { passive: false });
       }
       if (params.get('auto') === 'race' && window.HungryRoadsterDash) {
         window.HungryRoadsterDash.open();
-      }
-
-      // CARD 2: Midnight Kitchen Order Blitz (rAF loop + clamped dt)
-      var blitzModal = document.getElementById('blitz-modal');
-      var blitzBtn = document.getElementById('launch-kitchen-blitz-btn');
-      var blitzClose = document.getElementById('blitz-close-btn');
-      var blitzStart = document.getElementById('blitz-start-btn');
-      var blitzScoreEl = document.getElementById('blitz-score');
-      var blitzTimeEl = document.getElementById('blitz-time');
-      var blitzEmoji = document.getElementById('blitz-target-emoji');
-      var blitzLabel = document.getElementById('blitz-target-label');
-      var blitzGrid = document.getElementById('blitz-grid');
-      var MENU_ITEMS = [
-        { id: 'maggi', emoji: '🍜', name: 'Masala Maggi' },
-        { id: 'garlic', emoji: '🥖', name: 'Garlic Bread' },
-        { id: 'coffee', emoji: '🥤', name: 'Cold Coffee' },
-        { id: 'burger', emoji: '🍔', name: 'Crispy Burger' }
-      ];
-      var blitzRunning = false, blitzScore = 0, blitzTimeLeft = 30, blitzTarget = MENU_ITEMS[0], blitzLast = 0, blitzRaf = null;
-
-      function pickNextTicket() {
-        blitzTarget = MENU_ITEMS[Math.floor(Math.random() * MENU_ITEMS.length)];
-        if (blitzEmoji) blitzEmoji.textContent = blitzTarget.emoji;
-        if (blitzLabel) blitzLabel.textContent = blitzTarget.name;
-      }
-
-      function renderBlitzButtons() {
-        if (!blitzGrid) return;
-        blitzGrid.innerHTML = '';
-        MENU_ITEMS.forEach(function (item) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'py-3 px-2 rounded-xl bg-surface-container-high border border-outline-variant hover:border-amber-led flex flex-col items-center gap-1 transition-colors';
-          b.innerHTML = '<span class="text-2xl">' + item.emoji + '</span><span class="font-label text-xs text-white">' + item.name + '</span>';
-          b.addEventListener('click', function () {
-            if (!blitzRunning) return;
-            if (item.id === blitzTarget.id) {
-              blitzScore += 10;
-              pickNextTicket();
-            } else {
-              blitzScore = Math.max(0, blitzScore - 5);
-            }
-            if (blitzScoreEl) blitzScoreEl.textContent = String(blitzScore);
-          });
-          blitzGrid.appendChild(b);
-        });
-      }
-
-      function blitzTick(ts) {
-        if (!blitzRunning) return;
-        if (!blitzLast) blitzLast = ts;
-        var dt = Math.min(0.05, Math.max(0.001, (ts - blitzLast) / 1000));
-        blitzLast = ts;
-        blitzTimeLeft = Math.max(0, blitzTimeLeft - dt);
-        if (blitzTimeEl) blitzTimeEl.textContent = blitzTimeLeft.toFixed(1) + 's';
-        if (blitzTimeLeft <= 0) {
-          blitzRunning = false;
-          try {
-            var best = Math.max(blitzScore, Number(localStorage.getItem('hungryRoadsterBlitzBest') || 0));
-            localStorage.setItem('hungryRoadsterBlitzBest', String(best));
-          } catch (e) { }
-          syncHubScores();
-          if (blitzStart) blitzStart.textContent = 'Play Again (' + blitzScore + ' pts)';
-          return;
-        }
-        blitzRaf = requestAnimationFrame(blitzTick);
-      }
-
-      if (blitzBtn && blitzModal) {
-        renderBlitzButtons();
-        blitzBtn.addEventListener('click', function () {
-          blitzModal.classList.remove('hidden');
-          blitzModal.classList.add('flex');
-        });
-      }
-      if (blitzClose && blitzModal) {
-        blitzClose.addEventListener('click', function () {
-          blitzRunning = false;
-          if (blitzRaf) cancelAnimationFrame(blitzRaf);
-          blitzModal.classList.add('hidden');
-          blitzModal.classList.remove('flex');
-        });
-      }
-      if (blitzStart) {
-        blitzStart.addEventListener('click', function () {
-          blitzScore = 0;
-          blitzTimeLeft = 30;
-          blitzLast = 0;
-          blitzRunning = true;
-          if (blitzScoreEl) blitzScoreEl.textContent = '0';
-          pickNextTicket();
-          if (blitzRaf) cancelAnimationFrame(blitzRaf);
-          blitzRaf = requestAnimationFrame(blitzTick);
-        });
       }
 
       // CARD 3: Frappuccino Shaker Drop (rAF + clamped dt + pixel-aligned coordinates)

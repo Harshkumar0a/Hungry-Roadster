@@ -218,6 +218,21 @@ html[data-aesthetic="y2k"] {
   vertical-align: middle;
 }
 
+.material-fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+.swatch-night-a { background-color: #0B0B0D; }
+.swatch-night-b { background-color: #FFC107; }
+.swatch-cyber-a { background-color: #00F0FF; }
+.swatch-cyber-b { background-color: #FF2A85; }
+.swatch-retro-a { background-color: #FBF3E4; }
+.swatch-retro-b { background-color: #CC2936; }
+.swatch-pastel-a { background-color: #F472B6; }
+.swatch-pastel-b { background-color: #8B5CF6; }
+.swatch-y2k-a { background-color: #C8FF00; }
+.swatch-y2k-b { background-color: #FF4FD8; }
+
 [hidden] {
   display: none !important;
 }
@@ -389,26 +404,47 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 #hero-truck-svg {
   position: relative;
   width: 100%;
-  height: 0;
-  padding-bottom: 56.25%;
   aspect-ratio: 16 / 9;
   contain: layout paint size;
   isolation: isolate;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 .hero-truck-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block;
   object-fit: cover;
   object-position: center;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
-  will-change: opacity;
   pointer-events: none;
   user-select: none;
+}
+
+.hero-truck-off-layer {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#hero-truck-svg.is-lights-off .hero-truck-off-layer {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-truck-on-layer {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+#hero-truck-svg.is-lights-off .hero-truck-on-layer {
+  opacity: 0;
+  visibility: hidden;
 }
 
 @keyframes headlightPulse {
@@ -438,15 +474,6 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 .hero-light-trigger:focus-visible {
   outline: 2px solid #FFC107;
   outline-offset: 2px;
-}
-
-.hero-truck-on-layer {
-  opacity: 1;
-  transition: opacity 0.22s ease;
-}
-
-#hero-truck-svg.is-lights-off .hero-truck-on-layer {
-  opacity: 0;
 }
 
 #hero-truck-svg.is-lights-off .hero-headlight {
