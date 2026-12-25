@@ -191,10 +191,19 @@
     }
   }
 
-  function onScrollUpdate() {
+  let scrollReadRafId = null;
+
+  function applyScrollCalculations() {
+    scrollReadRafId = null;
     computeScrollProgress();
     if (!rafId) {
       rafId = requestAnimationFrame(tickTruck);
+    }
+  }
+
+  function onScrollUpdate() {
+    if (!scrollReadRafId) {
+      scrollReadRafId = requestAnimationFrame(applyScrollCalculations);
     }
   }
 
@@ -865,31 +874,107 @@
   }
 
   function initHeroTruckLights() {
-    const truckSvg = document.getElementById('hero-truck-svg');
+    const truckStage = document.getElementById('hero-truck-svg');
     const truckCard = document.getElementById('hero-truck-card');
+    const launchBtn = document.getElementById('hero-game-launch-btn');
+    const lightsText = document.getElementById('hero-lights-text');
+    const lightsIcon = document.getElementById('hero-lights-icon');
+    const lightsBtn = document.getElementById('hero-lights-toggle-btn');
     const triggers = Array.from(document.querySelectorAll('[data-truck-light-toggle]'));
-    if (!truckSvg || triggers.length === 0) return;
+    if (!truckStage || triggers.length === 0) return;
 
+    const LIGHTS_KEY = 'hungryRoadsterLights';
     let lightsOn = true;
+    try {
+      if (localStorage.getItem(LIGHTS_KEY) === 'off') lightsOn = false;
+    } catch (e) { }
 
-    function toggleLights() {
-      lightsOn = !lightsOn;
-      truckSvg.classList.toggle('is-lights-off', !lightsOn);
+    // Pre-decode both exact hero truck layers so toggling lights has zero flash/seam
+    ['assets/hero-truck-off.jpg', 'assets/hero-truck-on.jpg'].forEach((src) => {
+      const preloadImg = new Image();
+      preloadImg.src = src;
+      if (typeof preloadImg.decode === 'function') {
+        preloadImg.decode().catch(() => { });
+      }
+    });
+
+    function syncLightsUI() {
+      truckStage.classList.toggle('is-lights-off', !lightsOn);
       if (truckCard) truckCard.classList.toggle('is-lights-off', !lightsOn);
+      if (lightsText) lightsText.textContent = lightsOn ? 'Lights ON' : 'Lights OFF';
+      if (lightsIcon) lightsIcon.textContent = lightsOn ? 'lightbulb' : 'lightbulb_outline';
+      if (lightsBtn) {
+        lightsBtn.classList.toggle('text-amber-led', lightsOn);
+        lightsBtn.classList.toggle('border-amber-led/70', lightsOn);
+        lightsBtn.classList.toggle('text-on-surface-variant', !lightsOn);
+        lightsBtn.classList.toggle('border-outline-variant', !lightsOn);
+      }
       triggers.forEach((el) => {
         el.setAttribute('aria-pressed', String(lightsOn));
       });
+      try {
+        localStorage.setItem(LIGHTS_KEY, lightsOn ? 'on' : 'off');
+      } catch (e) { }
     }
+
+    let lastLightToggleAt = 0;
+
+    function toggleLights(e) {
+      if (e) {
+        e.stopPropagation();
+      }
+      const now = performance.now();
+      if (now - lastLightToggleAt < 90) return;
+      lastLightToggleAt = now;
+      lightsOn = !lightsOn;
+      syncLightsUI();
+    }
+
+    function navigateToGamesHub() {
+      const sfxState = (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.isEnabled === 'function')
+        ? (window.HungryRoadsterAudio.isEnabled() ? 'on' : 'off')
+        : 'on';
+      const lightState = lightsOn ? 'on' : 'off';
+      try {
+        localStorage.setItem(LIGHTS_KEY, lightState);
+      } catch (e) { }
+      window.location.href = `games.html?lights=${lightState}&sfx=${sfxState}`;
+    }
+
+    syncLightsUI();
 
     triggers.forEach((el) => {
       el.addEventListener('click', toggleLights);
+      el.addEventListener('dblclick', (e) => {
+        // Isolate double-click on light controls from triggering arcade hub navigation
+        e.preventDefault();
+        e.stopPropagation();
+      });
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          toggleLights();
+          toggleLights(e);
         }
       });
     });
+
+    if (launchBtn) {
+      launchBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigateToGamesHub();
+      });
+    }
+
+    if (truckCard) {
+      truckCard.addEventListener('dblclick', (e) => {
+        if (e.target && e.target.closest && (e.target.closest('.hero-light-trigger') || e.target.closest('#hero-game-launch-btn'))) {
+          return;
+        }
+        if (performance.now() - lastLightToggleAt < 450) return;
+        e.preventDefault();
+        navigateToGamesHub();
+      });
+    }
   }
 
   let booted = false;

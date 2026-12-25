@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hungry Roadster — Night Street Food Highway</title>
+  <link rel="preload" as="image" href="assets/hero-truck-on.jpg">
+  <link rel="preload" as="image" href="assets/hero-truck-off.jpg">
   <script src="js/theme.js"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="js/tailwind-config.js"></script>
@@ -112,11 +114,13 @@
             <button type="button" id="site-aesthetic-toggle" aria-expanded="false" aria-haspopup="menu"
               aria-label="Aesthetic Mode: Night Asphalt. Click to switch."
               class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-gutter-xs rounded-full bg-surface-container-high border border-amber-led text-on-surface font-label text-[11px] sm:text-label-sm hover:bg-surface-bright transition-colors whitespace-nowrap">
-              <span id="site-aesthetic-icon" class="material-symbols-outlined text-[14px] sm:text-label-sm text-amber-led"
+              <span id="site-aesthetic-icon"
+                class="material-symbols-outlined text-[14px] sm:text-label-sm text-amber-led"
                 aria-hidden="true">nights_stay</span>
               <span class="hidden md:inline text-on-surface-variant">Vibe:</span>
               <span id="site-aesthetic-label" class="text-amber-led font-semibold">Night</span>
-              <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[14px] text-on-surface-variant"
+                aria-hidden="true">expand_more</span>
             </button>
 
             <div id="site-aesthetic-menu" role="menu" aria-label="Choose Aesthetic Mode"
@@ -137,7 +141,8 @@
                     <span class="font-label text-[10px] text-on-surface-variant">Default • Red Hat</span>
                   </span>
                 </span>
-                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check" aria-hidden="true">check</span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check"
+                  aria-hidden="true">check</span>
               </button>
 
               <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="cyberpunk"
@@ -152,7 +157,8 @@
                     <span class="font-label text-[10px] text-on-surface-variant">Neon Synth • Orbitron</span>
                   </span>
                 </span>
-                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0"
+                  aria-hidden="true">check</span>
               </button>
 
               <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="retro"
@@ -167,7 +173,8 @@
                     <span class="font-label text-[10px] text-on-surface-variant">Vintage • Shrikhand</span>
                   </span>
                 </span>
-                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0"
+                  aria-hidden="true">check</span>
               </button>
 
               <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="pastel"
@@ -182,7 +189,8 @@
                     <span class="font-label text-[10px] text-on-surface-variant">Soft Vibe • Fraunces</span>
                   </span>
                 </span>
-                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0"
+                  aria-hidden="true">check</span>
               </button>
 
               <button type="button" role="menuitemradio" aria-checked="false" data-aesthetic-option="y2k"
@@ -197,7 +205,8 @@
                     <span class="font-label text-[10px] text-on-surface-variant">2000s Acid • Syne</span>
                   </span>
                 </span>
-                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0" aria-hidden="true">check</span>
+                <span class="material-symbols-outlined text-[15px] text-amber-led aesthetic-check opacity-0"
+                  aria-hidden="true">check</span>
               </button>
             </div>
           </div>
@@ -273,111 +282,79 @@
           </div>
         </div>
 
-        <!-- Right Column: Stylized Angled/Top-Down Food Truck Illustration with Headlights & Warm Bulbs -->
+        <!-- Right Column: Photorealistic Hungry Roadster Food Truck with Lights ON/OFF & Arcade Hub Launch -->
         <div class="lg:col-span-6 flex items-center justify-center">
-          <!-- <<<<<<< HEAD -->
-          <div id="hero-truck-card"
-            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300">
-            <!-- ======= -->
-            <div id="hero-truck-card" title="Double-click truck to play 3-Lane Highway Racer"
-              class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-all duration-300 cursor-pointer select-none">
-              <!-- >>>>>>> 6b3b827 (v2: updated project files) -->
-              <!-- Subtle Asphalt Bay Lines -->
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
-                <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
-                  Bay 01 • Live Kitchen</span>
+          <div id="hero-truck-card" title="Double-click truck to open Hungry Roadster Arcade Hub"
+            class="relative w-full max-w-lg rounded-xl bg-surface-container-low border border-amber-led amber-led-glow p-4 sm:p-gutter-lg overflow-hidden transition-colors duration-300 cursor-pointer select-none">
+            <!-- Header Strip: Bay Status + Lights Toggle + 2x Click to Race -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-sm">
+              <span class="font-label text-label-sm text-amber-led uppercase" data-design-text-token="label-sm">Night
+                Bay 01 • Live Kitchen</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="hero-lights-toggle-btn" data-truck-light-toggle aria-pressed="true"
+                  class="hero-light-trigger inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-amber-led/70 hover:border-amber-led font-label text-[11px] text-amber-led transition-colors"
+                  aria-label="Toggle truck lights ON or OFF">
+                  <span id="hero-lights-icon" class="material-symbols-outlined text-[13px]" aria-hidden="true">lightbulb</span>
+                  <span id="hero-lights-text">Lights ON</span>
+                </button>
                 <button type="button" id="hero-game-launch-btn"
                   class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led font-label text-[11px] text-tertiary transition-colors"
-                  aria-label="Double-click truck or tap to play Hungry Roadster 3-lane racing game">
+                  aria-label="Double-click truck or tap to open Hungry Roadster Arcade Hub">
                   <span class="material-symbols-outlined text-[14px] text-amber-led"
                     aria-hidden="true">sports_esports</span>
                   <span>2x Click to Race</span>
                 </button>
               </div>
+            </div>
 
-              <!-- Stylized Top-Down/Angled Hungry Roadster Truck SVG -->
-              <svg id="hero-truck-svg" viewBox="0 0 520 320" class="w-full h-auto" role="img"
-                aria-label="Stylized Hungry Roadster food truck with clickable headlights and warm interior Edison bulbs">
-                <defs>
-                  <linearGradient id="heroHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
-                    <stop offset="0%" stop-color="#FFE082" stop-opacity="0.72"></stop>
-                    <stop offset="100%" stop-color="#FFC107" stop-opacity="0"></stop>
-                  </linearGradient>
-                  <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#FFF8E1" stop-opacity="1"></stop>
-                    <stop offset="45%" stop-color="#FFC107" stop-opacity="0.7"></stop>
-                    <stop offset="100%" stop-color="#FF5722" stop-opacity="0"></stop>
-                  </radialGradient>
-                </defs>
+            <!-- Locked 16:9 GPU-Composited Photorealistic Food Truck Stage -->
+            <div id="hero-truck-svg"
+              class="rounded-lg bg-[#0e0d13] border border-outline-variant/50"
+              role="img"
+              aria-label="Hungry Roadster food truck with clickable headlights, roof sign, and interior Edison lights">
 
-                <!-- Asphalt Road Underlay -->
-                <rect x="10" y="250" width="500" height="4" rx="2" fill="#3D382E"></rect>
-                <line x1="20" y1="268" x2="500" y2="268" stroke="#FFC107" stroke-width="2" stroke-dasharray="14 14"
-                  opacity="0.55"></line>
+              <!-- Lights OFF Base Layer (pre-decoded, aligned pixel-for-pixel) -->
+              <img id="hero-truck-off-img" src="assets/hero-truck-off.jpg"
+                alt="Hungry Roadster food truck with lights off" width="1344" height="756" decoding="sync" loading="eager"
+                draggable="false" class="hero-truck-layer" />
 
-                <!-- Headlight Beams & Clickable Headlight Lens -->
-                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                  aria-label="Toggle truck headlights">
-                  <polygon class="hero-headlight" points="418,168 518,118 518,224 418,194" fill="url(#heroHeadlight)">
-                  </polygon>
-                  <rect x="404" y="152" width="44" height="54" rx="8" fill="transparent"></rect>
-                </g>
+              <!-- Lights ON Crossfade Layer (GPU opacity only, zero flash/seam) -->
+              <img id="hero-truck-on-img" src="assets/hero-truck-on.jpg"
+                alt="Hungry Roadster food truck with lights on" width="1344" height="756" decoding="sync" loading="eager"
+                draggable="false" class="hero-truck-layer hero-truck-on-layer" />
 
-                <!-- Truck Rear & Kitchen Box (Graffiti Dark Wrap + Amber LED Frame) -->
-                <rect x="64" y="64" width="246" height="176" rx="14" fill="#1A1A20" stroke="#FFC107" stroke-width="3">
-                </rect>
-                <!-- Graffiti Accent Stripes -->
-                <path d="M72 204 Q130 170 190 212 T302 192 L302 232 L72 232 Z" fill="#FF5722" opacity="0.28"></path>
-                <path d="M72 218 Q150 196 225 224 T302 210 L302 232 L72 232 Z" fill="#B4F0FF" opacity="0.16"></path>
+              <!-- Subtle Edge Vignette -->
+              <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_28px_rgba(8,8,12,0.72)]"></div>
 
-                <!-- Open Serving Window with Warm Edison Bulbs (clickable to toggle lights) -->
-                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                  aria-label="Toggle truck interior Edison lights">
-                  <rect id="hero-serving-window" x="96" y="88" width="182" height="84" rx="8" fill="#2C2210"
-                    stroke="#FFC107" stroke-width="2"></rect>
-                  <!-- Warm Interior Bulbs -->
-                  <circle class="edison-bulb" cx="124" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                  <circle class="hero-bulb-core" cx="124" cy="106" r="4" fill="#FFF8E1"></circle>
-                  <circle class="edison-bulb edison-bulb-delay" cx="164" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                  <circle class="hero-bulb-core" cx="164" cy="106" r="4" fill="#FFF8E1"></circle>
-                  <circle class="edison-bulb" cx="204" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                  <circle class="hero-bulb-core" cx="204" cy="106" r="4" fill="#FFF8E1"></circle>
-                  <circle class="edison-bulb edison-bulb-delay" cx="244" cy="106" r="14" fill="url(#bulbGlow)"></circle>
-                  <circle class="hero-bulb-core" cx="244" cy="106" r="4" fill="#FFF8E1"></circle>
-                </g>
+              <!-- GPU-Composited Ambient Pulsing Glows (opacity/transform3d only) -->
+              <div aria-hidden="true"
+                class="hero-headlight pointer-events-none absolute left-[1%] top-[53%] w-[16%] h-[22%] rounded-full bg-amber-300/20 blur-md">
+              </div>
+              <div aria-hidden="true"
+                class="edison-bulb pointer-events-none absolute left-[38%] top-[21%] w-[29%] h-[14%] rounded-full bg-amber-200/15 blur-md">
+              </div>
 
-                <!-- Serving Counter Shelf -->
-                <rect x="88" y="168" width="198" height="10" rx="4" fill="#FFC107"></rect>
+              <!-- Isolated Clickable Light Hotspots (Headlights, Window Edison Bulbs, Roof Sign) -->
+              <button type="button"
+                class="hero-light-trigger absolute left-[4%] top-[52%] w-[16%] h-[26%] rounded-full bg-transparent hover:ring-2 hover:ring-amber-400/50 transition-opacity"
+                data-truck-light-toggle aria-pressed="true" title="Click to toggle truck headlights"
+                aria-label="Toggle truck headlights"></button>
 
-                <!-- Roof Neon Sign "hungry roadster" -->
-                <rect x="106" y="34" width="162" height="26" rx="8" fill="#0E0E10" stroke="#B4F0FF" stroke-width="2">
-                </rect>
-                <text x="187" y="52" text-anchor="middle" fill="#E0F7FA" font-family="Red Hat Display, sans-serif"
-                  font-weight="800" font-size="13">HUNGRY ROADSTER</text>
+              <button type="button"
+                class="hero-light-trigger absolute left-[36%] top-[20%] w-[33%] h-[28%] rounded-lg bg-transparent hover:ring-2 hover:ring-amber-400/45 transition-opacity"
+                data-truck-light-toggle aria-pressed="true" title="Click to toggle serving window & menu lights"
+                aria-label="Toggle truck serving window Edison bulbs and menu lights"></button>
 
-                <!-- Cab Section -->
-                <path d="M310 100 L382 100 C402 100 416 116 420 142 L426 196 C428 220 416 240 392 240 L310 240 Z"
-                  fill="#141418" stroke="#FFC107" stroke-width="3"></path>
-                <!-- Windshield -->
-                <path d="M326 114 L378 114 C390 114 398 124 402 148 L326 148 Z" fill="#00363F" stroke="#B4F0FF"
-                  stroke-width="1.5"></path>
-                <!-- Headlight Lens (clickable) -->
-                <g class="hero-light-trigger" data-truck-light-toggle role="button" tabindex="0" aria-pressed="true"
-                  aria-label="Toggle truck headlights">
-                  <rect class="hero-headlight-lens" x="414" y="166" width="10" height="26" rx="4" fill="#FFF8E1"></rect>
-                  <rect x="404" y="156" width="34" height="46" rx="6" fill="transparent"></rect>
-                </g>
+              <button type="button"
+                class="hero-light-trigger absolute left-[36%] top-[7%] w-[28%] h-[12%] rounded-full bg-transparent hover:ring-2 hover:ring-cyan-300/50 transition-opacity"
+                data-truck-light-toggle aria-pressed="true" title="Click to toggle roof neon sign"
+                aria-label="Toggle Hungry Roadster roof neon sign"></button>
 
-                <!-- Wheels -->
-                <circle cx="136" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
-                <circle cx="136" cy="242" r="9" fill="#FFC107"></circle>
-                <circle cx="366" cy="242" r="24" fill="#08080A" stroke="#9C8F78" stroke-width="4"></circle>
-                <circle cx="366" cy="242" r="9" fill="#FFC107"></circle>
-
-                <!-- Brand Badge on Door -->
-                <text x="187" y="210" text-anchor="middle" fill="#FFC107" font-family="Red Hat Display, sans-serif"
-                  font-weight="900" font-size="16">WHAT YOU EAT</text>
-              </svg>
+              <!-- Subtle Hint Pill -->
+              <div
+                class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 border border-white/15 font-label text-[10px] text-amber-200/90 backdrop-blur-sm">
+                Click lights • 2x click truck to race
+              </div>
             </div>
           </div>
         </div>
@@ -1703,153 +1680,8 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       HERO TRUCK 3-LANE HIGHWAY RACING GAME MODAL
-       ========================================================= -->
-  <div id="truck-game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-asphalt/95 backdrop-blur-md p-2 sm:p-6">
-    <div
-      class="relative w-full max-w-4xl max-h-[96dvh] rounded-2xl bg-surface-container-lowest border-2 border-amber-led amber-led-glow p-3 sm:p-5 flex flex-col gap-3 shadow-2xl overflow-hidden">
-
-      <!-- Top Racing HUD -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
-          </div>
-          <div class="flex flex-col min-w-0">
-            <h2 id="game-modal-title"
-              class="font-display text-sm sm:text-title-lg text-ice-neon neon-ice-text truncate">
-              Hungry Roadster Highway Run
-            </h2>
-            <span class="font-label text-[11px] text-on-surface-variant hidden sm:inline">
-              3-Lane Night Dash • Dodge traffic &amp; grab snacks!
-            </span>
-          </div>
-        </div>
-
-        <!-- Score, Best, Speed, Lives -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <div class="px-2.5 py-1 rounded-lg bg-surface-container border border-amber-led flex items-center gap-1.5">
-            <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Score</span>
-            <span id="game-score" class="font-price text-sm sm:text-price-md text-amber-led tabular-nums">0</span>
-          </div>
-          <div
-            class="px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-1.5">
-            <span class="font-label text-[10px] sm:text-label-sm text-on-surface-variant uppercase">Best</span>
-            <span id="game-best" class="font-price text-sm sm:text-price-md text-tertiary tabular-nums">0</span>
-          </div>
-          <div
-            class="hidden sm:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1.5">
-            <span class="font-label text-label-sm text-on-surface-variant uppercase">Speed</span>
-            <span id="game-speed" class="font-price text-price-sm text-on-surface tabular-nums">65 km/h</span>
-          </div>
-          <div
-            class="hidden md:flex px-2.5 py-1 rounded-lg bg-surface-container border border-outline-variant items-center gap-1">
-            <span id="game-time-icon" class="material-symbols-outlined text-[15px] text-amber-led" aria-hidden="true">wb_sunny</span>
-            <span id="game-time-badge" class="font-label text-label-sm text-on-surface">Daylight</span>
-          </div>
-          <div id="game-lives" aria-label="Lives remaining"
-            class="px-2 py-1 rounded-lg bg-surface-container border border-outline-variant flex items-center gap-0.5 text-secondary">
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
-              aria-hidden="true">favorite</span>
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
-              aria-hidden="true">favorite</span>
-            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;"
-              aria-hidden="true">favorite</span>
-          </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="game-sound-btn" aria-label="Toggle game sound"
-            class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface flex items-center justify-center hover:border-amber-led transition-colors">
-            <span id="game-sound-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
-          </button>
-          <button type="button" id="game-pause-btn" aria-label="Pause or resume game"
-            class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-amber-led flex items-center justify-center hover:border-amber-led transition-colors">
-            <span id="game-pause-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
-          </button>
-          <button type="button" id="game-close-btn" aria-label="Close racing game"
-            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-xs hover:bg-surface-bright transition-colors">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
-            <span class="hidden sm:inline">Close</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 3-Lane Highway Canvas Stage -->
-      <div
-        class="relative w-full h-[54dvh] sm:h-[62vh] min-h-[300px] max-h-[560px] rounded-xl overflow-hidden border border-outline-variant bg-asphalt">
-        <canvas id="roadster-game-canvas" class="w-full h-full block touch-none"></canvas>
-
-        <!-- Start / Pause / Game Over Overlay -->
-        <div id="game-overlay"
-          class="absolute inset-0 bg-asphalt/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center gap-3 z-10">
-          <span id="game-overlay-badge"
-            class="px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm uppercase">
-            3-Lane Night Highway
-          </span>
-          <h3 id="game-overlay-title" class="font-display text-2xl sm:text-headline-lg text-ice-neon neon-ice-text">
-            Ready to Hit the Road?
-          </h3>
-          <p id="game-overlay-subtitle" class="font-body text-body-md text-on-surface-variant max-w-md">
-            Switch between the 3 lanes with <span class="text-amber-led font-semibold">← / →</span> (or <span
-              class="text-amber-led font-semibold">A / D</span> / tap), dodge night traffic, and collect Frappuccinos
-            &amp; Burgers for bonus points!
-          </p>
-          <div id="game-final-stats" class="hidden flex-wrap items-center justify-center gap-3 py-1">
-            <span
-              class="px-3 py-1 rounded-full bg-surface-container border border-amber-led font-price text-price-sm text-amber-led">
-              Score: <strong id="game-final-score">0</strong>
-            </span>
-            <span
-              class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-price text-price-sm text-tertiary">
-              Snacks: <strong id="game-final-snacks">0</strong>
-            </span>
-          </div>
-          <button type="button" id="game-start-btn"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg amber-led-soft hover:scale-[1.03] active:scale-[0.98] transition-transform">
-            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
-            <span id="game-start-label">Start Race</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom Arcade Touch & Keyboard Controls Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
-          <button type="button" id="game-left-btn" aria-label="Steer left lane"
-            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-surface-container-high border border-outline-variant active:border-amber-led active:bg-primary active:text-on-primary text-on-surface font-label text-label-sm select-none">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-            <span>Left</span>
-          </button>
-          <button type="button" id="game-boost-btn" aria-label="Hold for nitro boost"
-            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-secondary-container border border-secondary active:bg-secondary active:text-on-secondary text-on-secondary-container font-label text-label-sm select-none">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
-            <span>Nitro</span>
-          </button>
-          <button type="button" id="game-right-btn" aria-label="Steer right lane"
-            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-5 py-2.5 rounded-full bg-surface-container-high border border-outline-variant active:border-amber-led active:bg-primary active:text-on-primary text-on-surface font-label text-label-sm select-none">
-            <span>Right</span>
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-          </button>
-        </div>
-
-        <span class="hidden md:inline font-label text-label-sm text-on-surface-variant">
-          Controls: ← → / A D to Steer • ↑ / W for Nitro • Space to Pause
-        </span>
-      </div>
-
-    </div>
-  </div>
-
   <script src="js/sfx.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/game.js"></script>
-
-
-
 </body>
 
 </html>

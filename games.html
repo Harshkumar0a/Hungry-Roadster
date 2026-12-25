@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hungry Roadster — Midnight Wait-Time Arcade Hub</title>
+  <script src="js/theme.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="asphalt-bg text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col">
+
+  <!-- Top Arcade Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-md">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-page-margin py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led text-xs font-label text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-amber-led" aria-hidden="true">arrow_back</span>
+          <span>Back to Menu</span>
+        </a>
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="assets/logo.jpg" alt="The Hungry Roadster logo"
+            class="w-8 h-8 rounded-full object-cover border border-amber-led shrink-0" />
+          <div class="flex flex-col leading-tight min-w-0">
+            <span class="font-display text-sm sm:text-base text-ice-neon neon-ice-text truncate">Hungry Roadster Arcade</span>
+            <span class="font-label text-[10px] text-amber-led uppercase tracking-wider truncate">Evening Queue Lounge</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carried-Over Truck Lights & Sound Controls -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="hub-lights-btn" aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-amber-led/70 text-amber-led font-label text-xs transition-colors">
+          <span id="hub-lights-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">lightbulb</span>
+          <span id="hub-lights-label">Lights ON</span>
+        </button>
+        <button type="button" id="hub-sfx-btn" aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led text-on-surface font-label text-xs transition-colors">
+          <span id="hub-sfx-icon" class="material-symbols-outlined text-[15px] text-amber-led" aria-hidden="true">volume_up</span>
+          <span id="hub-sfx-label">SFX On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Arcade Hub Content -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-page-margin py-8 sm:py-12 flex flex-col gap-8">
+
+    <!-- Natural Waiting-Time Intro Banner -->
+    <section class="relative rounded-2xl bg-surface-container-low border border-amber-led/80 amber-led-glow p-5 sm:p-8 overflow-hidden"
+      style="contain: layout paint;">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-[11px] uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+            <span>Freshly Prepared While You Wait</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-4xl text-ice-neon neon-ice-text leading-tight">
+            Play While Your Order Cooks
+          </h1>
+          <p class="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-2xl">
+            During peak evening rush hours when a queue builds up outside the truck, every plate of sizzling Maggi, toasted garlic bread, freshly brewed cold coffee, and thick milkshakes is prepared fresh to order. Pick a quick arcade game below to pass the wait until your name is called at the serving hatch.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-label text-amber-led">
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">soup_kitchen</span> Hot Maggi &amp; Garlic Bread</span>
+            <span class="text-outline-variant">•</span>
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">local_cafe</span> Blended Coffee &amp; Shakes</span>
+            <span class="text-outline-variant">•</span>
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">stadia_controller</span> Instant Browser Play</span>
+          </div>
+        </div>
+
+        <!-- Mini Status Van Preview synced with Lights State -->
+        <div class="lg:col-span-5">
+          <div id="hub-van-preview"
+            class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0e0d13] border border-outline-variant"
+            style="contain: layout paint size;">
+            <img src="assets/hero-truck-off.jpg" alt="Hungry Roadster food van night bay view" width="1344" height="756"
+              class="hero-truck-layer" />
+            <img id="hub-van-on-img" src="assets/hero-truck-on.jpg" alt="Hungry Roadster food van illuminated at night" width="1344" height="756"
+              class="hero-truck-layer hero-truck-on-layer" />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent flex items-center justify-between text-[11px] font-label">
+              <span class="text-amber-200">Bay 01 • Open 6 PM – 10 PM</span>
+              <span id="hub-sync-badge" class="text-cyan-200">Synced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Selectable Arcade Game Cards -->
+    <section aria-label="Arcade Games">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-lg sm:text-2xl text-ice-neon">Choose Your Queue Game</h2>
+        <span class="font-label text-xs text-on-surface-variant">3 Quick Mini-Games</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- CARD 1: HIGHWAY TRUCK RACE (FLAGSHIP GAME) -->
+        <article id="card-highway-race"
+          class="arcade-game-card rounded-2xl bg-surface-container-low border-2 border-amber-led amber-led-glow overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/9] bg-[#0a1024] overflow-hidden">
+            <img src="./Game%20assets/Game%20Title%20%20Welcome%20Menu%20Screen.png"
+              alt="THE HUNGRY ROADSTER Highway Truck Race preview"
+              class="w-full h-full object-cover object-center" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-label text-[10px] font-extrabold uppercase tracking-wider">
+              Featured • 2.5D + Top
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <h3 class="font-display text-lg text-ice-neon">Highway Truck Race</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                Drive the Hungry Roadster food van across a wide 3-lane neon highway. Switch seamlessly between First-Person Cockpit and Top-Down views while grabbing coins, burgers, and shakes.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+              <span class="font-price text-xs text-amber-led">Best: <strong id="hub-race-best">0</strong></span>
+              <button type="button" id="launch-highway-race-btn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-xs font-bold amber-led-soft hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                <span>Play Race</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: MIDNIGHT KITCHEN ORDER BLITZ -->
+        <article id="card-kitchen-blitz"
+          class="arcade-game-card rounded-2xl bg-surface-container-low border border-outline-variant hover:border-amber-led overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/9] bg-gradient-to-br from-[#1f120b] via-[#171923] to-[#2c1608] flex items-center justify-center p-4 overflow-hidden">
+            <div class="grid grid-cols-2 gap-2.5 text-center">
+              <div class="px-3 py-2 rounded-xl bg-black/50 border border-amber-400/40 text-xs font-label text-amber-200">🍜 Masala Maggi</div>
+              <div class="px-3 py-2 rounded-xl bg-black/50 border border-orange-400/40 text-xs font-label text-orange-200">🥖 Garlic Bread</div>
+              <div class="px-3 py-2 rounded-xl bg-black/50 border border-cyan-400/40 text-xs font-label text-cyan-200">🥤 Cold Coffee</div>
+              <div class="px-3 py-2 rounded-xl bg-black/50 border border-fuchsia-400/40 text-xs font-label text-fuchsia-200">🍔 Crispy Burger</div>
+            </div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-[10px] font-bold uppercase">
+              Reflex • Tap
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <h3 class="font-display text-lg text-ice-neon">Midnight Kitchen Blitz</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                Evening orders are stacking up fast! Match the active window ticket (Maggi, Garlic Bread, Cold Coffee, or Shake) before the rush timer hits zero.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+              <span class="font-price text-xs text-tertiary">Best: <strong id="hub-blitz-best">0</strong></span>
+              <button type="button" id="launch-kitchen-blitz-btn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-amber-led text-amber-led font-label text-xs font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
+                <span>Serve Rush</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: FRAPPUCCINO SHAKER CATCH -->
+        <article id="card-shaker-catch"
+          class="arcade-game-card rounded-2xl bg-surface-container-low border border-outline-variant hover:border-amber-led overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/9] bg-gradient-to-br from-[#071826] via-[#0e1226] to-[#230b2e] flex items-center justify-center p-4 overflow-hidden">
+            <div class="flex items-center gap-4 text-3xl select-none">
+              <span aria-hidden="true">🥤</span>
+              <span aria-hidden="true">🍟</span>
+              <span aria-hidden="true">🥪</span>
+              <span aria-hidden="true">🔥</span>
+            </div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-label text-[10px] font-bold uppercase">
+              Arcade • Tray Catch
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <h3 class="font-display text-lg text-ice-neon">Frappuccino Shaker Drop</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                Glide the Hungry Roadster counter tray across the hatch to catch falling iced Frappuccinos and loaded fries while dodging flare sparks.
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant/60">
+              <span class="font-price text-xs text-tertiary">Best: <strong id="hub-catch-best">0</strong></span>
+              <button type="button" id="launch-shaker-catch-btn"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-high border border-cyan-400/60 text-cyan-200 font-label text-xs font-bold hover:bg-cyan-400 hover:text-slate-950 transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_drink</span>
+                <span>Catch Drinks</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       GAME 1 MODAL: HIGHWAY TRUCK RACE (INTERSTELLAR FOOD DASH)
+       Full 100dvh canvas + translucent floating mobile/desktop HUD
+       ========================================================= -->
+  <div id="truck-game-modal" role="dialog" aria-modal="true" aria-labelledby="game-modal-title"
+    class="fixed inset-0 z-50 hidden bg-[#050713] text-white select-none overflow-hidden touch-none">
+    <div class="dash-shell relative w-full h-[100dvh] overflow-hidden">
+
+      <!-- Full-Viewport 100dvh Canvas Stage -->
+      <div class="relative w-full h-full bg-[#050713] overflow-hidden" style="contain: layout paint size;">
+        <canvas id="roadster-game-canvas" class="w-full h-full block touch-none"></canvas>
+
+        <!-- Floating Single-Row Translucent Top HUD -->
+        <header
+          class="dash-hud absolute top-0 left-0 right-0 z-20 flex items-center justify-between gap-1 md:gap-2 px-1.5 py-1.5 md:px-4 md:py-2 bg-[#0b1020]/72 border-b border-cyan-400/20 backdrop-blur-md">
+          <!-- Brand: Hidden on narrow <480px portrait to keep 1 clean row with 3 full hearts; shown >=480px / desktop -->
+          <div class="hidden sm:flex items-center gap-2 min-w-0 shrink-0">
+            <div
+              class="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-fuchsia-500 text-slate-950 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(34,211,238,0.4)]">
+              <span class="material-symbols-outlined text-[16px] md:text-[19px]" aria-hidden="true">rocket_launch</span>
+            </div>
+            <div class="hidden lg:flex flex-col min-w-0 leading-tight">
+              <h2 id="game-modal-title"
+                class="font-display text-sm tracking-wider text-cyan-200 uppercase truncate">
+                THE HUNGRY ROADSTER
+              </h2>
+              <span class="font-label text-[10px] tracking-widest text-fuchsia-300/90 uppercase truncate">
+                Interstellar Food Dash
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Telemetry Chips (single clean non-wrapping row on 360px+) -->
+          <div class="flex items-center gap-1 md:gap-1.5 min-w-0 shrink">
+            <div class="dash-chip border-emerald-400/45 bg-emerald-950/65" title="Money Earned">
+              <span class="text-emerald-300 font-bold text-[11px] md:text-xs">$</span>
+              <span id="dash-money" class="font-price text-[11px] sm:text-xs md:text-sm text-emerald-200 tabular-nums">0</span>
+            </div>
+            <div class="dash-chip border-amber-400/45 bg-amber-950/65" title="Burgers Delivered">
+              <span class="text-[11px] md:text-xs" aria-hidden="true">🍔</span>
+              <span id="dash-burgers" class="font-price text-[11px] sm:text-xs md:text-sm text-amber-200 tabular-nums">0</span>
+            </div>
+            <div class="dash-chip border-fuchsia-400/45 bg-fuchsia-950/65" title="Shakes Delivered">
+              <span class="text-[11px] md:text-xs" aria-hidden="true">🥤</span>
+              <span id="dash-shakes" class="font-price text-[11px] sm:text-xs md:text-sm text-fuchsia-200 tabular-nums">0</span>
+            </div>
+            <div class="dash-chip border-cyan-400/40 bg-cyan-950/65" title="Velocity">
+              <span id="dash-speed" class="font-price text-[11px] md:text-xs text-cyan-100 tabular-nums whitespace-nowrap">0</span>
+            </div>
+            <div class="hidden sm:inline-flex dash-chip border-indigo-400/40 bg-indigo-950/65" title="Current Stage">
+              <span class="font-label text-[9px] text-indigo-200/80 uppercase">STG</span>
+              <span id="dash-stage" class="font-price text-xs text-indigo-100 tabular-nums">1</span>
+            </div>
+            <div class="hidden lg:inline-flex dash-chip border-white/20 bg-slate-900/75" title="Run Score / High Score">
+              <span class="font-label text-[9px] text-slate-300 uppercase">PTS</span>
+              <span id="dash-score" class="font-price text-xs text-white tabular-nums">0</span>
+              <span class="text-[9px] text-slate-400">/</span>
+              <span id="dash-best" class="font-price text-[11px] text-amber-300 tabular-nums">0</span>
+            </div>
+            <div id="dash-hull" aria-label="Van Shield Hull"
+              class="dash-chip border-rose-400/40 bg-rose-950/65 text-rose-400 gap-0.5 shrink-0">
+              <span class="material-symbols-outlined text-[12px] sm:text-[14px]"
+                style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+              <span class="material-symbols-outlined text-[12px] sm:text-[14px]"
+                style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+              <span class="material-symbols-outlined text-[12px] sm:text-[14px]"
+                style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            </div>
+          </div>
+
+          <!-- Camera / Pause / Mute / Close -->
+          <div class="flex items-center gap-1 md:gap-1.5 shrink-0">
+            <button type="button" id="dash-camera-btn" aria-label="Switch camera view (V)"
+              class="hidden sm:inline-flex items-center gap-1 px-2.5 h-8 rounded-lg bg-cyan-500/25 border border-cyan-400/60 hover:bg-cyan-500/40 text-cyan-100 font-label text-xs font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">videocam</span>
+              <span id="dash-camera-label">FPP</span>
+            </button>
+            <button type="button" id="dash-pause-btn" aria-label="Pause or resume game (Space)"
+              class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-800/80 border border-amber-400/50 text-amber-300 flex items-center justify-center hover:bg-slate-700 transition-colors">
+              <span id="dash-pause-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">pause</span>
+            </button>
+            <button type="button" id="dash-mute-btn" aria-label="Toggle game audio (M)"
+              class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-800/80 border border-white/25 text-slate-100 flex items-center justify-center hover:border-cyan-400 transition-colors">
+              <span id="dash-mute-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">volume_up</span>
+            </button>
+            <button type="button" id="dash-close-btn" aria-label="Close racing game (Esc)"
+              class="inline-flex items-center justify-center gap-0.5 w-7 sm:w-8 md:w-auto md:px-2.5 h-7 sm:h-8 rounded-lg bg-rose-500/25 border border-rose-400/65 text-rose-100 font-label text-xs hover:bg-rose-500/40 transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              <span class="hidden md:inline">Exit</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Title / Pause / Game Over Overlay -->
+        <div id="dash-overlay"
+          class="absolute inset-0 z-30 flex flex-col items-center justify-center p-3 sm:p-6 bg-[#050713]/84 backdrop-blur-[3px] overflow-y-auto">
+          <div
+            class="relative w-full max-w-xl rounded-2xl border border-cyan-400/45 bg-[#0a1024]/92 shadow-[0_0_40px_rgba(34,211,238,0.22)] overflow-hidden">
+            <div
+              class="relative w-full h-36 sm:h-48 overflow-hidden bg-gradient-to-br from-[#130b2e] via-[#101c3d] to-[#2d0c3a]">
+              <img id="dash-title-art" alt="THE HUNGRY ROADSTER — Interstellar Food Dash title artwork"
+                class="w-full h-full object-cover object-center opacity-95" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0a1024] via-transparent to-black/35"></div>
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="dash-overlay-badge"
+                  class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/85 text-white font-label text-[10px] sm:text-xs uppercase tracking-wider shadow">
+                  Interstellar Delivery
+                </span>
+                <span id="dash-asset-status"
+                  class="px-2.5 py-0.5 rounded-full bg-black/70 border border-cyan-400/40 font-label text-[10px] sm:text-xs text-cyan-200 tabular-nums">
+                  Preloading 14 assets...
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 flex flex-col items-center text-center gap-3">
+              <div>
+                <h3 id="dash-overlay-title"
+                  class="font-display text-lg sm:text-2xl tracking-wide text-cyan-200 uppercase">
+                  THE HUNGRY ROADSTER
+                </h3>
+                <p id="dash-overlay-subtitle" class="font-body text-xs sm:text-sm text-slate-300 mt-1 max-w-md mx-auto">
+                  Grab <span class="text-emerald-300 font-semibold">Money ($)</span>, <span
+                    class="text-amber-300 font-semibold">Burgers</span> &amp; <span
+                    class="text-fuchsia-300 font-semibold">Shakes</span>, fly under Drone Beams, and switch <kbd
+                    class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-cyan-200 text-[10px]">V</kbd>
+                  between Cockpit FPP &amp; Top View!
+                </p>
+              </div>
+
+              <div id="dash-stats-row" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+                <span class="dash-stat-pill border-white/20">
+                  Best: <strong id="dash-overlay-best" class="text-amber-300 tabular-nums">0</strong>
+                </span>
+                <span class="dash-stat-pill border-emerald-400/35">
+                  $<strong id="dash-overlay-money" class="text-emerald-300 tabular-nums">0</strong>
+                </span>
+                <span class="dash-stat-pill border-amber-400/35">
+                  🍔 <strong id="dash-overlay-burgers" class="text-amber-200 tabular-nums">0</strong>
+                </span>
+                <span class="dash-stat-pill border-fuchsia-400/35">
+                  🥤 <strong id="dash-overlay-shakes" class="text-fuchsia-200 tabular-nums">0</strong>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+                <button type="button" id="dash-mode-fpp-btn"
+                  class="px-3 py-1.5 rounded-full border border-cyan-400 bg-cyan-500/25 text-cyan-100 font-label text-xs font-semibold transition-colors">
+                  Cockpit (FPP)
+                </button>
+                <button type="button" id="dash-mode-top-btn"
+                  class="px-3 py-1.5 rounded-full border border-slate-600 bg-slate-800/80 text-slate-300 font-label text-xs font-semibold transition-colors">
+                  Top-Down (TOP)
+                </button>
+              </div>
+
+              <button type="button" id="dash-start-btn"
+                class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-500 text-slate-950 font-label text-sm sm:text-base font-extrabold tracking-wide shadow-[0_0_24px_rgba(34,211,238,0.45)] hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+                <span id="dash-start-label">LAUNCH MISSION</span>
+              </button>
+
+              <p class="font-label text-[10px] sm:text-[11px] text-slate-400">
+                ← / → or A / D Steer • ↑ / W Boost • ↓ / S Brake • V Cam • Space Pause
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Ergonomic Split Touch Controls (Zero 360px Overflow, Min-H 48px) -->
+      <footer id="dash-controls"
+        class="dash-controls pointer-events-none absolute left-0 right-0 bottom-0 z-20 flex items-end justify-between gap-1 px-1.5 sm:px-4 pb-[calc(env(safe-area-inset-bottom,0px)+8px)]">
+        <!-- Bottom-Left: Larger Thumb Steering Buttons -->
+        <div class="pointer-events-auto flex items-center gap-1 sm:gap-2">
+          <button type="button" id="dash-left-btn" aria-label="Steer left"
+            class="dash-touch-btn min-w-[58px] sm:w-28 bg-slate-900/58 border-cyan-400/55 text-cyan-100">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+            <span>LEFT</span>
+          </button>
+          <button type="button" id="dash-right-btn" aria-label="Steer right"
+            class="dash-touch-btn min-w-[60px] sm:w-28 bg-slate-900/58 border-cyan-400/55 text-cyan-100">
+            <span>RIGHT</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <span class="hidden lg:inline font-label text-xs text-slate-300/80 bg-black/45 px-3 py-1 rounded-full border border-white/10">
+          Drag canvas or keys: A/D Steer • W Boost • S Brake • V FPP/TOP
+        </span>
+
+        <!-- Bottom-Right: TOP/Cam + BRK + BOOST Ergonomic Buttons -->
+        <div class="pointer-events-auto flex items-center gap-1 sm:gap-2">
+          <button type="button" id="dash-cam-thumb-btn" aria-label="Switch camera view"
+            class="dash-touch-btn min-w-[44px] sm:hidden bg-indigo-950/60 border-indigo-400/60 text-indigo-100">
+            <span id="dash-cam-thumb-label">TOP</span>
+          </button>
+          <button type="button" id="dash-brake-btn" aria-label="Brake"
+            class="dash-touch-btn min-w-[46px] sm:w-24 bg-amber-950/60 border-amber-400/55 text-amber-100">
+            <span>BRK</span>
+          </button>
+          <button type="button" id="dash-boost-btn" aria-label="Hold for warp boost"
+            class="dash-touch-btn min-w-[64px] sm:w-28 bg-fuchsia-950/65 border-fuchsia-400/65 text-fuchsia-100">
+            <span class="material-symbols-outlined text-[16px] sm:text-[18px]" aria-hidden="true">bolt</span>
+            <span>BOOST</span>
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GAME 2 MODAL: MIDNIGHT KITCHEN ORDER BLITZ
+       ========================================================= -->
+  <div id="blitz-modal" role="dialog" aria-modal="true" aria-labelledby="blitz-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-surface-container-low border-2 border-amber-led amber-led-glow p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <div>
+          <h2 id="blitz-title" class="font-display text-lg text-ice-neon">Midnight Kitchen Blitz</h2>
+          <p class="font-label text-xs text-on-surface-variant">Tap the item requested on the ticket!</p>
+        </div>
+        <button type="button" id="blitz-close-btn" aria-label="Close Kitchen Blitz"
+          class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-amber-led flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between font-price text-sm">
+        <span class="text-amber-led">Score: <strong id="blitz-score">0</strong></span>
+        <span class="text-cyan-300">Time: <strong id="blitz-time">30.0s</strong></span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container border border-amber-led/50 p-4 text-center flex flex-col items-center gap-2">
+        <span class="font-label text-[10px] uppercase tracking-widest text-amber-300">Current Window Ticket</span>
+        <div id="blitz-target-emoji" class="text-4xl">🍜</div>
+        <div id="blitz-target-label" class="font-display text-base text-white">Masala Maggi</div>
+      </div>
+
+      <div id="blitz-grid" class="grid grid-cols-2 gap-2.5"></div>
+
+      <button type="button" id="blitz-start-btn"
+        class="w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-bold amber-led-soft">
+        Start Rush Shift
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GAME 3 MODAL: FRAPPUCCINO SHAKER DROP (RAF + CLAMPED DT)
+       ========================================================= -->
+  <div id="catch-modal" role="dialog" aria-modal="true" aria-labelledby="catch-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-surface-container-low border-2 border-cyan-400/70 p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-2.5">
+        <div>
+          <h2 id="catch-title" class="font-display text-lg text-ice-neon">Frappuccino Shaker Drop</h2>
+          <p class="font-label text-xs text-on-surface-variant">Slide tray with ←/→ or touch drag • Dodge 🔥</p>
+        </div>
+        <button type="button" id="catch-close-btn" aria-label="Close Shaker Drop"
+          class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-cyan-400 flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between font-price text-xs">
+        <span class="text-cyan-300">Caught: <strong id="catch-score">0</strong></span>
+        <span class="text-rose-300">Lives: <strong id="catch-lives">3</strong></span>
+      </div>
+
+      <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#060916] border border-cyan-400/35" style="contain: layout paint size;">
+        <canvas id="catch-canvas" class="w-full h-full block touch-none"></canvas>
+      </div>
+
+      <button type="button" id="catch-start-btn"
+        class="w-full py-2.5 rounded-full bg-cyan-400 text-slate-950 font-label text-sm font-extrabold">
+        Start Shaker Drop
+      </button>
+    </div>
+  </div>
+
+  <script src="js/sfx.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(window.location.search || '');
+      var LIGHTS_KEY = 'hungryRoadsterLights';
+      var SFX_KEY = 'hungryRoadsterSfx';
+
+      var lightsOn = params.has('lights')
+        ? params.get('lights') !== 'off'
+        : (function () { try { return localStorage.getItem(LIGHTS_KEY) !== 'off'; } catch (e) { return true; } })();
+
+      var sfxOn = params.has('sfx')
+        ? params.get('sfx') !== 'off'
+        : (function () { try { return localStorage.getItem(SFX_KEY) !== 'off'; } catch (e) { return true; } })();
+
+      var lightsBtn = document.getElementById('hub-lights-btn');
+      var lightsIcon = document.getElementById('hub-lights-icon');
+      var lightsLabel = document.getElementById('hub-lights-label');
+      var vanOnImg = document.getElementById('hub-van-on-img');
+      var sfxBtn = document.getElementById('hub-sfx-btn');
+      var sfxIcon = document.getElementById('hub-sfx-icon');
+      var sfxLabel = document.getElementById('hub-sfx-label');
+      var syncBadge = document.getElementById('hub-sync-badge');
+
+      function applyCarriedState() {
+        if (vanOnImg) vanOnImg.style.opacity = lightsOn ? '1' : '0';
+        if (lightsIcon) lightsIcon.textContent = lightsOn ? 'lightbulb' : 'lightbulb_outline';
+        if (lightsLabel) lightsLabel.textContent = lightsOn ? 'Lights ON' : 'Lights OFF';
+        if (lightsBtn) lightsBtn.setAttribute('aria-pressed', String(lightsOn));
+
+        if (sfxIcon) sfxIcon.textContent = sfxOn ? 'volume_up' : 'volume_off';
+        if (sfxLabel) sfxLabel.textContent = sfxOn ? 'SFX On' : 'SFX Off';
+        if (sfxBtn) sfxBtn.setAttribute('aria-pressed', String(sfxOn));
+        if (syncBadge) syncBadge.textContent = 'Lights ' + (lightsOn ? 'ON' : 'OFF') + ' • SFX ' + (sfxOn ? 'ON' : 'OFF');
+
+        try {
+          localStorage.setItem(LIGHTS_KEY, lightsOn ? 'on' : 'off');
+          localStorage.setItem(SFX_KEY, sfxOn ? 'on' : 'off');
+        } catch (e) { }
+
+        if (window.HungryRoadsterDash) {
+          window.HungryRoadsterDash.setLights(lightsOn);
+          window.HungryRoadsterDash.setSound(sfxOn);
+        }
+        if (window.HungryRoadsterAudio && typeof window.HungryRoadsterAudio.setEnabled === 'function') {
+          window.HungryRoadsterAudio.setEnabled(sfxOn);
+        }
+      }
+
+      if (lightsBtn) {
+        lightsBtn.addEventListener('click', function () {
+          lightsOn = !lightsOn;
+          applyCarriedState();
+        });
+      }
+      if (sfxBtn) {
+        sfxBtn.addEventListener('click', function () {
+          sfxOn = !sfxOn;
+          applyCarriedState();
+        });
+      }
+
+      // Refresh career scores inside Hub cards
+      function syncHubScores() {
+        var raceEl = document.getElementById('hub-race-best');
+        var blitzEl = document.getElementById('hub-blitz-best');
+        var catchEl = document.getElementById('hub-catch-best');
+        try {
+          var dashRaw = localStorage.getItem('hungryRoadsterInterstellarDash_v1');
+          if (dashRaw && raceEl) {
+            raceEl.textContent = String(JSON.parse(dashRaw).bestScore || 0);
+          }
+          if (blitzEl) blitzEl.textContent = String(localStorage.getItem('hungryRoadsterBlitzBest') || 0);
+          if (catchEl) catchEl.textContent = String(localStorage.getItem('hungryRoadsterCatchBest') || 0);
+        } catch (e) { }
+      }
+
+      applyCarriedState();
+      syncHubScores();
+
+      // CARD 1: Launch Flagship Highway Truck Race
+      var launchRaceBtn = document.getElementById('launch-highway-race-btn');
+      if (launchRaceBtn && window.HungryRoadsterDash) {
+        launchRaceBtn.addEventListener('click', function () {
+          applyCarriedState();
+          window.HungryRoadsterDash.open();
+        });
+      }
+      if (params.get('auto') === 'race' && window.HungryRoadsterDash) {
+        window.HungryRoadsterDash.open();
+      }
+
+      // CARD 2: Midnight Kitchen Order Blitz (rAF loop + clamped dt)
+      var blitzModal = document.getElementById('blitz-modal');
+      var blitzBtn = document.getElementById('launch-kitchen-blitz-btn');
+      var blitzClose = document.getElementById('blitz-close-btn');
+      var blitzStart = document.getElementById('blitz-start-btn');
+      var blitzScoreEl = document.getElementById('blitz-score');
+      var blitzTimeEl = document.getElementById('blitz-time');
+      var blitzEmoji = document.getElementById('blitz-target-emoji');
+      var blitzLabel = document.getElementById('blitz-target-label');
+      var blitzGrid = document.getElementById('blitz-grid');
+      var MENU_ITEMS = [
+        { id: 'maggi', emoji: '🍜', name: 'Masala Maggi' },
+        { id: 'garlic', emoji: '🥖', name: 'Garlic Bread' },
+        { id: 'coffee', emoji: '🥤', name: 'Cold Coffee' },
+        { id: 'burger', emoji: '🍔', name: 'Crispy Burger' }
+      ];
+      var blitzRunning = false, blitzScore = 0, blitzTimeLeft = 30, blitzTarget = MENU_ITEMS[0], blitzLast = 0, blitzRaf = null;
+
+      function pickNextTicket() {
+        blitzTarget = MENU_ITEMS[Math.floor(Math.random() * MENU_ITEMS.length)];
+        if (blitzEmoji) blitzEmoji.textContent = blitzTarget.emoji;
+        if (blitzLabel) blitzLabel.textContent = blitzTarget.name;
+      }
+
+      function renderBlitzButtons() {
+        if (!blitzGrid) return;
+        blitzGrid.innerHTML = '';
+        MENU_ITEMS.forEach(function (item) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'py-3 px-2 rounded-xl bg-surface-container-high border border-outline-variant hover:border-amber-led flex flex-col items-center gap-1 transition-colors';
+          b.innerHTML = '<span class="text-2xl">' + item.emoji + '</span><span class="font-label text-xs text-white">' + item.name + '</span>';
+          b.addEventListener('click', function () {
+            if (!blitzRunning) return;
+            if (item.id === blitzTarget.id) {
+              blitzScore += 10;
+              pickNextTicket();
+            } else {
+              blitzScore = Math.max(0, blitzScore - 5);
+            }
+            if (blitzScoreEl) blitzScoreEl.textContent = String(blitzScore);
+          });
+          blitzGrid.appendChild(b);
+        });
+      }
+
+      function blitzTick(ts) {
+        if (!blitzRunning) return;
+        if (!blitzLast) blitzLast = ts;
+        var dt = Math.min(0.05, Math.max(0.001, (ts - blitzLast) / 1000));
+        blitzLast = ts;
+        blitzTimeLeft = Math.max(0, blitzTimeLeft - dt);
+        if (blitzTimeEl) blitzTimeEl.textContent = blitzTimeLeft.toFixed(1) + 's';
+        if (blitzTimeLeft <= 0) {
+          blitzRunning = false;
+          try {
+            var best = Math.max(blitzScore, Number(localStorage.getItem('hungryRoadsterBlitzBest') || 0));
+            localStorage.setItem('hungryRoadsterBlitzBest', String(best));
+          } catch (e) { }
+          syncHubScores();
+          if (blitzStart) blitzStart.textContent = 'Play Again (' + blitzScore + ' pts)';
+          return;
+        }
+        blitzRaf = requestAnimationFrame(blitzTick);
+      }
+
+      if (blitzBtn && blitzModal) {
+        renderBlitzButtons();
+        blitzBtn.addEventListener('click', function () {
+          blitzModal.classList.remove('hidden');
+          blitzModal.classList.add('flex');
+        });
+      }
+      if (blitzClose && blitzModal) {
+        blitzClose.addEventListener('click', function () {
+          blitzRunning = false;
+          if (blitzRaf) cancelAnimationFrame(blitzRaf);
+          blitzModal.classList.add('hidden');
+          blitzModal.classList.remove('flex');
+        });
+      }
+      if (blitzStart) {
+        blitzStart.addEventListener('click', function () {
+          blitzScore = 0;
+          blitzTimeLeft = 30;
+          blitzLast = 0;
+          blitzRunning = true;
+          if (blitzScoreEl) blitzScoreEl.textContent = '0';
+          pickNextTicket();
+          if (blitzRaf) cancelAnimationFrame(blitzRaf);
+          blitzRaf = requestAnimationFrame(blitzTick);
+        });
+      }
+
+      // CARD 3: Frappuccino Shaker Drop (rAF + clamped dt + pixel-aligned coordinates)
+      var catchModal = document.getElementById('catch-modal');
+      var catchLaunch = document.getElementById('launch-shaker-catch-btn');
+      var catchClose = document.getElementById('catch-close-btn');
+      var catchStart = document.getElementById('catch-start-btn');
+      var catchCanvas = document.getElementById('catch-canvas');
+      var catchScoreEl = document.getElementById('catch-score');
+      var catchLivesEl = document.getElementById('catch-lives');
+      var catchCtx = catchCanvas ? catchCanvas.getContext('2d') : null;
+
+      var cRunning = false, cLast = 0, cRaf = null, cScore = 0, cLives = 3, trayX = 0.5, cDrops = [], cSpawnTimer = 0;
+      var cKeys = { left: false, right: false };
+
+      function resizeCatch() {
+        if (!catchCanvas || !catchCanvas.parentElement) return;
+        var rect = catchCanvas.parentElement.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        catchCanvas.width = Math.max(240, Math.round(rect.width * dpr));
+        catchCanvas.height = Math.max(180, Math.round(rect.height * dpr));
+      }
+
+      function catchTick(ts) {
+        if (!cRunning || !catchCtx || !catchCanvas) return;
+        if (!cLast) cLast = ts;
+        var dt = Math.min(0.05, Math.max(0.001, (ts - cLast) / 1000));
+        cLast = ts;
+
+        var cw = catchCanvas.width, ch = catchCanvas.height;
+        if (cKeys.left) trayX = Math.max(0.1, trayX - 0.85 * dt);
+        if (cKeys.right) trayX = Math.min(0.9, trayX + 0.85 * dt);
+
+        cSpawnTimer += dt;
+        if (cSpawnTimer >= 0.65) {
+          cSpawnTimer = 0;
+          var bad = Math.random() < 0.24;
+          cDrops.push({
+            x: 0.1 + Math.random() * 0.8,
+            y: -0.05,
+            vy: 0.34 + Math.min(0.28, cScore * 0.004),
+            bad: bad,
+            icon: bad ? '🔥' : (Math.random() < 0.55 ? '🥤' : '🍟')
+          });
+        }
+
+        catchCtx.clearRect(0, 0, cw, ch);
+        catchCtx.fillStyle = '#070b1a';
+        catchCtx.fillRect(0, 0, cw, ch);
+
+        var trayW = Math.round(cw * 0.18);
+        var trayH = Math.round(ch * 0.055);
+        var tx = Math.round(trayX * cw - trayW * 0.5);
+        var ty = Math.round(ch * 0.88);
+        catchCtx.fillStyle = '#22d3ee';
+        catchCtx.fillRect(tx, ty, trayW, trayH);
+
+        catchCtx.font = Math.round(ch * 0.085) + 'px sans-serif';
+        catchCtx.textAlign = 'center';
+        catchCtx.textBaseline = 'middle';
+
+        for (var i = cDrops.length - 1; i >= 0; i--) {
+          var d = cDrops[i];
+          d.y += d.vy * dt;
+          var px = Math.round(d.x * cw);
+          var py = Math.round(d.y * ch);
+          catchCtx.fillText(d.icon, px, py);
+
+          if (py >= ty - 12 && py <= ty + trayH + 12 && px >= tx - 14 && px <= tx + trayW + 14) {
+            cDrops.splice(i, 1);
+            if (d.bad) {
+              cLives -= 1;
+              if (catchLivesEl) catchLivesEl.textContent = String(cLives);
+              if (cLives <= 0) {
+                cRunning = false;
+                try {
+                  var cb = Math.max(cScore, Number(localStorage.getItem('hungryRoadsterCatchBest') || 0));
+                  localStorage.setItem('hungryRoadsterCatchBest', String(cb));
+                } catch (e) { }
+                syncHubScores();
+                if (catchStart) catchStart.textContent = 'Play Again (' + cScore + ' pts)';
+                return;
+              }
+            } else {
+              cScore += 10;
+              if (catchScoreEl) catchScoreEl.textContent = String(cScore);
+            }
+          } else if (d.y > 1.08) {
+            cDrops.splice(i, 1);
+          }
+        }
+        cRaf = requestAnimationFrame(catchTick);
+      }
+
+      if (catchLaunch && catchModal) {
+        catchLaunch.addEventListener('click', function () {
+          catchModal.classList.remove('hidden');
+          catchModal.classList.add('flex');
+          resizeCatch();
+        });
+      }
+      if (catchClose && catchModal) {
+        catchClose.addEventListener('click', function () {
+          cRunning = false;
+          if (cRaf) cancelAnimationFrame(cRaf);
+          catchModal.classList.add('hidden');
+          catchModal.classList.remove('flex');
+        });
+      }
+      if (catchStart) {
+        catchStart.addEventListener('click', function () {
+          resizeCatch();
+          cScore = 0; cLives = 3; trayX = 0.5; cDrops = []; cLast = 0; cSpawnTimer = 0; cRunning = true;
+          if (catchScoreEl) catchScoreEl.textContent = '0';
+          if (catchLivesEl) catchLivesEl.textContent = '3';
+          if (cRaf) cancelAnimationFrame(cRaf);
+          cRaf = requestAnimationFrame(catchTick);
+        });
+      }
+      if (catchCanvas) {
+        catchCanvas.addEventListener('pointermove', function (e) {
+          if (!cRunning) return;
+          var r = catchCanvas.getBoundingClientRect();
+          trayX = Math.max(0.1, Math.min(0.9, (e.clientX - r.left) / Math.max(1, r.width)));
+        });
+      }
+      window.addEventListener('keydown', function (e) {
+        if (!catchModal || catchModal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') cKeys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') cKeys.right = true;
+      });
+      window.addEventListener('keyup', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') cKeys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') cKeys.right = false;
+      });
+    })();
+  </script>
+</body>
+
+</html>

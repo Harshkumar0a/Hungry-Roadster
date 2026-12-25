@@ -310,13 +310,16 @@ html[data-aesthetic="pastel"] .amber-led-glow {
   box-shadow: 0 0 14px rgb(var(--hr-primary) / 0.38);
 }
 
-/* Active roadside checkpoint pylon pulse */
+/* Active roadside checkpoint pylon pulse (GPU-composited transform3d) */
 .pylon-node {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-color 0.35s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
 }
 
 .pylon-node.is-active {
-  transform: scale(1.22);
+  transform: translate3d(0, 0, 0) scale3d(1.22, 1.22, 1);
   background-color: rgb(var(--hr-primary));
   color: rgb(var(--hr-on-primary));
   box-shadow: 0 0 0 6px rgb(var(--hr-primary) / 0.22), 0 0 24px rgb(var(--hr-primary) / 0.75);
@@ -326,19 +329,23 @@ section[data-stop] {
   scroll-margin-top: 76px;
 }
 
-/* Stop card reveal & active highlight */
+/* Stop card reveal & active highlight (GPU-composited only) */
 .stop-card {
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  contain: layout paint;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
 
 .stop-card.is-hidden-reveal {
-  opacity: 1;
-  transform: translateY(24px) scale(0.97);
+  opacity: 0.92;
+  transform: translate3d(0, 22px, 0) scale3d(0.98, 0.98, 1);
 }
 
 .stop-card.is-active {
   border-color: rgb(var(--hr-amber-led));
-  transform: translateY(0) scale(1.005);
+  transform: translate3d(0, 0, 0) scale3d(1.005, 1.005, 1);
   box-shadow:
     0 0 0 1px rgb(var(--hr-amber-led) / 0.9),
     0 0 32px rgb(var(--hr-amber-led) / 0.28);
@@ -353,7 +360,7 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 
 @media (min-width: 768px) {
   .stop-card.is-active {
-    transform: translateY(0) scale(1.015);
+    transform: translate3d(0, 0, 0) scale3d(1.014, 1.014, 1);
   }
 }
 
@@ -371,9 +378,42 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
   animation: roadDashFlow 1.8s linear infinite;
 }
 
+/* Locked 16:9 Hero Truck Stage: Zero layout shift, zero flash/seam */
+#hero-truck-card {
+  contain: layout paint;
+  touch-action: manipulation;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+#hero-truck-svg {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  aspect-ratio: 16 / 9;
+  contain: layout paint size;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-truck-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: opacity;
+  pointer-events: none;
+  user-select: none;
+}
+
 @keyframes headlightPulse {
   0%, 100% {
-    opacity: 0.75;
+    opacity: 0.72;
   }
   50% {
     opacity: 1;
@@ -381,12 +421,18 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 }
 
 .hero-headlight {
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   animation: headlightPulse 2.6s ease-in-out infinite;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .hero-light-trigger {
   cursor: pointer;
+  touch-action: manipulation;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .hero-light-trigger:focus-visible {
@@ -394,10 +440,13 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
   outline-offset: 2px;
 }
 
-.hero-headlight-lens,
-.hero-bulb-core,
-#hero-serving-window {
-  transition: fill 0.25s ease, opacity 0.25s ease;
+.hero-truck-on-layer {
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+#hero-truck-svg.is-lights-off .hero-truck-on-layer {
+  opacity: 0;
 }
 
 #hero-truck-svg.is-lights-off .hero-headlight {
@@ -406,21 +455,9 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
   pointer-events: none;
 }
 
-#hero-truck-svg.is-lights-off .hero-headlight-lens {
-  fill: #3A3A44;
-}
-
 #hero-truck-svg.is-lights-off .edison-bulb {
   animation: none;
   opacity: 0;
-}
-
-#hero-truck-svg.is-lights-off .hero-bulb-core {
-  fill: #5C5346;
-}
-
-#hero-truck-svg.is-lights-off #hero-serving-window {
-  fill: #141418;
 }
 
 #hero-truck-card.is-lights-off {
@@ -430,18 +467,19 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 
 @keyframes bulbWarmth {
   0%, 100% {
-    opacity: 0.78;
-    transform: scale(0.96);
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale3d(0.96, 0.96, 1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.06);
+    transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1);
   }
 }
 
 .edison-bulb {
-  transform-box: fill-box;
-  transform-origin: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   animation: bulbWarmth 2.2s ease-in-out infinite;
 }
 
@@ -451,34 +489,35 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 
 @keyframes gpsBeaconPulse {
   0% {
-    transform: scale(0.85);
+    transform: translate3d(0, 0, 0) scale3d(0.85, 0.85, 1);
     opacity: 0.42;
   }
   70% {
-    transform: scale(1.55);
+    transform: translate3d(0, 0, 0) scale3d(1.55, 1.55, 1);
     opacity: 0.08;
   }
   100% {
-    transform: scale(0.85);
+    transform: translate3d(0, 0, 0) scale3d(0.85, 0.85, 1);
     opacity: 0.42;
   }
 }
 
 .gps-beacon-ring {
-  transform-box: fill-box;
-  transform-origin: center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   animation: gpsBeaconPulse 2.2s ease-out infinite;
 }
 
 @keyframes reelKenBurns {
   0% {
-    transform: scale(1.02) translate(0, 0);
+    transform: translate3d(0, 0, 0) scale3d(1.02, 1.02, 1);
   }
   50% {
-    transform: scale(1.1) translate(-1.5%, -1%);
+    transform: translate3d(-1.5%, -1%, 0) scale3d(1.1, 1.1, 1);
   }
   100% {
-    transform: scale(1.02) translate(0, 0);
+    transform: translate3d(0, 0, 0) scale3d(1.02, 1.02, 1);
   }
 }
 
@@ -501,14 +540,101 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
   display: flex;
 }
 
-<<<<<<< HEAD
-=======
-#hero-truck-card {
-  touch-action: manipulation;
+/* Interstellar Food Dash Modal & Hub Shell (GPU-composited) */
+.dash-shell {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.dash-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.44rem;
+  border-radius: 0.55rem;
+  border-width: 1px;
+  line-height: 1.1;
+}
+
+@media (max-width: 767px) {
+  .dash-chip {
+    padding: 0.2rem 0.32rem;
+    gap: 0.16rem;
+  }
+}
+
+.dash-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  border-width: 1px;
+  background-color: rgba(15, 23, 42, 0.85);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.arcade-game-card {
+  contain: layout paint;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.arcade-game-card:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+.dash-touch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  min-height: 48px;
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+  border-radius: 0.9rem;
+  border-width: 1.5px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+@media (max-width: 767px) {
+  .dash-touch-btn {
+    min-height: 48px;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+    font-size: 0.68rem;
+    gap: 0.15rem;
+  }
+}
+
+.dash-touch-btn.is-pressed,
+.dash-touch-btn:active {
+  transform: translate3d(0, 0, 0) scale3d(0.96, 0.96, 1);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
 }
 
 /* Page Preloader with Circular Orbiting Food Truck around Logo */
 #page-loader {
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
@@ -520,15 +646,17 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
 
 @keyframes loaderOrbitSpin {
   from {
-    transform: rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: translate3d(0, 0, 0) rotate(360deg);
   }
 }
 
 .loader-orbit-ring {
   transform-origin: 110px 110px;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: loaderOrbitSpin 2.4s linear infinite;
 }
 
@@ -537,8 +665,6 @@ html[data-aesthetic="pastel"] .stop-card.is-active {
     animation: none !important;
   }
 }
-
->>>>>>> 6b3b827 (v2: updated project files)
 @media (max-width: 639px) {
   #cinema-road-truck {
     transform-box: fill-box;
