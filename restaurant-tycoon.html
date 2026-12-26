@@ -4,145 +4,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Restaurant Tycoon 2.5D | The Hungry Roadster Arcade</title>
+  <title>The Hungry Roadster — 3D Restaurant Tycoon</title>
   <meta name="description"
-    content="Play Restaurant Tycoon 2.5D at The Hungry Roadster: 30 levels, custom illustrated diner sprites, depth-sorted tables and stoves, Morning-to-Night lighting, Auto-Waiters, VIP guests, and upgrades." />
+    content="Play The Hungry Roadster 3D Restaurant Tycoon: procedural low-poly Three.js Indian roadside diner with 8 expandable zones, smart customer & staff AI, delivery riders, celebrity 2x buff, day/night cycle, and 30 levels." />
   <link rel="stylesheet" href="games/restaurant-tycoon/restaurant-tycoon.css" />
 </head>
 
 <body class="rt-root">
-  <!-- Compact Top Navigation & Clock Header -->
-  <header class="rt-topbar">
-    <div class="rt-topbar-inner">
-      <div class="rt-brand">
-        <img src="assets/logo.jpg" alt="The Hungry Roadster logo" width="683" height="654" class="rt-brand-logo" />
-        <div class="rt-brand-copy">
-          <h1 class="rt-title">Restaurant Tycoon</h1>
-          <p class="rt-subtitle">The Hungry Roadster • 30-Level 2.5D Diner</p>
+  <!-- Full-Viewport 3D Three.js Stage -->
+  <div id="rt-canvas-wrap" class="rt-canvas-wrap">
+    <canvas id="rt-three-canvas" class="rt-three-canvas" aria-label="The Hungry Roadster 3D Restaurant Tycoon World"></canvas>
+  </div>
+
+  <!-- Top Tycoon HUD Strip -->
+  <header class="rt-hud-top">
+    <div class="rt-hud-left">
+      <img src="assets/logo.jpg" alt="The Hungry Roadster logo" width="683" height="654" class="rt-hud-logo" />
+      <div class="rt-hud-brand">
+        <span class="rt-hud-title">The Hungry Roadster</span>
+        <div class="rt-xp-row">
+          <span id="rt-hud-level" class="rt-pill-level">Lv 1</span>
+          <div class="rt-xp-track" title="XP Progress">
+            <div id="rt-hud-xp-fill" class="rt-xp-fill"></div>
+          </div>
+          <span id="rt-hud-xp-text" class="rt-xp-text">0/100 XP</span>
         </div>
       </div>
+    </div>
 
-      <div class="rt-clock-pill" id="rt-clock-pill" aria-live="polite">
-        <span id="rt-clock-icon" aria-hidden="true">🌅</span>
-        <span id="rt-clock-time">07:30 AM</span>
-        <span class="rt-clock-sep">•</span>
-        <span id="rt-clock-phase">Morning</span>
+    <div class="rt-hud-stats">
+      <div class="rt-kpi rt-kpi-cash" title="Available Cash Register balance">
+        <span class="rt-kpi-lbl">Cash</span>
+        <span id="rt-hud-cash" class="rt-kpi-val rt-green">₹1,500</span>
       </div>
+      <div class="rt-kpi" title="Lifetime Total Earned (never decreases)">
+        <span class="rt-kpi-lbl">Total Earned</span>
+        <span id="rt-hud-earned" class="rt-kpi-val rt-amber">₹0</span>
+      </div>
+      <div class="rt-kpi" title="Active Customers">
+        <span class="rt-kpi-lbl">Guests</span>
+        <span id="rt-hud-guests" class="rt-kpi-val">0/12</span>
+      </div>
+      <div class="rt-kpi" title="Restaurant Star Rating">
+        <span class="rt-kpi-lbl">Rating</span>
+        <span id="rt-hud-rating" class="rt-kpi-val rt-amber">4.0 ★</span>
+      </div>
+      <div class="rt-kpi rt-kpi-time" title="Day / Time & Weather">
+        <span id="rt-hud-time" class="rt-kpi-val">🌅 Day 1 • 08:00</span>
+        <span id="rt-hud-weather" class="rt-kpi-lbl">Clear</span>
+      </div>
+      <div id="rt-celebrity-badge" class="rt-celeb-badge hidden" role="status" aria-live="polite">
+        ⭐ 2x VIP <span id="rt-celebrity-timer">05:00</span>
+      </div>
+      <div id="rt-overdue-badge" class="rt-overdue-badge hidden" role="alert">
+        ⚠ BILL OVERDUE
+      </div>
+    </div>
 
-      <nav aria-label="Game controls and navigation" class="rt-nav-actions">
-        <button type="button" id="rt-view-toggle-btn" class="rt-btn rt-btn-amber-outline" aria-pressed="true"
-          title="Switch between 2.5D Depth and Flat Top-Down view">📐 2.5D</button>
-        <button type="button" id="rt-lights-btn" class="rt-btn" aria-pressed="true">💡 ON</button>
-        <button type="button" id="rt-pause-btn" class="rt-btn">⏸ Pause</button>
-        <button type="button" id="rt-mute-btn" class="rt-btn">🔊 SFX</button>
-        <a href="games.html" data-carry-state-link class="rt-btn rt-btn-cyan">🎮 Hub</a>
-        <a href="index.html" data-carry-state-link class="rt-btn">🍔 Menu</a>
-      </nav>
+    <div class="rt-hud-actions">
+      <button type="button" id="rt-btn-cam" class="rt-icon-btn" title="Switch Camera (V)">🎥 Bird's-Eye</button>
+      <button type="button" id="rt-btn-pause" class="rt-icon-btn" title="Pause/Resume">⏸</button>
+      <button type="button" id="rt-btn-sfx" class="rt-icon-btn" title="Toggle SFX">🔊</button>
+      <button type="button" id="rt-btn-music" class="rt-icon-btn" title="Toggle Cafe Music">🎵</button>
+      <button type="button" id="rt-btn-drawer" class="rt-icon-btn rt-icon-btn-accent" title="Toggle Menu Drawer">☰ Menu</button>
+      <a href="games.html" data-carry-state-link class="rt-icon-btn" title="Back to Arcade Hub">🎮 Hub</a>
     </div>
   </header>
 
-  <main class="rt-shell">
-    <!-- Top Workspace: Wide 2.5D Scene (Left/Center) + Compact KPI Sidebar (Right) -->
-    <div class="rt-main-grid">
+  <!-- Left Compact Vertical Icon Navigation -->
+  <nav id="rt-side-nav" class="rt-side-nav" aria-label="Tycoon management tabs">
+    <button type="button" data-tab="management" class="rt-nav-btn is-active" title="Management"><span>📊</span><small>Manage</small></button>
+    <button type="button" data-tab="build" class="rt-nav-btn" title="Expand Zones"><span>🏗️</span><small>Build</small></button>
+    <button type="button" data-tab="shop" class="rt-nav-btn" title="Furniture, Lighting & Decor Shop"><span>🪑</span><small>Shop</small></button>
+    <button type="button" data-tab="kitchen" class="rt-nav-btn" title="Kitchen Equipment & Menu"><span>🍳</span><small>Kitchen</small></button>
+    <button type="button" data-tab="staff" class="rt-nav-btn" title="Hire & Manage Staff"><span>🧑‍🍳</span><small>Staff</small></button>
+    <button type="button" data-tab="finance" class="rt-nav-btn" title="Finance & Bills"><span>💰</span><small>Finance</small></button>
+    <button type="button" data-tab="orders" class="rt-nav-btn" title="Online Orders & Delivery"><span>🛵</span><small>Orders</small></button>
+    <button type="button" data-tab="missions" class="rt-nav-btn" title="Missions & Achievements"><span>🏆</span><small>Missions</small></button>
+    <button type="button" data-tab="settings" class="rt-nav-btn" title="Settings & Save"><span>⚙️</span><small>Settings</small></button>
+  </nav>
 
-      <!-- MAIN PLAY AREA: 2.5D PAINTER-SORTED CANVAS + TOUCH-FRIENDLY HITBOXES -->
-      <section aria-label="2.5D Restaurant Floor Scene" class="rt-scene-frame">
-        <div id="rt-scene-stage" class="rt-scene-stage">
-          <canvas id="rt-scene-canvas" class="rt-scene-canvas"
-            aria-label="Interactive 2.5D Restaurant Tycoon diner scene"></canvas>
-          <div id="rt-hitboxes-layer" class="rt-hitboxes-layer"></div>
-          <div id="rt-asset-chip" class="rt-asset-chip" aria-live="polite">Loading sprites...</div>
-        </div>
+  <!-- Collapsible Right-Side Management Drawer -->
+  <aside id="rt-drawer" class="rt-drawer" aria-label="Management panel">
+    <div class="rt-drawer-head">
+      <h2 id="rt-drawer-title" class="rt-drawer-title">Management</h2>
+      <button type="button" id="rt-drawer-close" class="rt-mini-btn" aria-label="Collapse panel">✕</button>
+    </div>
+    <div id="rt-drawer-content" class="rt-drawer-content"></div>
+  </aside>
 
-        <!-- Compact Legend / Waiter Status Strip -->
-        <div id="rt-waiter-status-row" class="rt-waiter-status-row"></div>
-      </section>
-
-      <!-- RIGHT COLUMN: COMPACT KPI STATS & 30-LEVEL GOAL BAR -->
-      <aside aria-label="Restaurant KPIs" class="rt-kpi-column">
-        <div class="rt-stat-card rt-stat-card-highlight">
-          <span class="rt-stat-label">Cash Register</span>
-          <span id="rt-cash" class="rt-stat-value">₹250</span>
-          <span class="rt-stat-sub">Available balance</span>
-        </div>
-
-        <div class="rt-stat-card">
-          <span class="rt-stat-label">Total Earned</span>
-          <span id="rt-earned" class="rt-stat-value">₹0</span>
-          <span class="rt-stat-sub">Career Revenue</span>
-        </div>
-
-        <div class="rt-kpi-pair">
-          <div class="rt-stat-card">
-            <span class="rt-stat-label">Rating</span>
-            <span id="rt-rating" class="rt-stat-value">4.0 ★</span>
-          </div>
-          <div class="rt-stat-card">
-            <span class="rt-stat-label">Level</span>
-            <span id="rt-level" class="rt-stat-value">Lv 1/30</span>
-            <span id="rt-level-name" class="rt-stat-sub">Tea Cart</span>
-          </div>
-        </div>
-
-        <div class="rt-stat-card">
-          <span class="rt-stat-label">Wages &amp; Rent</span>
-          <span id="rt-expenses" class="rt-stat-value">45s (-₹75)</span>
-          <span class="rt-stat-sub">Every 45 seconds</span>
-        </div>
-
-        <div class="rt-goal-card">
-          <span id="rt-tier-label" class="rt-tier-badge">Tier 1 • Roadside &amp; Tea Roots</span>
-          <strong id="rt-goal-text" class="rt-goal-title">Goal: ₹0 / ₹400 &amp; ≥ 2.8★</strong>
-          <div class="rt-goal-track" aria-hidden="true">
-            <div id="rt-goal-fill" class="rt-goal-fill"></div>
-          </div>
-          <span id="rt-perks-text" class="rt-goal-perks">2 Tables • Maggi &amp; Tea • Manual Service</span>
-        </div>
-      </aside>
-
+  <!-- Bottom Floating Quick Controls & Camera Bar -->
+  <footer class="rt-hud-bottom">
+    <div id="rt-interact-banner" class="rt-interact-banner hidden">
+      <button type="button" id="rt-interact-btn" class="rt-interact-btn">
+        <span class="rt-key-badge">E</span>
+        <span id="rt-interact-label">Serve Table</span>
+      </button>
     </div>
 
-    <!-- BOTTOM DOCK (COLLAPSIBLE ON MOBILE): UPGRADES, MENU & SAVE BACKUP -->
-    <section aria-label="Upgrades menu and save dock" id="rt-bottom-dock" class="rt-bottom-dock">
-      <div class="rt-dock-header">
-        <div class="rt-tabs" role="tablist">
-          <button type="button" role="tab" data-rt-tab="upgrades" class="rt-tab-btn is-active">Upgrades</button>
-          <button type="button" role="tab" data-rt-tab="menu" class="rt-tab-btn">Menu</button>
-          <button type="button" role="tab" data-rt-tab="save" class="rt-tab-btn">Save / Backup</button>
-        </div>
-        <div class="rt-dock-right">
-          <span class="rt-dock-tip">Serve &gt;60% patience = <strong>1.2x Tip!</strong></span>
-          <button type="button" id="rt-drawer-toggle-btn" class="rt-drawer-toggle-btn" aria-expanded="true"
-            aria-controls="rt-dock-body">Hide Panel ▾</button>
-        </div>
+    <div class="rt-quick-bar">
+      <button type="button" id="rt-quick-serve" class="rt-qbtn rt-qbtn-amber">✋ Manual Serve</button>
+      <button type="button" id="rt-quick-collect" class="rt-qbtn rt-qbtn-green">💵 Collect All</button>
+      <button type="button" id="rt-quick-clean" class="rt-qbtn">🧽 Clean Floor</button>
+      <button type="button" id="rt-zoom-in" class="rt-qbtn" title="Zoom In">＋</button>
+      <button type="button" id="rt-zoom-out" class="rt-qbtn" title="Zoom Out">－</button>
+    </div>
+
+    <!-- Touch D-Pad (controls the visible 3D Player Character in Bird's-Eye & First-Person) -->
+    <div id="rt-fpp-pad" class="rt-fpp-pad" aria-label="Move 3D player character">
+      <div class="rt-pad-row"><button type="button" data-move="fwd" class="rt-pad-btn">▲</button></div>
+      <div class="rt-pad-row">
+        <button type="button" data-move="left" class="rt-pad-btn">◀</button>
+        <button type="button" data-move="back" class="rt-pad-btn">▼</button>
+        <button type="button" data-move="right" class="rt-pad-btn">▶</button>
       </div>
+    </div>
+  </footer>
 
-      <div id="rt-dock-body" class="rt-dock-body">
-        <div data-rt-pane="upgrades" class="rt-tab-pane is-active">
-          <div id="rt-upgrades-list" class="rt-upgrades-grid"></div>
-        </div>
+  <!-- Toast Stack & Confirmation Modal -->
+  <div id="rt-toast-stack" class="rt-toast-stack" aria-live="polite"></div>
 
-        <div data-rt-pane="menu" class="rt-tab-pane">
-          <div id="rt-menu-list" class="rt-menu-grid"></div>
-        </div>
-
-        <div data-rt-pane="save" class="rt-tab-pane">
-          <div class="rt-save-grid">
-            <textarea id="rt-save-code" class="rt-textarea" aria-label="Save data code"
-              placeholder="Click Export Save Code to copy your backup, or paste a save code here and click Import..."></textarea>
-            <div class="rt-save-actions">
-              <button type="button" id="rt-export-btn" class="rt-btn rt-btn-primary">Export Save Code</button>
-              <button type="button" id="rt-import-btn" class="rt-btn rt-btn-cyan">Import Save Code</button>
-              <button type="button" id="rt-reset-btn" class="rt-btn rt-btn-danger">Reset Progress</button>
-            </div>
-          </div>
-        </div>
+  <div id="rt-confirm-modal" class="rt-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rt-confirm-title">
+    <div class="rt-modal-card">
+      <h3 id="rt-confirm-title" class="rt-modal-title">Confirm Action</h3>
+      <p id="rt-confirm-msg" class="rt-modal-msg">Are you sure?</p>
+      <div class="rt-modal-actions">
+        <button type="button" id="rt-confirm-cancel" class="rt-btn">Cancel</button>
+        <button type="button" id="rt-confirm-ok" class="rt-btn rt-btn-danger">Confirm</button>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <div id="rt-toast" class="rt-toast" role="status" aria-live="polite"></div>
-
+  <!-- Local Three.js (UMD 0.149.0 — 100% offline capable) -->
+  <script src="games/restaurant-tycoon/three.min.js"></script>
   <script src="games/restaurant-tycoon/restaurant-tycoon.js"></script>
 </body>
 
